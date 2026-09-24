@@ -98,175 +98,204 @@ func MakeConfig() map[string]any {
 				"fields": []any{
 					map[string]any{
 						"name": "alt_files",
-						"readOnly": true,
+						"title": "Alt Files",
+						"type": "`$ARRAY`",
 						"req": true,
 						"short": "JSON describing alternative files for this audio.",
-						"type": "`$ARRAY`",
+						"readOnly": true,
 					},
 					map[string]any{
 						"name": "attribution",
-						"readOnly": true,
+						"title": "Attribution",
+						"type": "`$STRING`",
 						"req": true,
 						"short": "Legally valid attribution for the media item in plain-text English.",
-						"type": "`$STRING`",
+						"readOnly": true,
 					},
 					map[string]any{
 						"name": "audio_set",
-						"readOnly": true,
+						"title": "Audio Set",
+						"type": "`$ANY`",
 						"req": true,
 						"short": "Reference to set of which this track is a part.",
-						"type": "`$ANY`",
+						"readOnly": true,
 					},
 					map[string]any{
 						"name": "bit_rate",
-						"short": "Number in bits per second, eg.",
+						"title": "Bit Rate",
 						"type": "`$INTEGER`",
+						"short": "Number in bits per second, eg.",
 					},
 					map[string]any{
 						"name": "category",
-						"short": "The top-level classification of this media file.",
+						"title": "Category",
 						"type": "`$STRING`",
+						"short": "The top-level classification of this media file.",
 					},
 					map[string]any{
 						"name": "creator",
-						"short": "The name of the media creator.",
+						"title": "Creator",
 						"type": "`$STRING`",
+						"short": "The name of the media creator.",
 					},
 					map[string]any{
 						"name": "creator_url",
-						"short": "A direct link to the media creator.",
+						"title": "Creator Url",
 						"type": "`$STRING`",
+						"short": "A direct link to the media creator.",
 					},
 					map[string]any{
-						"format": "uri",
 						"name": "detail_url",
-						"readOnly": true,
+						"title": "Detail Url",
+						"type": "`$STRING`",
 						"req": true,
 						"short": "A direct link to the detail view of this audio file.",
-						"type": "`$STRING`",
+						"readOnly": true,
+						"format": "uri",
 					},
 					map[string]any{
 						"name": "duration",
-						"short": "The time length of the audio file in milliseconds.",
+						"title": "Duration",
 						"type": "`$INTEGER`",
+						"short": "The time length of the audio file in milliseconds.",
 					},
 					map[string]any{
 						"name": "fields_matched",
+						"title": "Fields Matched",
+						"type": "`$ARRAY`",
 						"req": true,
 						"short": "List the fields that matched the query for this result.",
-						"type": "`$ARRAY`",
 					},
 					map[string]any{
 						"name": "filesize",
-						"short": "Number in bytes, e.g.",
+						"title": "Filesize",
 						"type": "`$INTEGER`",
+						"short": "Number in bytes, e.g.",
 					},
 					map[string]any{
 						"name": "filetype",
-						"short": "The type of the file, related to the file extension.",
+						"title": "Filetype",
 						"type": "`$STRING`",
+						"short": "The type of the file, related to the file extension.",
 					},
 					map[string]any{
 						"name": "foreign_landing_url",
-						"short": "The landing page of the work.",
+						"title": "Foreign Landing Url",
 						"type": "`$STRING`",
+						"short": "The landing page of the work.",
 					},
 					map[string]any{
 						"name": "genres",
-						"short": "An array of audio genres such as `rock`, `electronic` for `music` category, or `politics`, `sport`, `education` for `podcast` category",
+						"title": "Genres",
 						"type": "`$ARRAY`",
+						"short": "An array of audio genres such as `rock`, `electronic` for `music` category, or `politics`, `sport`, `education` for `podcast` category",
 					},
 					map[string]any{
 						"name": "id",
+						"title": "Id",
+						"type": "`$STRING`",
 						"req": true,
 						"short": "Our unique identifier for an open-licensed work.",
-						"type": "`$STRING`",
 					},
 					map[string]any{
-						"format": "date-time",
 						"name": "indexed_on",
+						"title": "Indexed On",
+						"type": "`$STRING`",
 						"req": true,
 						"short": "The timestamp of when the media was indexed by Openverse.",
-						"type": "`$STRING`",
+						"format": "date-time",
 					},
 					map[string]any{
 						"name": "license",
+						"title": "License",
+						"type": "`$STRING`",
 						"req": true,
 						"short": "The name of license for the media.",
-						"type": "`$STRING`",
 					},
 					map[string]any{
 						"name": "license_url",
-						"readOnly": true,
+						"title": "License Url",
+						"type": "`$STRING`",
 						"req": true,
 						"short": "A direct link to the license deed or legal terms.",
-						"type": "`$STRING`",
+						"readOnly": true,
 					},
 					map[string]any{
 						"name": "license_version",
-						"short": "The version of the media license.",
+						"title": "License Version",
 						"type": "`$STRING`",
+						"short": "The version of the media license.",
 					},
 					map[string]any{
 						"name": "mature",
+						"title": "Mature",
+						"type": "`$BOOLEAN`",
 						"req": true,
 						"short": "Whether the media item is marked as mature",
-						"type": "`$BOOLEAN`",
 					},
 					map[string]any{
 						"name": "provider",
-						"short": "The content provider, e.g.",
+						"title": "Provider",
 						"type": "`$STRING`",
+						"short": "The content provider, e.g.",
 					},
 					map[string]any{
-						"format": "uri",
 						"name": "related_url",
-						"readOnly": true,
+						"title": "Related Url",
+						"type": "`$STRING`",
 						"req": true,
 						"short": "A link to an endpoint that provides similar audio files.",
-						"type": "`$STRING`",
+						"readOnly": true,
+						"format": "uri",
 					},
 					map[string]any{
 						"name": "sample_rate",
-						"short": "Number in hertz, eg.",
+						"title": "Sample Rate",
 						"type": "`$INTEGER`",
+						"short": "Number in hertz, eg.",
 					},
 					map[string]any{
 						"name": "source",
-						"short": "The source of the data, meaning a particular dataset.",
+						"title": "Source",
 						"type": "`$STRING`",
+						"short": "The source of the data, meaning a particular dataset.",
 					},
 					map[string]any{
 						"name": "tags",
+						"title": "Tags",
+						"type": "`$ARRAY`",
 						"req": true,
 						"short": "Tags with detailed metadata, such as accuracy.",
-						"type": "`$ARRAY`",
 					},
 					map[string]any{
-						"format": "uri",
 						"name": "thumbnail",
-						"readOnly": true,
+						"title": "Thumbnail",
+						"type": "`$STRING`",
 						"req": true,
 						"short": "A direct link to the miniature artwork.",
-						"type": "`$STRING`",
+						"readOnly": true,
+						"format": "uri",
 					},
 					map[string]any{
 						"name": "title",
-						"short": "The name of the media.",
+						"title": "Title",
 						"type": "`$STRING`",
+						"short": "The name of the media.",
 					},
 					map[string]any{
 						"name": "url",
-						"short": "The actual URL to the media file.",
+						"title": "Url",
 						"type": "`$STRING`",
+						"short": "The actual URL to the media file.",
 					},
 					map[string]any{
-						"format": "uri",
 						"name": "waveform",
-						"readOnly": true,
+						"title": "Waveform",
+						"type": "`$STRING`",
 						"req": true,
 						"short": "A direct link to the waveform peaks.",
-						"type": "`$STRING`",
+						"readOnly": true,
+						"format": "uri",
 					},
 				},
 				"id": map[string]any{
@@ -280,17 +309,6 @@ func MakeConfig() map[string]any {
 						"name": "create",
 						"points": []any{
 							map[string]any{
-								"args": map[string]any{
-									"params": []any{
-										map[string]any{
-											"kind": "param",
-											"name": "identifier",
-											"orig": "identifier",
-											"reqd": true,
-											"type": "`$STRING`",
-										},
-									},
-								},
 								"kind": "http",
 								"method": "POST",
 								"orig": "/v1/audio/{identifier}/report/",
@@ -308,21 +326,33 @@ func MakeConfig() map[string]any {
 										"lit": "report",
 									},
 								},
-								"select": map[string]any{
-									"$action": "report",
-									"exist": []any{
-										"identifier",
-									},
-								},
-								"transform": map[string]any{
-									"req": "`reqdata`",
-									"res": "`body.reason`",
-								},
 								"parts": []any{
 									"v1",
 									"audio",
 									"{identifier}",
 									"report",
+								},
+								"rename": map[string]any{},
+								"transform": map[string]any{
+									"req": "`reqdata`",
+									"res": "`body.reason`",
+								},
+								"args": map[string]any{
+									"params": []any{
+										map[string]any{
+											"name": "identifier",
+											"orig": "identifier",
+											"type": "`$STRING`",
+											"kind": "param",
+											"reqd": true,
+										},
+									},
+								},
+								"select": map[string]any{
+									"$action": "report",
+									"exist": []any{
+										"identifier",
+									},
 								},
 							},
 						},
@@ -332,158 +362,6 @@ func MakeConfig() map[string]any {
 						"name": "list",
 						"points": []any{
 							map[string]any{
-								"args": map[string]any{
-									"query": []any{
-										map[string]any{
-											"kind": "query",
-											"name": "category",
-											"orig": "category",
-											"type": "`$STRING`",
-										},
-										map[string]any{
-											"kind": "query",
-											"name": "creator",
-											"orig": "creator",
-											"type": "`$STRING`",
-										},
-										map[string]any{
-											"kind": "query",
-											"name": "excluded_source",
-											"orig": "excluded_source",
-											"type": "`$STRING`",
-										},
-										map[string]any{
-											"kind": "query",
-											"name": "extension",
-											"orig": "extension",
-											"type": "`$STRING`",
-										},
-										map[string]any{
-											"example": true,
-											"kind": "query",
-											"name": "filter_dead",
-											"orig": "filter_dead",
-											"type": "`$BOOLEAN`",
-										},
-										map[string]any{
-											"kind": "query",
-											"name": "length",
-											"orig": "length",
-											"type": "`$STRING`",
-										},
-										map[string]any{
-											"kind": "query",
-											"name": "license",
-											"orig": "license",
-											"type": "`$STRING`",
-										},
-										map[string]any{
-											"kind": "query",
-											"name": "license_type",
-											"orig": "license_type",
-											"type": "`$STRING`",
-										},
-										map[string]any{
-											"example": false,
-											"kind": "query",
-											"name": "mature",
-											"orig": "mature",
-											"type": "`$BOOLEAN`",
-										},
-										map[string]any{
-											"example": 1,
-											"kind": "query",
-											"name": "page",
-											"orig": "page",
-											"type": "`$INTEGER`",
-										},
-										map[string]any{
-											"example": 20,
-											"kind": "query",
-											"name": "page_size",
-											"orig": "page_size",
-											"type": "`$INTEGER`",
-										},
-										map[string]any{
-											"example": false,
-											"kind": "query",
-											"name": "peak",
-											"orig": "peak",
-											"type": "`$BOOLEAN`",
-										},
-										map[string]any{
-											"kind": "query",
-											"name": "q",
-											"orig": "q",
-											"type": "`$STRING`",
-										},
-										map[string]any{
-											"kind": "query",
-											"name": "source",
-											"orig": "source",
-											"type": "`$STRING`",
-										},
-										map[string]any{
-											"kind": "query",
-											"name": "tag",
-											"orig": "tag",
-											"type": "`$STRING`",
-										},
-										map[string]any{
-											"kind": "query",
-											"name": "title",
-											"orig": "title",
-											"type": "`$STRING`",
-										},
-										map[string]any{
-											"example": false,
-											"kind": "query",
-											"name": "unstable_authority",
-											"orig": "unstable_authority",
-											"type": "`$BOOLEAN`",
-										},
-										map[string]any{
-											"example": 1,
-											"kind": "query",
-											"name": "unstable_authority_boost",
-											"orig": "unstable_authority_boost",
-											"type": "`$NUMBER`",
-										},
-										map[string]any{
-											"kind": "query",
-											"name": "unstable_collection",
-											"orig": "unstable_collection",
-											"type": "`$STRING`",
-										},
-										map[string]any{
-											"example": false,
-											"kind": "query",
-											"name": "unstable_include_sensitive_result",
-											"orig": "unstable_include_sensitive_result",
-											"type": "`$BOOLEAN`",
-										},
-										map[string]any{
-											"example": "relevance",
-											"kind": "query",
-											"name": "unstable_sort_by",
-											"orig": "unstable_sort_by",
-											"type": "`$STRING`",
-										},
-										map[string]any{
-											"example": "desc",
-											"kind": "query",
-											"name": "unstable_sort_dir",
-											"orig": "unstable_sort_dir",
-											"type": "`$STRING`",
-										},
-										map[string]any{
-											"kind": "query",
-											"name": "unstable_tag",
-											"orig": "unstable_tag",
-											"type": "`$STRING`",
-										},
-									},
-								},
 								"kind": "http",
 								"method": "GET",
 								"orig": "/v1/audio/",
@@ -493,6 +371,167 @@ func MakeConfig() map[string]any {
 									},
 									map[string]any{
 										"lit": "audio",
+									},
+								},
+								"parts": []any{
+									"v1",
+									"audio",
+								},
+								"rename": map[string]any{},
+								"transform": map[string]any{
+									"req": "`reqdata`",
+									"res": "`body`",
+								},
+								"args": map[string]any{
+									"query": []any{
+										map[string]any{
+											"name": "category",
+											"orig": "category",
+											"type": "`$STRING`",
+											"kind": "query",
+										},
+										map[string]any{
+											"name": "creator",
+											"orig": "creator",
+											"type": "`$STRING`",
+											"kind": "query",
+										},
+										map[string]any{
+											"name": "excluded_source",
+											"orig": "excluded_source",
+											"type": "`$STRING`",
+											"kind": "query",
+										},
+										map[string]any{
+											"name": "extension",
+											"orig": "extension",
+											"type": "`$STRING`",
+											"kind": "query",
+										},
+										map[string]any{
+											"name": "filter_dead",
+											"orig": "filter_dead",
+											"type": "`$BOOLEAN`",
+											"kind": "query",
+											"example": true,
+										},
+										map[string]any{
+											"name": "length",
+											"orig": "length",
+											"type": "`$STRING`",
+											"kind": "query",
+										},
+										map[string]any{
+											"name": "license",
+											"orig": "license",
+											"type": "`$STRING`",
+											"kind": "query",
+										},
+										map[string]any{
+											"name": "license_type",
+											"orig": "license_type",
+											"type": "`$STRING`",
+											"kind": "query",
+										},
+										map[string]any{
+											"name": "mature",
+											"orig": "mature",
+											"type": "`$BOOLEAN`",
+											"kind": "query",
+											"example": false,
+										},
+										map[string]any{
+											"name": "page",
+											"orig": "page",
+											"type": "`$INTEGER`",
+											"kind": "query",
+											"example": 1,
+										},
+										map[string]any{
+											"name": "page_size",
+											"orig": "page_size",
+											"type": "`$INTEGER`",
+											"kind": "query",
+											"example": 20,
+										},
+										map[string]any{
+											"name": "peak",
+											"orig": "peak",
+											"type": "`$BOOLEAN`",
+											"kind": "query",
+											"example": false,
+										},
+										map[string]any{
+											"name": "q",
+											"orig": "q",
+											"type": "`$STRING`",
+											"kind": "query",
+										},
+										map[string]any{
+											"name": "source",
+											"orig": "source",
+											"type": "`$STRING`",
+											"kind": "query",
+										},
+										map[string]any{
+											"name": "tag",
+											"orig": "tag",
+											"type": "`$STRING`",
+											"kind": "query",
+										},
+										map[string]any{
+											"name": "title",
+											"orig": "title",
+											"type": "`$STRING`",
+											"kind": "query",
+										},
+										map[string]any{
+											"name": "unstable_authority",
+											"orig": "unstable_authority",
+											"type": "`$BOOLEAN`",
+											"kind": "query",
+											"example": false,
+										},
+										map[string]any{
+											"name": "unstable_authority_boost",
+											"orig": "unstable_authority_boost",
+											"type": "`$NUMBER`",
+											"kind": "query",
+											"example": 1,
+										},
+										map[string]any{
+											"name": "unstable_collection",
+											"orig": "unstable_collection",
+											"type": "`$STRING`",
+											"kind": "query",
+										},
+										map[string]any{
+											"name": "unstable_include_sensitive_result",
+											"orig": "unstable_include_sensitive_result",
+											"type": "`$BOOLEAN`",
+											"kind": "query",
+											"example": false,
+										},
+										map[string]any{
+											"name": "unstable_sort_by",
+											"orig": "unstable_sort_by",
+											"type": "`$STRING`",
+											"kind": "query",
+											"example": "relevance",
+										},
+										map[string]any{
+											"name": "unstable_sort_dir",
+											"orig": "unstable_sort_dir",
+											"type": "`$STRING`",
+											"kind": "query",
+											"example": "desc",
+										},
+										map[string]any{
+											"name": "unstable_tag",
+											"orig": "unstable_tag",
+											"type": "`$STRING`",
+											"kind": "query",
+										},
 									},
 								},
 								"select": map[string]any{
@@ -522,27 +561,8 @@ func MakeConfig() map[string]any {
 										"unstable_tag",
 									},
 								},
-								"transform": map[string]any{
-									"req": "`reqdata`",
-									"res": "`body`",
-								},
-								"parts": []any{
-									"v1",
-									"audio",
-								},
 							},
 							map[string]any{
-								"args": map[string]any{
-									"params": []any{
-										map[string]any{
-											"kind": "param",
-											"name": "identifier",
-											"orig": "identifier",
-											"reqd": true,
-											"type": "`$STRING`",
-										},
-									},
-								},
 								"kind": "http",
 								"method": "GET",
 								"orig": "/v1/audio/{identifier}/related/",
@@ -560,35 +580,36 @@ func MakeConfig() map[string]any {
 										"lit": "related",
 									},
 								},
-								"select": map[string]any{
-									"$action": "related",
-									"exist": []any{
-										"identifier",
-									},
-								},
-								"transform": map[string]any{
-									"req": "`reqdata`",
-									"res": "`body`",
-								},
 								"parts": []any{
 									"v1",
 									"audio",
 									"{identifier}",
 									"related",
 								},
-							},
-							map[string]any{
+								"rename": map[string]any{},
+								"transform": map[string]any{
+									"req": "`reqdata`",
+									"res": "`body`",
+								},
 								"args": map[string]any{
 									"params": []any{
 										map[string]any{
-											"kind": "param",
 											"name": "identifier",
 											"orig": "identifier",
-											"reqd": true,
 											"type": "`$STRING`",
+											"kind": "param",
+											"reqd": true,
 										},
 									},
 								},
+								"select": map[string]any{
+									"$action": "related",
+									"exist": []any{
+										"identifier",
+									},
+								},
+							},
+							map[string]any{
 								"kind": "http",
 								"method": "GET",
 								"orig": "/v1/audio/{identifier}/waveform/",
@@ -606,25 +627,36 @@ func MakeConfig() map[string]any {
 										"lit": "waveform",
 									},
 								},
-								"select": map[string]any{
-									"$action": "waveform",
-									"exist": []any{
-										"identifier",
-									},
-								},
-								"transform": map[string]any{
-									"req": "`reqdata`",
-									"res": "`body.points`",
-								},
 								"parts": []any{
 									"v1",
 									"audio",
 									"{identifier}",
 									"waveform",
 								},
+								"rename": map[string]any{},
+								"transform": map[string]any{
+									"req": "`reqdata`",
+									"res": "`body.points`",
+								},
+								"args": map[string]any{
+									"params": []any{
+										map[string]any{
+											"name": "identifier",
+											"orig": "identifier",
+											"type": "`$STRING`",
+											"kind": "param",
+											"reqd": true,
+										},
+									},
+								},
+								"select": map[string]any{
+									"$action": "waveform",
+									"exist": []any{
+										"identifier",
+									},
+								},
 							},
 							map[string]any{
-								"args": map[string]any{},
 								"kind": "http",
 								"method": "GET",
 								"orig": "/v1/audio/stats/",
@@ -639,17 +671,19 @@ func MakeConfig() map[string]any {
 										"lit": "stats",
 									},
 								},
-								"select": map[string]any{
-									"$action": "stat",
-								},
-								"transform": map[string]any{
-									"req": "`reqdata`",
-									"res": "`body`",
-								},
 								"parts": []any{
 									"v1",
 									"audio",
 									"stats",
+								},
+								"rename": map[string]any{},
+								"transform": map[string]any{
+									"req": "`reqdata`",
+									"res": "`body`",
+								},
+								"args": map[string]any{},
+								"select": map[string]any{
+									"$action": "stat",
 								},
 							},
 						},
@@ -659,32 +693,6 @@ func MakeConfig() map[string]any {
 						"name": "load",
 						"points": []any{
 							map[string]any{
-								"args": map[string]any{
-									"params": []any{
-										map[string]any{
-											"kind": "param",
-											"name": "identifier",
-											"orig": "identifier",
-											"reqd": true,
-											"type": "`$STRING`",
-										},
-									},
-									"query": []any{
-										map[string]any{
-											"kind": "query",
-											"name": "compressed",
-											"orig": "compressed",
-											"type": "`$BOOLEAN`",
-										},
-										map[string]any{
-											"example": false,
-											"kind": "query",
-											"name": "full_size",
-											"orig": "full_size",
-											"type": "`$BOOLEAN`",
-										},
-									},
-								},
 								"kind": "http",
 								"method": "GET",
 								"orig": "/v1/audio/{identifier}/thumb/",
@@ -702,6 +710,43 @@ func MakeConfig() map[string]any {
 										"lit": "thumb",
 									},
 								},
+								"parts": []any{
+									"v1",
+									"audio",
+									"{identifier}",
+									"thumb",
+								},
+								"rename": map[string]any{},
+								"transform": map[string]any{
+									"req": "`reqdata`",
+									"res": "`body`",
+								},
+								"args": map[string]any{
+									"params": []any{
+										map[string]any{
+											"name": "identifier",
+											"orig": "identifier",
+											"type": "`$STRING`",
+											"kind": "param",
+											"reqd": true,
+										},
+									},
+									"query": []any{
+										map[string]any{
+											"name": "compressed",
+											"orig": "compressed",
+											"type": "`$BOOLEAN`",
+											"kind": "query",
+										},
+										map[string]any{
+											"name": "full_size",
+											"orig": "full_size",
+											"type": "`$BOOLEAN`",
+											"kind": "query",
+											"example": false,
+										},
+									},
+								},
 								"select": map[string]any{
 									"$action": "thumb",
 									"exist": []any{
@@ -710,44 +755,8 @@ func MakeConfig() map[string]any {
 										"identifier",
 									},
 								},
-								"transform": map[string]any{
-									"req": "`reqdata`",
-									"res": "`body`",
-								},
-								"parts": []any{
-									"v1",
-									"audio",
-									"{identifier}",
-									"thumb",
-								},
 							},
 							map[string]any{
-								"args": map[string]any{
-									"params": []any{
-										map[string]any{
-											"kind": "param",
-											"name": "identifier",
-											"orig": "identifier",
-											"reqd": true,
-											"type": "`$STRING`",
-										},
-									},
-									"query": []any{
-										map[string]any{
-											"kind": "query",
-											"name": "compressed",
-											"orig": "compressed",
-											"type": "`$BOOLEAN`",
-										},
-										map[string]any{
-											"example": false,
-											"kind": "query",
-											"name": "full_size",
-											"orig": "full_size",
-											"type": "`$BOOLEAN`",
-										},
-									},
-								},
 								"kind": "http",
 								"method": "GET",
 								"orig": "/v1/images/{identifier}/thumb/",
@@ -765,6 +774,43 @@ func MakeConfig() map[string]any {
 										"lit": "thumb",
 									},
 								},
+								"parts": []any{
+									"v1",
+									"images",
+									"{identifier}",
+									"thumb",
+								},
+								"rename": map[string]any{},
+								"transform": map[string]any{
+									"req": "`reqdata`",
+									"res": "`body`",
+								},
+								"args": map[string]any{
+									"params": []any{
+										map[string]any{
+											"name": "identifier",
+											"orig": "identifier",
+											"type": "`$STRING`",
+											"kind": "param",
+											"reqd": true,
+										},
+									},
+									"query": []any{
+										map[string]any{
+											"name": "compressed",
+											"orig": "compressed",
+											"type": "`$BOOLEAN`",
+											"kind": "query",
+										},
+										map[string]any{
+											"name": "full_size",
+											"orig": "full_size",
+											"type": "`$BOOLEAN`",
+											"kind": "query",
+											"example": false,
+										},
+									},
+								},
 								"select": map[string]any{
 									"exist": []any{
 										"compressed",
@@ -772,37 +818,11 @@ func MakeConfig() map[string]any {
 										"identifier",
 									},
 								},
-								"transform": map[string]any{
-									"req": "`reqdata`",
-									"res": "`body`",
-								},
-								"parts": []any{
-									"v1",
-									"images",
-									"{identifier}",
-									"thumb",
-								},
 							},
 							map[string]any{
-								"args": map[string]any{
-									"params": []any{
-										map[string]any{
-											"kind": "param",
-											"name": "id",
-											"orig": "identifier",
-											"reqd": true,
-											"type": "`$STRING`",
-										},
-									},
-								},
 								"kind": "http",
 								"method": "GET",
 								"orig": "/v1/audio/{identifier}/",
-								"rename": map[string]any{
-									"param": map[string]any{
-										"identifier": "id",
-									},
-								},
 								"segments": []any{
 									map[string]any{
 										"lit": "v1",
@@ -814,19 +834,35 @@ func MakeConfig() map[string]any {
 										"var": "id",
 									},
 								},
-								"select": map[string]any{
-									"exist": []any{
-										"id",
+								"parts": []any{
+									"v1",
+									"audio",
+									"{id}",
+								},
+								"rename": map[string]any{
+									"param": map[string]any{
+										"identifier": "id",
 									},
 								},
 								"transform": map[string]any{
 									"req": "`reqdata`",
 									"res": "`body`",
 								},
-								"parts": []any{
-									"v1",
-									"audio",
-									"{id}",
+								"args": map[string]any{
+									"params": []any{
+										map[string]any{
+											"name": "id",
+											"orig": "identifier",
+											"type": "`$STRING`",
+											"kind": "param",
+											"reqd": true,
+										},
+									},
+								},
+								"select": map[string]any{
+									"exist": []any{
+										"id",
+									},
 								},
 							},
 						},
@@ -835,10 +871,7 @@ func MakeConfig() map[string]any {
 				"relations": map[string]any{
 					"ancestors": []any{
 						[]any{
-							"audio",
-						},
-						[]any{
-							"image",
+							"$.main.kit.entity.image",
 						},
 					},
 				},
@@ -847,143 +880,167 @@ func MakeConfig() map[string]any {
 				"fields": []any{
 					map[string]any{
 						"name": "attribution",
-						"readOnly": true,
+						"title": "Attribution",
+						"type": "`$STRING`",
 						"req": true,
 						"short": "Legally valid attribution for the media item in plain-text English.",
-						"type": "`$STRING`",
+						"readOnly": true,
 					},
 					map[string]any{
 						"name": "category",
-						"short": "The top-level classification of this media file.",
+						"title": "Category",
 						"type": "`$STRING`",
+						"short": "The top-level classification of this media file.",
 					},
 					map[string]any{
 						"name": "creator",
-						"short": "The name of the media creator.",
+						"title": "Creator",
 						"type": "`$STRING`",
+						"short": "The name of the media creator.",
 					},
 					map[string]any{
 						"name": "creator_url",
-						"short": "A direct link to the media creator.",
+						"title": "Creator Url",
 						"type": "`$STRING`",
+						"short": "A direct link to the media creator.",
 					},
 					map[string]any{
-						"format": "uri",
 						"name": "detail_url",
-						"readOnly": true,
+						"title": "Detail Url",
+						"type": "`$STRING`",
 						"req": true,
 						"short": "A direct link to the detail view of this audio file.",
-						"type": "`$STRING`",
+						"readOnly": true,
+						"format": "uri",
 					},
 					map[string]any{
 						"name": "fields_matched",
+						"title": "Fields Matched",
+						"type": "`$ARRAY`",
 						"req": true,
 						"short": "List the fields that matched the query for this result.",
-						"type": "`$ARRAY`",
 					},
 					map[string]any{
 						"name": "filesize",
-						"short": "Number in bytes, e.g.",
+						"title": "Filesize",
 						"type": "`$INTEGER`",
+						"short": "Number in bytes, e.g.",
 					},
 					map[string]any{
 						"name": "filetype",
-						"short": "The type of the file, related to the file extension.",
+						"title": "Filetype",
 						"type": "`$STRING`",
+						"short": "The type of the file, related to the file extension.",
 					},
 					map[string]any{
 						"name": "foreign_landing_url",
-						"short": "The landing page of the work.",
+						"title": "Foreign Landing Url",
 						"type": "`$STRING`",
+						"short": "The landing page of the work.",
 					},
 					map[string]any{
 						"name": "height",
-						"short": "The height of the image in pixels.",
+						"title": "Height",
 						"type": "`$INTEGER`",
+						"short": "The height of the image in pixels.",
 					},
 					map[string]any{
 						"name": "id",
+						"title": "Id",
+						"type": "`$STRING`",
 						"req": true,
 						"short": "Our unique identifier for an open-licensed work.",
-						"type": "`$STRING`",
 					},
 					map[string]any{
-						"format": "date-time",
 						"name": "indexed_on",
+						"title": "Indexed On",
+						"type": "`$STRING`",
 						"req": true,
 						"short": "The timestamp of when the media was indexed by Openverse.",
-						"type": "`$STRING`",
+						"format": "date-time",
 					},
 					map[string]any{
 						"name": "license",
+						"title": "License",
+						"type": "`$STRING`",
 						"req": true,
 						"short": "The name of license for the media.",
-						"type": "`$STRING`",
 					},
 					map[string]any{
 						"name": "license_url",
-						"readOnly": true,
+						"title": "License Url",
+						"type": "`$STRING`",
 						"req": true,
 						"short": "A direct link to the license deed or legal terms.",
-						"type": "`$STRING`",
+						"readOnly": true,
 					},
 					map[string]any{
 						"name": "license_version",
-						"short": "The version of the media license.",
+						"title": "License Version",
 						"type": "`$STRING`",
+						"short": "The version of the media license.",
 					},
 					map[string]any{
 						"name": "mature",
+						"title": "Mature",
+						"type": "`$BOOLEAN`",
 						"req": true,
 						"short": "Whether the media item is marked as mature",
-						"type": "`$BOOLEAN`",
 					},
 					map[string]any{
 						"name": "provider",
-						"short": "The content provider, e.g.",
+						"title": "Provider",
 						"type": "`$STRING`",
+						"short": "The content provider, e.g.",
 					},
 					map[string]any{
-						"format": "uri",
 						"name": "related_url",
-						"readOnly": true,
+						"title": "Related Url",
+						"type": "`$STRING`",
 						"req": true,
 						"short": "A link to an endpoint that provides similar audio files.",
-						"type": "`$STRING`",
+						"readOnly": true,
+						"format": "uri",
 					},
 					map[string]any{
 						"name": "source",
-						"short": "The source of the data, meaning a particular dataset.",
+						"title": "Source",
 						"type": "`$STRING`",
+						"short": "The source of the data, meaning a particular dataset.",
 					},
 					map[string]any{
 						"name": "tags",
+						"title": "Tags",
+						"type": "`$ARRAY`",
 						"req": true,
 						"short": "Tags with detailed metadata, such as accuracy.",
-						"type": "`$ARRAY`",
 					},
 					map[string]any{
-						"format": "uri",
 						"name": "thumbnail",
-						"readOnly": true,
+						"title": "Thumbnail",
+						"type": "`$STRING`",
 						"req": true,
 						"short": "A direct link to the miniature artwork.",
-						"type": "`$STRING`",
+						"readOnly": true,
+						"format": "uri",
 					},
 					map[string]any{
 						"name": "title",
-						"short": "The name of the media.",
+						"title": "Title",
 						"type": "`$STRING`",
+						"short": "The name of the media.",
 					},
 					map[string]any{
 						"name": "url",
-						"short": "The actual URL to the media file.",
+						"title": "Url",
 						"type": "`$STRING`",
+						"short": "The actual URL to the media file.",
 					},
 					map[string]any{
 						"name": "width",
-						"short": "The width of the image in pixels.",
+						"title": "Width",
 						"type": "`$INTEGER`",
+						"short": "The width of the image in pixels.",
 					},
 				},
 				"id": map[string]any{
@@ -997,17 +1054,6 @@ func MakeConfig() map[string]any {
 						"name": "create",
 						"points": []any{
 							map[string]any{
-								"args": map[string]any{
-									"params": []any{
-										map[string]any{
-											"kind": "param",
-											"name": "identifier",
-											"orig": "identifier",
-											"reqd": true,
-											"type": "`$STRING`",
-										},
-									},
-								},
 								"kind": "http",
 								"method": "POST",
 								"orig": "/v1/images/{identifier}/report/",
@@ -1025,21 +1071,33 @@ func MakeConfig() map[string]any {
 										"lit": "report",
 									},
 								},
-								"select": map[string]any{
-									"$action": "report",
-									"exist": []any{
-										"identifier",
-									},
-								},
-								"transform": map[string]any{
-									"req": "`reqdata`",
-									"res": "`body.reason`",
-								},
 								"parts": []any{
 									"v1",
 									"images",
 									"{identifier}",
 									"report",
+								},
+								"rename": map[string]any{},
+								"transform": map[string]any{
+									"req": "`reqdata`",
+									"res": "`body.reason`",
+								},
+								"args": map[string]any{
+									"params": []any{
+										map[string]any{
+											"name": "identifier",
+											"orig": "identifier",
+											"type": "`$STRING`",
+											"kind": "param",
+											"reqd": true,
+										},
+									},
+								},
+								"select": map[string]any{
+									"$action": "report",
+									"exist": []any{
+										"identifier",
+									},
 								},
 							},
 						},
@@ -1049,157 +1107,6 @@ func MakeConfig() map[string]any {
 						"name": "list",
 						"points": []any{
 							map[string]any{
-								"args": map[string]any{
-									"query": []any{
-										map[string]any{
-											"kind": "query",
-											"name": "aspect_ratio",
-											"orig": "aspect_ratio",
-											"type": "`$STRING`",
-										},
-										map[string]any{
-											"kind": "query",
-											"name": "category",
-											"orig": "category",
-											"type": "`$STRING`",
-										},
-										map[string]any{
-											"kind": "query",
-											"name": "creator",
-											"orig": "creator",
-											"type": "`$STRING`",
-										},
-										map[string]any{
-											"kind": "query",
-											"name": "excluded_source",
-											"orig": "excluded_source",
-											"type": "`$STRING`",
-										},
-										map[string]any{
-											"kind": "query",
-											"name": "extension",
-											"orig": "extension",
-											"type": "`$STRING`",
-										},
-										map[string]any{
-											"example": true,
-											"kind": "query",
-											"name": "filter_dead",
-											"orig": "filter_dead",
-											"type": "`$BOOLEAN`",
-										},
-										map[string]any{
-											"kind": "query",
-											"name": "license",
-											"orig": "license",
-											"type": "`$STRING`",
-										},
-										map[string]any{
-											"kind": "query",
-											"name": "license_type",
-											"orig": "license_type",
-											"type": "`$STRING`",
-										},
-										map[string]any{
-											"example": false,
-											"kind": "query",
-											"name": "mature",
-											"orig": "mature",
-											"type": "`$BOOLEAN`",
-										},
-										map[string]any{
-											"example": 1,
-											"kind": "query",
-											"name": "page",
-											"orig": "page",
-											"type": "`$INTEGER`",
-										},
-										map[string]any{
-											"example": 20,
-											"kind": "query",
-											"name": "page_size",
-											"orig": "page_size",
-											"type": "`$INTEGER`",
-										},
-										map[string]any{
-											"kind": "query",
-											"name": "q",
-											"orig": "q",
-											"type": "`$STRING`",
-										},
-										map[string]any{
-											"kind": "query",
-											"name": "size",
-											"orig": "size",
-											"type": "`$STRING`",
-										},
-										map[string]any{
-											"kind": "query",
-											"name": "source",
-											"orig": "source",
-											"type": "`$STRING`",
-										},
-										map[string]any{
-											"kind": "query",
-											"name": "tag",
-											"orig": "tag",
-											"type": "`$STRING`",
-										},
-										map[string]any{
-											"kind": "query",
-											"name": "title",
-											"orig": "title",
-											"type": "`$STRING`",
-										},
-										map[string]any{
-											"example": false,
-											"kind": "query",
-											"name": "unstable_authority",
-											"orig": "unstable_authority",
-											"type": "`$BOOLEAN`",
-										},
-										map[string]any{
-											"example": 1,
-											"kind": "query",
-											"name": "unstable_authority_boost",
-											"orig": "unstable_authority_boost",
-											"type": "`$NUMBER`",
-										},
-										map[string]any{
-											"kind": "query",
-											"name": "unstable_collection",
-											"orig": "unstable_collection",
-											"type": "`$STRING`",
-										},
-										map[string]any{
-											"example": false,
-											"kind": "query",
-											"name": "unstable_include_sensitive_result",
-											"orig": "unstable_include_sensitive_result",
-											"type": "`$BOOLEAN`",
-										},
-										map[string]any{
-											"example": "relevance",
-											"kind": "query",
-											"name": "unstable_sort_by",
-											"orig": "unstable_sort_by",
-											"type": "`$STRING`",
-										},
-										map[string]any{
-											"example": "desc",
-											"kind": "query",
-											"name": "unstable_sort_dir",
-											"orig": "unstable_sort_dir",
-											"type": "`$STRING`",
-										},
-										map[string]any{
-											"kind": "query",
-											"name": "unstable_tag",
-											"orig": "unstable_tag",
-											"type": "`$STRING`",
-										},
-									},
-								},
 								"kind": "http",
 								"method": "GET",
 								"orig": "/v1/images/",
@@ -1209,6 +1116,166 @@ func MakeConfig() map[string]any {
 									},
 									map[string]any{
 										"lit": "images",
+									},
+								},
+								"parts": []any{
+									"v1",
+									"images",
+								},
+								"rename": map[string]any{},
+								"transform": map[string]any{
+									"req": "`reqdata`",
+									"res": "`body`",
+								},
+								"args": map[string]any{
+									"query": []any{
+										map[string]any{
+											"name": "aspect_ratio",
+											"orig": "aspect_ratio",
+											"type": "`$STRING`",
+											"kind": "query",
+										},
+										map[string]any{
+											"name": "category",
+											"orig": "category",
+											"type": "`$STRING`",
+											"kind": "query",
+										},
+										map[string]any{
+											"name": "creator",
+											"orig": "creator",
+											"type": "`$STRING`",
+											"kind": "query",
+										},
+										map[string]any{
+											"name": "excluded_source",
+											"orig": "excluded_source",
+											"type": "`$STRING`",
+											"kind": "query",
+										},
+										map[string]any{
+											"name": "extension",
+											"orig": "extension",
+											"type": "`$STRING`",
+											"kind": "query",
+										},
+										map[string]any{
+											"name": "filter_dead",
+											"orig": "filter_dead",
+											"type": "`$BOOLEAN`",
+											"kind": "query",
+											"example": true,
+										},
+										map[string]any{
+											"name": "license",
+											"orig": "license",
+											"type": "`$STRING`",
+											"kind": "query",
+										},
+										map[string]any{
+											"name": "license_type",
+											"orig": "license_type",
+											"type": "`$STRING`",
+											"kind": "query",
+										},
+										map[string]any{
+											"name": "mature",
+											"orig": "mature",
+											"type": "`$BOOLEAN`",
+											"kind": "query",
+											"example": false,
+										},
+										map[string]any{
+											"name": "page",
+											"orig": "page",
+											"type": "`$INTEGER`",
+											"kind": "query",
+											"example": 1,
+										},
+										map[string]any{
+											"name": "page_size",
+											"orig": "page_size",
+											"type": "`$INTEGER`",
+											"kind": "query",
+											"example": 20,
+										},
+										map[string]any{
+											"name": "q",
+											"orig": "q",
+											"type": "`$STRING`",
+											"kind": "query",
+										},
+										map[string]any{
+											"name": "size",
+											"orig": "size",
+											"type": "`$STRING`",
+											"kind": "query",
+										},
+										map[string]any{
+											"name": "source",
+											"orig": "source",
+											"type": "`$STRING`",
+											"kind": "query",
+										},
+										map[string]any{
+											"name": "tag",
+											"orig": "tag",
+											"type": "`$STRING`",
+											"kind": "query",
+										},
+										map[string]any{
+											"name": "title",
+											"orig": "title",
+											"type": "`$STRING`",
+											"kind": "query",
+										},
+										map[string]any{
+											"name": "unstable_authority",
+											"orig": "unstable_authority",
+											"type": "`$BOOLEAN`",
+											"kind": "query",
+											"example": false,
+										},
+										map[string]any{
+											"name": "unstable_authority_boost",
+											"orig": "unstable_authority_boost",
+											"type": "`$NUMBER`",
+											"kind": "query",
+											"example": 1,
+										},
+										map[string]any{
+											"name": "unstable_collection",
+											"orig": "unstable_collection",
+											"type": "`$STRING`",
+											"kind": "query",
+										},
+										map[string]any{
+											"name": "unstable_include_sensitive_result",
+											"orig": "unstable_include_sensitive_result",
+											"type": "`$BOOLEAN`",
+											"kind": "query",
+											"example": false,
+										},
+										map[string]any{
+											"name": "unstable_sort_by",
+											"orig": "unstable_sort_by",
+											"type": "`$STRING`",
+											"kind": "query",
+											"example": "relevance",
+										},
+										map[string]any{
+											"name": "unstable_sort_dir",
+											"orig": "unstable_sort_dir",
+											"type": "`$STRING`",
+											"kind": "query",
+											"example": "desc",
+										},
+										map[string]any{
+											"name": "unstable_tag",
+											"orig": "unstable_tag",
+											"type": "`$STRING`",
+											"kind": "query",
+										},
 									},
 								},
 								"select": map[string]any{
@@ -1238,27 +1305,8 @@ func MakeConfig() map[string]any {
 										"unstable_tag",
 									},
 								},
-								"transform": map[string]any{
-									"req": "`reqdata`",
-									"res": "`body`",
-								},
-								"parts": []any{
-									"v1",
-									"images",
-								},
 							},
 							map[string]any{
-								"args": map[string]any{
-									"params": []any{
-										map[string]any{
-											"kind": "param",
-											"name": "identifier",
-											"orig": "identifier",
-											"reqd": true,
-											"type": "`$STRING`",
-										},
-									},
-								},
 								"kind": "http",
 								"method": "GET",
 								"orig": "/v1/images/{identifier}/related/",
@@ -1276,25 +1324,36 @@ func MakeConfig() map[string]any {
 										"lit": "related",
 									},
 								},
-								"select": map[string]any{
-									"$action": "related",
-									"exist": []any{
-										"identifier",
-									},
-								},
-								"transform": map[string]any{
-									"req": "`reqdata`",
-									"res": "`body`",
-								},
 								"parts": []any{
 									"v1",
 									"images",
 									"{identifier}",
 									"related",
 								},
+								"rename": map[string]any{},
+								"transform": map[string]any{
+									"req": "`reqdata`",
+									"res": "`body`",
+								},
+								"args": map[string]any{
+									"params": []any{
+										map[string]any{
+											"name": "identifier",
+											"orig": "identifier",
+											"type": "`$STRING`",
+											"kind": "param",
+											"reqd": true,
+										},
+									},
+								},
+								"select": map[string]any{
+									"$action": "related",
+									"exist": []any{
+										"identifier",
+									},
+								},
 							},
 							map[string]any{
-								"args": map[string]any{},
 								"kind": "http",
 								"method": "GET",
 								"orig": "/v1/images/stats/",
@@ -1309,17 +1368,19 @@ func MakeConfig() map[string]any {
 										"lit": "stats",
 									},
 								},
-								"select": map[string]any{
-									"$action": "stat",
-								},
-								"transform": map[string]any{
-									"req": "`reqdata`",
-									"res": "`body`",
-								},
 								"parts": []any{
 									"v1",
 									"images",
 									"stats",
+								},
+								"rename": map[string]any{},
+								"transform": map[string]any{
+									"req": "`reqdata`",
+									"res": "`body`",
+								},
+								"args": map[string]any{},
+								"select": map[string]any{
+									"$action": "stat",
 								},
 							},
 						},
@@ -1329,25 +1390,9 @@ func MakeConfig() map[string]any {
 						"name": "load",
 						"points": []any{
 							map[string]any{
-								"args": map[string]any{
-									"params": []any{
-										map[string]any{
-											"kind": "param",
-											"name": "id",
-											"orig": "identifier",
-											"reqd": true,
-											"type": "`$STRING`",
-										},
-									},
-								},
 								"kind": "http",
 								"method": "GET",
 								"orig": "/v1/images/{identifier}/",
-								"rename": map[string]any{
-									"param": map[string]any{
-										"identifier": "id",
-									},
-								},
 								"segments": []any{
 									map[string]any{
 										"lit": "v1",
@@ -1359,33 +1404,38 @@ func MakeConfig() map[string]any {
 										"var": "id",
 									},
 								},
-								"select": map[string]any{
-									"exist": []any{
-										"id",
+								"parts": []any{
+									"v1",
+									"images",
+									"{id}",
+								},
+								"rename": map[string]any{
+									"param": map[string]any{
+										"identifier": "id",
 									},
 								},
 								"transform": map[string]any{
 									"req": "`reqdata`",
 									"res": "`body`",
 								},
-								"parts": []any{
-									"v1",
-									"images",
-									"{id}",
-								},
-							},
-							map[string]any{
 								"args": map[string]any{
-									"query": []any{
+									"params": []any{
 										map[string]any{
-											"kind": "query",
-											"name": "url",
-											"orig": "url",
-											"reqd": true,
+											"name": "id",
+											"orig": "identifier",
 											"type": "`$STRING`",
+											"kind": "param",
+											"reqd": true,
 										},
 									},
 								},
+								"select": map[string]any{
+									"exist": []any{
+										"id",
+									},
+								},
+							},
+							map[string]any{
 								"kind": "http",
 								"method": "GET",
 								"orig": "/v1/images/oembed/",
@@ -1400,53 +1450,64 @@ func MakeConfig() map[string]any {
 										"lit": "oembed",
 									},
 								},
+								"parts": []any{
+									"v1",
+									"images",
+									"oembed",
+								},
+								"rename": map[string]any{},
+								"transform": map[string]any{
+									"req": "`reqdata`",
+									"res": "`body`",
+								},
+								"args": map[string]any{
+									"query": []any{
+										map[string]any{
+											"name": "url",
+											"orig": "url",
+											"type": "`$STRING`",
+											"kind": "query",
+											"reqd": true,
+										},
+									},
+								},
 								"select": map[string]any{
 									"$action": "oembed",
 									"exist": []any{
 										"url",
 									},
 								},
-								"transform": map[string]any{
-									"req": "`reqdata`",
-									"res": "`body`",
-								},
-								"parts": []any{
-									"v1",
-									"images",
-									"oembed",
-								},
 							},
 						},
 					},
 				},
 				"relations": map[string]any{
-					"ancestors": []any{
-						[]any{
-							"image",
-						},
-					},
+					"ancestors": []any{},
 				},
 			},
 			"o_auth2_application": map[string]any{
 				"fields": []any{
 					map[string]any{
 						"name": "description",
+						"title": "Description",
+						"type": "`$STRING`",
 						"req": true,
 						"short": "A description of what you are trying to achieve with your project using the API.",
-						"type": "`$STRING`",
 					},
 					map[string]any{
-						"format": "email",
 						"name": "email",
+						"title": "Email",
+						"type": "`$STRING`",
 						"req": true,
 						"short": "A valid email that we can reach you at if we have any questions about your use case or data consumption.",
-						"type": "`$STRING`",
+						"format": "email",
 					},
 					map[string]any{
 						"name": "name",
+						"title": "Name",
+						"type": "`$STRING`",
 						"req": true,
 						"short": "A unique human-readable name for your application or project requiring access to the Openverse API.",
-						"type": "`$STRING`",
 					},
 				},
 				"name": "o_auth2_application",
@@ -1456,7 +1517,6 @@ func MakeConfig() map[string]any {
 						"name": "create",
 						"points": []any{
 							map[string]any{
-								"args": map[string]any{},
 								"kind": "http",
 								"method": "POST",
 								"orig": "/v1/auth_tokens/register/",
@@ -1471,16 +1531,18 @@ func MakeConfig() map[string]any {
 										"lit": "register",
 									},
 								},
-								"select": map[string]any{},
-								"transform": map[string]any{
-									"req": "`reqdata`",
-									"res": "`body`",
-								},
 								"parts": []any{
 									"v1",
 									"auth_tokens",
 									"register",
 								},
+								"rename": map[string]any{},
+								"transform": map[string]any{
+									"req": "`reqdata`",
+									"res": "`body`",
+								},
+								"args": map[string]any{},
+								"select": map[string]any{},
 							},
 						},
 					},
@@ -1493,27 +1555,31 @@ func MakeConfig() map[string]any {
 				"fields": []any{
 					map[string]any{
 						"name": "rate_limit_model",
+						"title": "Rate Limit Model",
+						"type": "`$STRING`",
 						"req": true,
 						"short": "The type of rate limit applied to your key.",
-						"type": "`$STRING`",
 					},
 					map[string]any{
 						"name": "requests_this_minute",
+						"title": "Requests This Minute",
+						"type": "`$INTEGER`",
 						"req": true,
 						"short": "The number of requests your key has performed in the last minute.",
-						"type": "`$INTEGER`",
 					},
 					map[string]any{
 						"name": "requests_today",
+						"title": "Requests Today",
+						"type": "`$INTEGER`",
 						"req": true,
 						"short": "The number of requests your key has performed in the last day.",
-						"type": "`$INTEGER`",
 					},
 					map[string]any{
 						"name": "verified",
+						"title": "Verified",
+						"type": "`$BOOLEAN`",
 						"req": true,
 						"short": "Whether the application has verified the submitted email address.",
-						"type": "`$BOOLEAN`",
 					},
 				},
 				"name": "o_auth2_key_info",
@@ -1523,7 +1589,6 @@ func MakeConfig() map[string]any {
 						"name": "load",
 						"points": []any{
 							map[string]any{
-								"args": map[string]any{},
 								"kind": "http",
 								"method": "GET",
 								"orig": "/v1/rate_limit/",
@@ -1535,15 +1600,17 @@ func MakeConfig() map[string]any {
 										"lit": "rate_limit",
 									},
 								},
-								"select": map[string]any{},
-								"transform": map[string]any{
-									"req": "`reqdata`",
-									"res": "`body`",
-								},
 								"parts": []any{
 									"v1",
 									"rate_limit",
 								},
+								"rename": map[string]any{},
+								"transform": map[string]any{
+									"req": "`reqdata`",
+									"res": "`body`",
+								},
+								"args": map[string]any{},
+								"select": map[string]any{},
 							},
 						},
 					},
@@ -1556,27 +1623,31 @@ func MakeConfig() map[string]any {
 				"fields": []any{
 					map[string]any{
 						"name": "access_token",
+						"title": "Access Token",
+						"type": "`$STRING`",
 						"req": true,
 						"short": "The access token that can be used to authenticate requests.",
-						"type": "`$STRING`",
 					},
 					map[string]any{
 						"name": "expires_in",
+						"title": "Expires In",
+						"type": "`$INTEGER`",
 						"req": true,
 						"short": "The number of seconds until the token expires.",
-						"type": "`$INTEGER`",
 					},
 					map[string]any{
 						"name": "scope",
+						"title": "Scope",
+						"type": "`$STRING`",
 						"req": true,
 						"short": "The scope of the token.",
-						"type": "`$STRING`",
 					},
 					map[string]any{
 						"name": "token_type",
+						"title": "Token Type",
+						"type": "`$STRING`",
 						"req": true,
 						"short": "The type of token.",
-						"type": "`$STRING`",
 					},
 				},
 				"name": "o_auth2_token",
@@ -1586,7 +1657,6 @@ func MakeConfig() map[string]any {
 						"name": "create",
 						"points": []any{
 							map[string]any{
-								"args": map[string]any{},
 								"kind": "http",
 								"method": "POST",
 								"orig": "/v1/auth_tokens/token/",
@@ -1601,16 +1671,18 @@ func MakeConfig() map[string]any {
 										"lit": "token",
 									},
 								},
-								"select": map[string]any{},
-								"transform": map[string]any{
-									"req": "`reqdata`",
-									"res": "`body`",
-								},
 								"parts": []any{
 									"v1",
 									"auth_tokens",
 									"token",
 								},
+								"rename": map[string]any{},
+								"transform": map[string]any{
+									"req": "`reqdata`",
+									"res": "`body`",
+								},
+								"args": map[string]any{},
+								"select": map[string]any{},
 							},
 						},
 					},

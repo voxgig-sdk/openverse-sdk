@@ -123,175 +123,204 @@ def make_config():
         "fields": [
           {
             "name": "alt_files",
-            "readOnly": True,
+            "title": "Alt Files",
+            "type": "`$ARRAY`",
             "req": True,
             "short": "JSON describing alternative files for this audio.",
-            "type": "`$ARRAY`",
+            "readOnly": True,
           },
           {
             "name": "attribution",
-            "readOnly": True,
+            "title": "Attribution",
+            "type": "`$STRING`",
             "req": True,
             "short": "Legally valid attribution for the media item in plain-text English.",
-            "type": "`$STRING`",
+            "readOnly": True,
           },
           {
             "name": "audio_set",
-            "readOnly": True,
+            "title": "Audio Set",
+            "type": "`$ANY`",
             "req": True,
             "short": "Reference to set of which this track is a part.",
-            "type": "`$ANY`",
+            "readOnly": True,
           },
           {
             "name": "bit_rate",
-            "short": "Number in bits per second, eg.",
+            "title": "Bit Rate",
             "type": "`$INTEGER`",
+            "short": "Number in bits per second, eg.",
           },
           {
             "name": "category",
-            "short": "The top-level classification of this media file.",
+            "title": "Category",
             "type": "`$STRING`",
+            "short": "The top-level classification of this media file.",
           },
           {
             "name": "creator",
-            "short": "The name of the media creator.",
+            "title": "Creator",
             "type": "`$STRING`",
+            "short": "The name of the media creator.",
           },
           {
             "name": "creator_url",
-            "short": "A direct link to the media creator.",
+            "title": "Creator Url",
             "type": "`$STRING`",
+            "short": "A direct link to the media creator.",
           },
           {
-            "format": "uri",
             "name": "detail_url",
-            "readOnly": True,
+            "title": "Detail Url",
+            "type": "`$STRING`",
             "req": True,
             "short": "A direct link to the detail view of this audio file.",
-            "type": "`$STRING`",
+            "readOnly": True,
+            "format": "uri",
           },
           {
             "name": "duration",
-            "short": "The time length of the audio file in milliseconds.",
+            "title": "Duration",
             "type": "`$INTEGER`",
+            "short": "The time length of the audio file in milliseconds.",
           },
           {
             "name": "fields_matched",
+            "title": "Fields Matched",
+            "type": "`$ARRAY`",
             "req": True,
             "short": "List the fields that matched the query for this result.",
-            "type": "`$ARRAY`",
           },
           {
             "name": "filesize",
-            "short": "Number in bytes, e.g.",
+            "title": "Filesize",
             "type": "`$INTEGER`",
+            "short": "Number in bytes, e.g.",
           },
           {
             "name": "filetype",
-            "short": "The type of the file, related to the file extension.",
+            "title": "Filetype",
             "type": "`$STRING`",
+            "short": "The type of the file, related to the file extension.",
           },
           {
             "name": "foreign_landing_url",
-            "short": "The landing page of the work.",
+            "title": "Foreign Landing Url",
             "type": "`$STRING`",
+            "short": "The landing page of the work.",
           },
           {
             "name": "genres",
-            "short": "An array of audio genres such as `rock`, `electronic` for `music` category, or `politics`, `sport`, `education` for `podcast` category",
+            "title": "Genres",
             "type": "`$ARRAY`",
+            "short": "An array of audio genres such as `rock`, `electronic` for `music` category, or `politics`, `sport`, `education` for `podcast` category",
           },
           {
             "name": "id",
+            "title": "Id",
+            "type": "`$STRING`",
             "req": True,
             "short": "Our unique identifier for an open-licensed work.",
-            "type": "`$STRING`",
           },
           {
-            "format": "date-time",
             "name": "indexed_on",
+            "title": "Indexed On",
+            "type": "`$STRING`",
             "req": True,
             "short": "The timestamp of when the media was indexed by Openverse.",
-            "type": "`$STRING`",
+            "format": "date-time",
           },
           {
             "name": "license",
+            "title": "License",
+            "type": "`$STRING`",
             "req": True,
             "short": "The name of license for the media.",
-            "type": "`$STRING`",
           },
           {
             "name": "license_url",
-            "readOnly": True,
+            "title": "License Url",
+            "type": "`$STRING`",
             "req": True,
             "short": "A direct link to the license deed or legal terms.",
-            "type": "`$STRING`",
+            "readOnly": True,
           },
           {
             "name": "license_version",
-            "short": "The version of the media license.",
+            "title": "License Version",
             "type": "`$STRING`",
+            "short": "The version of the media license.",
           },
           {
             "name": "mature",
+            "title": "Mature",
+            "type": "`$BOOLEAN`",
             "req": True,
             "short": "Whether the media item is marked as mature",
-            "type": "`$BOOLEAN`",
           },
           {
             "name": "provider",
-            "short": "The content provider, e.g.",
+            "title": "Provider",
             "type": "`$STRING`",
+            "short": "The content provider, e.g.",
           },
           {
-            "format": "uri",
             "name": "related_url",
-            "readOnly": True,
+            "title": "Related Url",
+            "type": "`$STRING`",
             "req": True,
             "short": "A link to an endpoint that provides similar audio files.",
-            "type": "`$STRING`",
+            "readOnly": True,
+            "format": "uri",
           },
           {
             "name": "sample_rate",
-            "short": "Number in hertz, eg.",
+            "title": "Sample Rate",
             "type": "`$INTEGER`",
+            "short": "Number in hertz, eg.",
           },
           {
             "name": "source",
-            "short": "The source of the data, meaning a particular dataset.",
+            "title": "Source",
             "type": "`$STRING`",
+            "short": "The source of the data, meaning a particular dataset.",
           },
           {
             "name": "tags",
+            "title": "Tags",
+            "type": "`$ARRAY`",
             "req": True,
             "short": "Tags with detailed metadata, such as accuracy.",
-            "type": "`$ARRAY`",
           },
           {
-            "format": "uri",
             "name": "thumbnail",
-            "readOnly": True,
+            "title": "Thumbnail",
+            "type": "`$STRING`",
             "req": True,
             "short": "A direct link to the miniature artwork.",
-            "type": "`$STRING`",
+            "readOnly": True,
+            "format": "uri",
           },
           {
             "name": "title",
-            "short": "The name of the media.",
+            "title": "Title",
             "type": "`$STRING`",
+            "short": "The name of the media.",
           },
           {
             "name": "url",
-            "short": "The actual URL to the media file.",
+            "title": "Url",
             "type": "`$STRING`",
+            "short": "The actual URL to the media file.",
           },
           {
-            "format": "uri",
             "name": "waveform",
-            "readOnly": True,
+            "title": "Waveform",
+            "type": "`$STRING`",
             "req": True,
             "short": "A direct link to the waveform peaks.",
-            "type": "`$STRING`",
+            "readOnly": True,
+            "format": "uri",
           },
         ],
         "id": {
@@ -305,17 +334,6 @@ def make_config():
             "name": "create",
             "points": [
               {
-                "args": {
-                  "params": [
-                    {
-                      "kind": "param",
-                      "name": "identifier",
-                      "orig": "identifier",
-                      "reqd": True,
-                      "type": "`$STRING`",
-                    },
-                  ],
-                },
                 "kind": "http",
                 "method": "POST",
                 "orig": "/v1/audio/{identifier}/report/",
@@ -333,22 +351,34 @@ def make_config():
                     "lit": "report",
                   },
                 ],
-                "select": {
-                  "$action": "report",
-                  "exist": [
-                    "identifier",
-                  ],
-                },
-                "transform": {
-                  "req": "`reqdata`",
-                  "res": "`body.reason`",
-                },
                 "parts": [
                   "v1",
                   "audio",
                   "{identifier}",
                   "report",
                 ],
+                "rename": {},
+                "transform": {
+                  "req": "`reqdata`",
+                  "res": "`body.reason`",
+                },
+                "args": {
+                  "params": [
+                    {
+                      "name": "identifier",
+                      "orig": "identifier",
+                      "type": "`$STRING`",
+                      "kind": "param",
+                      "reqd": True,
+                    },
+                  ],
+                },
+                "select": {
+                  "$action": "report",
+                  "exist": [
+                    "identifier",
+                  ],
+                },
               },
             ],
           },
@@ -357,158 +387,6 @@ def make_config():
             "name": "list",
             "points": [
               {
-                "args": {
-                  "query": [
-                    {
-                      "kind": "query",
-                      "name": "category",
-                      "orig": "category",
-                      "type": "`$STRING`",
-                    },
-                    {
-                      "kind": "query",
-                      "name": "creator",
-                      "orig": "creator",
-                      "type": "`$STRING`",
-                    },
-                    {
-                      "kind": "query",
-                      "name": "excluded_source",
-                      "orig": "excluded_source",
-                      "type": "`$STRING`",
-                    },
-                    {
-                      "kind": "query",
-                      "name": "extension",
-                      "orig": "extension",
-                      "type": "`$STRING`",
-                    },
-                    {
-                      "example": True,
-                      "kind": "query",
-                      "name": "filter_dead",
-                      "orig": "filter_dead",
-                      "type": "`$BOOLEAN`",
-                    },
-                    {
-                      "kind": "query",
-                      "name": "length",
-                      "orig": "length",
-                      "type": "`$STRING`",
-                    },
-                    {
-                      "kind": "query",
-                      "name": "license",
-                      "orig": "license",
-                      "type": "`$STRING`",
-                    },
-                    {
-                      "kind": "query",
-                      "name": "license_type",
-                      "orig": "license_type",
-                      "type": "`$STRING`",
-                    },
-                    {
-                      "example": False,
-                      "kind": "query",
-                      "name": "mature",
-                      "orig": "mature",
-                      "type": "`$BOOLEAN`",
-                    },
-                    {
-                      "example": 1,
-                      "kind": "query",
-                      "name": "page",
-                      "orig": "page",
-                      "type": "`$INTEGER`",
-                    },
-                    {
-                      "example": 20,
-                      "kind": "query",
-                      "name": "page_size",
-                      "orig": "page_size",
-                      "type": "`$INTEGER`",
-                    },
-                    {
-                      "example": False,
-                      "kind": "query",
-                      "name": "peak",
-                      "orig": "peak",
-                      "type": "`$BOOLEAN`",
-                    },
-                    {
-                      "kind": "query",
-                      "name": "q",
-                      "orig": "q",
-                      "type": "`$STRING`",
-                    },
-                    {
-                      "kind": "query",
-                      "name": "source",
-                      "orig": "source",
-                      "type": "`$STRING`",
-                    },
-                    {
-                      "kind": "query",
-                      "name": "tag",
-                      "orig": "tag",
-                      "type": "`$STRING`",
-                    },
-                    {
-                      "kind": "query",
-                      "name": "title",
-                      "orig": "title",
-                      "type": "`$STRING`",
-                    },
-                    {
-                      "example": False,
-                      "kind": "query",
-                      "name": "unstable_authority",
-                      "orig": "unstable_authority",
-                      "type": "`$BOOLEAN`",
-                    },
-                    {
-                      "example": 1,
-                      "kind": "query",
-                      "name": "unstable_authority_boost",
-                      "orig": "unstable_authority_boost",
-                      "type": "`$NUMBER`",
-                    },
-                    {
-                      "kind": "query",
-                      "name": "unstable_collection",
-                      "orig": "unstable_collection",
-                      "type": "`$STRING`",
-                    },
-                    {
-                      "example": False,
-                      "kind": "query",
-                      "name": "unstable_include_sensitive_result",
-                      "orig": "unstable_include_sensitive_result",
-                      "type": "`$BOOLEAN`",
-                    },
-                    {
-                      "example": "relevance",
-                      "kind": "query",
-                      "name": "unstable_sort_by",
-                      "orig": "unstable_sort_by",
-                      "type": "`$STRING`",
-                    },
-                    {
-                      "example": "desc",
-                      "kind": "query",
-                      "name": "unstable_sort_dir",
-                      "orig": "unstable_sort_dir",
-                      "type": "`$STRING`",
-                    },
-                    {
-                      "kind": "query",
-                      "name": "unstable_tag",
-                      "orig": "unstable_tag",
-                      "type": "`$STRING`",
-                    },
-                  ],
-                },
                 "kind": "http",
                 "method": "GET",
                 "orig": "/v1/audio/",
@@ -520,6 +398,167 @@ def make_config():
                     "lit": "audio",
                   },
                 ],
+                "parts": [
+                  "v1",
+                  "audio",
+                ],
+                "rename": {},
+                "transform": {
+                  "req": "`reqdata`",
+                  "res": "`body`",
+                },
+                "args": {
+                  "query": [
+                    {
+                      "name": "category",
+                      "orig": "category",
+                      "type": "`$STRING`",
+                      "kind": "query",
+                    },
+                    {
+                      "name": "creator",
+                      "orig": "creator",
+                      "type": "`$STRING`",
+                      "kind": "query",
+                    },
+                    {
+                      "name": "excluded_source",
+                      "orig": "excluded_source",
+                      "type": "`$STRING`",
+                      "kind": "query",
+                    },
+                    {
+                      "name": "extension",
+                      "orig": "extension",
+                      "type": "`$STRING`",
+                      "kind": "query",
+                    },
+                    {
+                      "name": "filter_dead",
+                      "orig": "filter_dead",
+                      "type": "`$BOOLEAN`",
+                      "kind": "query",
+                      "example": True,
+                    },
+                    {
+                      "name": "length",
+                      "orig": "length",
+                      "type": "`$STRING`",
+                      "kind": "query",
+                    },
+                    {
+                      "name": "license",
+                      "orig": "license",
+                      "type": "`$STRING`",
+                      "kind": "query",
+                    },
+                    {
+                      "name": "license_type",
+                      "orig": "license_type",
+                      "type": "`$STRING`",
+                      "kind": "query",
+                    },
+                    {
+                      "name": "mature",
+                      "orig": "mature",
+                      "type": "`$BOOLEAN`",
+                      "kind": "query",
+                      "example": False,
+                    },
+                    {
+                      "name": "page",
+                      "orig": "page",
+                      "type": "`$INTEGER`",
+                      "kind": "query",
+                      "example": 1,
+                    },
+                    {
+                      "name": "page_size",
+                      "orig": "page_size",
+                      "type": "`$INTEGER`",
+                      "kind": "query",
+                      "example": 20,
+                    },
+                    {
+                      "name": "peak",
+                      "orig": "peak",
+                      "type": "`$BOOLEAN`",
+                      "kind": "query",
+                      "example": False,
+                    },
+                    {
+                      "name": "q",
+                      "orig": "q",
+                      "type": "`$STRING`",
+                      "kind": "query",
+                    },
+                    {
+                      "name": "source",
+                      "orig": "source",
+                      "type": "`$STRING`",
+                      "kind": "query",
+                    },
+                    {
+                      "name": "tag",
+                      "orig": "tag",
+                      "type": "`$STRING`",
+                      "kind": "query",
+                    },
+                    {
+                      "name": "title",
+                      "orig": "title",
+                      "type": "`$STRING`",
+                      "kind": "query",
+                    },
+                    {
+                      "name": "unstable_authority",
+                      "orig": "unstable_authority",
+                      "type": "`$BOOLEAN`",
+                      "kind": "query",
+                      "example": False,
+                    },
+                    {
+                      "name": "unstable_authority_boost",
+                      "orig": "unstable_authority_boost",
+                      "type": "`$NUMBER`",
+                      "kind": "query",
+                      "example": 1,
+                    },
+                    {
+                      "name": "unstable_collection",
+                      "orig": "unstable_collection",
+                      "type": "`$STRING`",
+                      "kind": "query",
+                    },
+                    {
+                      "name": "unstable_include_sensitive_result",
+                      "orig": "unstable_include_sensitive_result",
+                      "type": "`$BOOLEAN`",
+                      "kind": "query",
+                      "example": False,
+                    },
+                    {
+                      "name": "unstable_sort_by",
+                      "orig": "unstable_sort_by",
+                      "type": "`$STRING`",
+                      "kind": "query",
+                      "example": "relevance",
+                    },
+                    {
+                      "name": "unstable_sort_dir",
+                      "orig": "unstable_sort_dir",
+                      "type": "`$STRING`",
+                      "kind": "query",
+                      "example": "desc",
+                    },
+                    {
+                      "name": "unstable_tag",
+                      "orig": "unstable_tag",
+                      "type": "`$STRING`",
+                      "kind": "query",
+                    },
+                  ],
+                },
                 "select": {
                   "exist": [
                     "category",
@@ -547,27 +586,8 @@ def make_config():
                     "unstable_tag",
                   ],
                 },
-                "transform": {
-                  "req": "`reqdata`",
-                  "res": "`body`",
-                },
-                "parts": [
-                  "v1",
-                  "audio",
-                ],
               },
               {
-                "args": {
-                  "params": [
-                    {
-                      "kind": "param",
-                      "name": "identifier",
-                      "orig": "identifier",
-                      "reqd": True,
-                      "type": "`$STRING`",
-                    },
-                  ],
-                },
                 "kind": "http",
                 "method": "GET",
                 "orig": "/v1/audio/{identifier}/related/",
@@ -585,35 +605,36 @@ def make_config():
                     "lit": "related",
                   },
                 ],
-                "select": {
-                  "$action": "related",
-                  "exist": [
-                    "identifier",
-                  ],
-                },
-                "transform": {
-                  "req": "`reqdata`",
-                  "res": "`body`",
-                },
                 "parts": [
                   "v1",
                   "audio",
                   "{identifier}",
                   "related",
                 ],
-              },
-              {
+                "rename": {},
+                "transform": {
+                  "req": "`reqdata`",
+                  "res": "`body`",
+                },
                 "args": {
                   "params": [
                     {
-                      "kind": "param",
                       "name": "identifier",
                       "orig": "identifier",
-                      "reqd": True,
                       "type": "`$STRING`",
+                      "kind": "param",
+                      "reqd": True,
                     },
                   ],
                 },
+                "select": {
+                  "$action": "related",
+                  "exist": [
+                    "identifier",
+                  ],
+                },
+              },
+              {
                 "kind": "http",
                 "method": "GET",
                 "orig": "/v1/audio/{identifier}/waveform/",
@@ -631,25 +652,36 @@ def make_config():
                     "lit": "waveform",
                   },
                 ],
-                "select": {
-                  "$action": "waveform",
-                  "exist": [
-                    "identifier",
-                  ],
-                },
-                "transform": {
-                  "req": "`reqdata`",
-                  "res": "`body.points`",
-                },
                 "parts": [
                   "v1",
                   "audio",
                   "{identifier}",
                   "waveform",
                 ],
+                "rename": {},
+                "transform": {
+                  "req": "`reqdata`",
+                  "res": "`body.points`",
+                },
+                "args": {
+                  "params": [
+                    {
+                      "name": "identifier",
+                      "orig": "identifier",
+                      "type": "`$STRING`",
+                      "kind": "param",
+                      "reqd": True,
+                    },
+                  ],
+                },
+                "select": {
+                  "$action": "waveform",
+                  "exist": [
+                    "identifier",
+                  ],
+                },
               },
               {
-                "args": {},
                 "kind": "http",
                 "method": "GET",
                 "orig": "/v1/audio/stats/",
@@ -664,18 +696,20 @@ def make_config():
                     "lit": "stats",
                   },
                 ],
-                "select": {
-                  "$action": "stat",
-                },
-                "transform": {
-                  "req": "`reqdata`",
-                  "res": "`body`",
-                },
                 "parts": [
                   "v1",
                   "audio",
                   "stats",
                 ],
+                "rename": {},
+                "transform": {
+                  "req": "`reqdata`",
+                  "res": "`body`",
+                },
+                "args": {},
+                "select": {
+                  "$action": "stat",
+                },
               },
             ],
           },
@@ -684,32 +718,6 @@ def make_config():
             "name": "load",
             "points": [
               {
-                "args": {
-                  "params": [
-                    {
-                      "kind": "param",
-                      "name": "identifier",
-                      "orig": "identifier",
-                      "reqd": True,
-                      "type": "`$STRING`",
-                    },
-                  ],
-                  "query": [
-                    {
-                      "kind": "query",
-                      "name": "compressed",
-                      "orig": "compressed",
-                      "type": "`$BOOLEAN`",
-                    },
-                    {
-                      "example": False,
-                      "kind": "query",
-                      "name": "full_size",
-                      "orig": "full_size",
-                      "type": "`$BOOLEAN`",
-                    },
-                  ],
-                },
                 "kind": "http",
                 "method": "GET",
                 "orig": "/v1/audio/{identifier}/thumb/",
@@ -727,6 +735,43 @@ def make_config():
                     "lit": "thumb",
                   },
                 ],
+                "parts": [
+                  "v1",
+                  "audio",
+                  "{identifier}",
+                  "thumb",
+                ],
+                "rename": {},
+                "transform": {
+                  "req": "`reqdata`",
+                  "res": "`body`",
+                },
+                "args": {
+                  "params": [
+                    {
+                      "name": "identifier",
+                      "orig": "identifier",
+                      "type": "`$STRING`",
+                      "kind": "param",
+                      "reqd": True,
+                    },
+                  ],
+                  "query": [
+                    {
+                      "name": "compressed",
+                      "orig": "compressed",
+                      "type": "`$BOOLEAN`",
+                      "kind": "query",
+                    },
+                    {
+                      "name": "full_size",
+                      "orig": "full_size",
+                      "type": "`$BOOLEAN`",
+                      "kind": "query",
+                      "example": False,
+                    },
+                  ],
+                },
                 "select": {
                   "$action": "thumb",
                   "exist": [
@@ -735,44 +780,8 @@ def make_config():
                     "identifier",
                   ],
                 },
-                "transform": {
-                  "req": "`reqdata`",
-                  "res": "`body`",
-                },
-                "parts": [
-                  "v1",
-                  "audio",
-                  "{identifier}",
-                  "thumb",
-                ],
               },
               {
-                "args": {
-                  "params": [
-                    {
-                      "kind": "param",
-                      "name": "identifier",
-                      "orig": "identifier",
-                      "reqd": True,
-                      "type": "`$STRING`",
-                    },
-                  ],
-                  "query": [
-                    {
-                      "kind": "query",
-                      "name": "compressed",
-                      "orig": "compressed",
-                      "type": "`$BOOLEAN`",
-                    },
-                    {
-                      "example": False,
-                      "kind": "query",
-                      "name": "full_size",
-                      "orig": "full_size",
-                      "type": "`$BOOLEAN`",
-                    },
-                  ],
-                },
                 "kind": "http",
                 "method": "GET",
                 "orig": "/v1/images/{identifier}/thumb/",
@@ -790,6 +799,43 @@ def make_config():
                     "lit": "thumb",
                   },
                 ],
+                "parts": [
+                  "v1",
+                  "images",
+                  "{identifier}",
+                  "thumb",
+                ],
+                "rename": {},
+                "transform": {
+                  "req": "`reqdata`",
+                  "res": "`body`",
+                },
+                "args": {
+                  "params": [
+                    {
+                      "name": "identifier",
+                      "orig": "identifier",
+                      "type": "`$STRING`",
+                      "kind": "param",
+                      "reqd": True,
+                    },
+                  ],
+                  "query": [
+                    {
+                      "name": "compressed",
+                      "orig": "compressed",
+                      "type": "`$BOOLEAN`",
+                      "kind": "query",
+                    },
+                    {
+                      "name": "full_size",
+                      "orig": "full_size",
+                      "type": "`$BOOLEAN`",
+                      "kind": "query",
+                      "example": False,
+                    },
+                  ],
+                },
                 "select": {
                   "exist": [
                     "compressed",
@@ -797,37 +843,11 @@ def make_config():
                     "identifier",
                   ],
                 },
-                "transform": {
-                  "req": "`reqdata`",
-                  "res": "`body`",
-                },
-                "parts": [
-                  "v1",
-                  "images",
-                  "{identifier}",
-                  "thumb",
-                ],
               },
               {
-                "args": {
-                  "params": [
-                    {
-                      "kind": "param",
-                      "name": "id",
-                      "orig": "identifier",
-                      "reqd": True,
-                      "type": "`$STRING`",
-                    },
-                  ],
-                },
                 "kind": "http",
                 "method": "GET",
                 "orig": "/v1/audio/{identifier}/",
-                "rename": {
-                  "param": {
-                    "identifier": "id",
-                  },
-                },
                 "segments": [
                   {
                     "lit": "v1",
@@ -839,20 +859,36 @@ def make_config():
                     "var": "id",
                   },
                 ],
-                "select": {
-                  "exist": [
-                    "id",
-                  ],
-                },
-                "transform": {
-                  "req": "`reqdata`",
-                  "res": "`body`",
-                },
                 "parts": [
                   "v1",
                   "audio",
                   "{id}",
                 ],
+                "rename": {
+                  "param": {
+                    "identifier": "id",
+                  },
+                },
+                "transform": {
+                  "req": "`reqdata`",
+                  "res": "`body`",
+                },
+                "args": {
+                  "params": [
+                    {
+                      "name": "id",
+                      "orig": "identifier",
+                      "type": "`$STRING`",
+                      "kind": "param",
+                      "reqd": True,
+                    },
+                  ],
+                },
+                "select": {
+                  "exist": [
+                    "id",
+                  ],
+                },
               },
             ],
           },
@@ -860,10 +896,7 @@ def make_config():
         "relations": {
           "ancestors": [
             [
-              "audio",
-            ],
-            [
-              "image",
+              "$.main.kit.entity.image",
             ],
           ],
         },
@@ -872,143 +905,167 @@ def make_config():
         "fields": [
           {
             "name": "attribution",
-            "readOnly": True,
+            "title": "Attribution",
+            "type": "`$STRING`",
             "req": True,
             "short": "Legally valid attribution for the media item in plain-text English.",
-            "type": "`$STRING`",
+            "readOnly": True,
           },
           {
             "name": "category",
-            "short": "The top-level classification of this media file.",
+            "title": "Category",
             "type": "`$STRING`",
+            "short": "The top-level classification of this media file.",
           },
           {
             "name": "creator",
-            "short": "The name of the media creator.",
+            "title": "Creator",
             "type": "`$STRING`",
+            "short": "The name of the media creator.",
           },
           {
             "name": "creator_url",
-            "short": "A direct link to the media creator.",
+            "title": "Creator Url",
             "type": "`$STRING`",
+            "short": "A direct link to the media creator.",
           },
           {
-            "format": "uri",
             "name": "detail_url",
-            "readOnly": True,
+            "title": "Detail Url",
+            "type": "`$STRING`",
             "req": True,
             "short": "A direct link to the detail view of this audio file.",
-            "type": "`$STRING`",
+            "readOnly": True,
+            "format": "uri",
           },
           {
             "name": "fields_matched",
+            "title": "Fields Matched",
+            "type": "`$ARRAY`",
             "req": True,
             "short": "List the fields that matched the query for this result.",
-            "type": "`$ARRAY`",
           },
           {
             "name": "filesize",
-            "short": "Number in bytes, e.g.",
+            "title": "Filesize",
             "type": "`$INTEGER`",
+            "short": "Number in bytes, e.g.",
           },
           {
             "name": "filetype",
-            "short": "The type of the file, related to the file extension.",
+            "title": "Filetype",
             "type": "`$STRING`",
+            "short": "The type of the file, related to the file extension.",
           },
           {
             "name": "foreign_landing_url",
-            "short": "The landing page of the work.",
+            "title": "Foreign Landing Url",
             "type": "`$STRING`",
+            "short": "The landing page of the work.",
           },
           {
             "name": "height",
-            "short": "The height of the image in pixels.",
+            "title": "Height",
             "type": "`$INTEGER`",
+            "short": "The height of the image in pixels.",
           },
           {
             "name": "id",
+            "title": "Id",
+            "type": "`$STRING`",
             "req": True,
             "short": "Our unique identifier for an open-licensed work.",
-            "type": "`$STRING`",
           },
           {
-            "format": "date-time",
             "name": "indexed_on",
+            "title": "Indexed On",
+            "type": "`$STRING`",
             "req": True,
             "short": "The timestamp of when the media was indexed by Openverse.",
-            "type": "`$STRING`",
+            "format": "date-time",
           },
           {
             "name": "license",
+            "title": "License",
+            "type": "`$STRING`",
             "req": True,
             "short": "The name of license for the media.",
-            "type": "`$STRING`",
           },
           {
             "name": "license_url",
-            "readOnly": True,
+            "title": "License Url",
+            "type": "`$STRING`",
             "req": True,
             "short": "A direct link to the license deed or legal terms.",
-            "type": "`$STRING`",
+            "readOnly": True,
           },
           {
             "name": "license_version",
-            "short": "The version of the media license.",
+            "title": "License Version",
             "type": "`$STRING`",
+            "short": "The version of the media license.",
           },
           {
             "name": "mature",
+            "title": "Mature",
+            "type": "`$BOOLEAN`",
             "req": True,
             "short": "Whether the media item is marked as mature",
-            "type": "`$BOOLEAN`",
           },
           {
             "name": "provider",
-            "short": "The content provider, e.g.",
+            "title": "Provider",
             "type": "`$STRING`",
+            "short": "The content provider, e.g.",
           },
           {
-            "format": "uri",
             "name": "related_url",
-            "readOnly": True,
+            "title": "Related Url",
+            "type": "`$STRING`",
             "req": True,
             "short": "A link to an endpoint that provides similar audio files.",
-            "type": "`$STRING`",
+            "readOnly": True,
+            "format": "uri",
           },
           {
             "name": "source",
-            "short": "The source of the data, meaning a particular dataset.",
+            "title": "Source",
             "type": "`$STRING`",
+            "short": "The source of the data, meaning a particular dataset.",
           },
           {
             "name": "tags",
+            "title": "Tags",
+            "type": "`$ARRAY`",
             "req": True,
             "short": "Tags with detailed metadata, such as accuracy.",
-            "type": "`$ARRAY`",
           },
           {
-            "format": "uri",
             "name": "thumbnail",
-            "readOnly": True,
+            "title": "Thumbnail",
+            "type": "`$STRING`",
             "req": True,
             "short": "A direct link to the miniature artwork.",
-            "type": "`$STRING`",
+            "readOnly": True,
+            "format": "uri",
           },
           {
             "name": "title",
-            "short": "The name of the media.",
+            "title": "Title",
             "type": "`$STRING`",
+            "short": "The name of the media.",
           },
           {
             "name": "url",
-            "short": "The actual URL to the media file.",
+            "title": "Url",
             "type": "`$STRING`",
+            "short": "The actual URL to the media file.",
           },
           {
             "name": "width",
-            "short": "The width of the image in pixels.",
+            "title": "Width",
             "type": "`$INTEGER`",
+            "short": "The width of the image in pixels.",
           },
         ],
         "id": {
@@ -1022,17 +1079,6 @@ def make_config():
             "name": "create",
             "points": [
               {
-                "args": {
-                  "params": [
-                    {
-                      "kind": "param",
-                      "name": "identifier",
-                      "orig": "identifier",
-                      "reqd": True,
-                      "type": "`$STRING`",
-                    },
-                  ],
-                },
                 "kind": "http",
                 "method": "POST",
                 "orig": "/v1/images/{identifier}/report/",
@@ -1050,22 +1096,34 @@ def make_config():
                     "lit": "report",
                   },
                 ],
-                "select": {
-                  "$action": "report",
-                  "exist": [
-                    "identifier",
-                  ],
-                },
-                "transform": {
-                  "req": "`reqdata`",
-                  "res": "`body.reason`",
-                },
                 "parts": [
                   "v1",
                   "images",
                   "{identifier}",
                   "report",
                 ],
+                "rename": {},
+                "transform": {
+                  "req": "`reqdata`",
+                  "res": "`body.reason`",
+                },
+                "args": {
+                  "params": [
+                    {
+                      "name": "identifier",
+                      "orig": "identifier",
+                      "type": "`$STRING`",
+                      "kind": "param",
+                      "reqd": True,
+                    },
+                  ],
+                },
+                "select": {
+                  "$action": "report",
+                  "exist": [
+                    "identifier",
+                  ],
+                },
               },
             ],
           },
@@ -1074,157 +1132,6 @@ def make_config():
             "name": "list",
             "points": [
               {
-                "args": {
-                  "query": [
-                    {
-                      "kind": "query",
-                      "name": "aspect_ratio",
-                      "orig": "aspect_ratio",
-                      "type": "`$STRING`",
-                    },
-                    {
-                      "kind": "query",
-                      "name": "category",
-                      "orig": "category",
-                      "type": "`$STRING`",
-                    },
-                    {
-                      "kind": "query",
-                      "name": "creator",
-                      "orig": "creator",
-                      "type": "`$STRING`",
-                    },
-                    {
-                      "kind": "query",
-                      "name": "excluded_source",
-                      "orig": "excluded_source",
-                      "type": "`$STRING`",
-                    },
-                    {
-                      "kind": "query",
-                      "name": "extension",
-                      "orig": "extension",
-                      "type": "`$STRING`",
-                    },
-                    {
-                      "example": True,
-                      "kind": "query",
-                      "name": "filter_dead",
-                      "orig": "filter_dead",
-                      "type": "`$BOOLEAN`",
-                    },
-                    {
-                      "kind": "query",
-                      "name": "license",
-                      "orig": "license",
-                      "type": "`$STRING`",
-                    },
-                    {
-                      "kind": "query",
-                      "name": "license_type",
-                      "orig": "license_type",
-                      "type": "`$STRING`",
-                    },
-                    {
-                      "example": False,
-                      "kind": "query",
-                      "name": "mature",
-                      "orig": "mature",
-                      "type": "`$BOOLEAN`",
-                    },
-                    {
-                      "example": 1,
-                      "kind": "query",
-                      "name": "page",
-                      "orig": "page",
-                      "type": "`$INTEGER`",
-                    },
-                    {
-                      "example": 20,
-                      "kind": "query",
-                      "name": "page_size",
-                      "orig": "page_size",
-                      "type": "`$INTEGER`",
-                    },
-                    {
-                      "kind": "query",
-                      "name": "q",
-                      "orig": "q",
-                      "type": "`$STRING`",
-                    },
-                    {
-                      "kind": "query",
-                      "name": "size",
-                      "orig": "size",
-                      "type": "`$STRING`",
-                    },
-                    {
-                      "kind": "query",
-                      "name": "source",
-                      "orig": "source",
-                      "type": "`$STRING`",
-                    },
-                    {
-                      "kind": "query",
-                      "name": "tag",
-                      "orig": "tag",
-                      "type": "`$STRING`",
-                    },
-                    {
-                      "kind": "query",
-                      "name": "title",
-                      "orig": "title",
-                      "type": "`$STRING`",
-                    },
-                    {
-                      "example": False,
-                      "kind": "query",
-                      "name": "unstable_authority",
-                      "orig": "unstable_authority",
-                      "type": "`$BOOLEAN`",
-                    },
-                    {
-                      "example": 1,
-                      "kind": "query",
-                      "name": "unstable_authority_boost",
-                      "orig": "unstable_authority_boost",
-                      "type": "`$NUMBER`",
-                    },
-                    {
-                      "kind": "query",
-                      "name": "unstable_collection",
-                      "orig": "unstable_collection",
-                      "type": "`$STRING`",
-                    },
-                    {
-                      "example": False,
-                      "kind": "query",
-                      "name": "unstable_include_sensitive_result",
-                      "orig": "unstable_include_sensitive_result",
-                      "type": "`$BOOLEAN`",
-                    },
-                    {
-                      "example": "relevance",
-                      "kind": "query",
-                      "name": "unstable_sort_by",
-                      "orig": "unstable_sort_by",
-                      "type": "`$STRING`",
-                    },
-                    {
-                      "example": "desc",
-                      "kind": "query",
-                      "name": "unstable_sort_dir",
-                      "orig": "unstable_sort_dir",
-                      "type": "`$STRING`",
-                    },
-                    {
-                      "kind": "query",
-                      "name": "unstable_tag",
-                      "orig": "unstable_tag",
-                      "type": "`$STRING`",
-                    },
-                  ],
-                },
                 "kind": "http",
                 "method": "GET",
                 "orig": "/v1/images/",
@@ -1236,6 +1143,166 @@ def make_config():
                     "lit": "images",
                   },
                 ],
+                "parts": [
+                  "v1",
+                  "images",
+                ],
+                "rename": {},
+                "transform": {
+                  "req": "`reqdata`",
+                  "res": "`body`",
+                },
+                "args": {
+                  "query": [
+                    {
+                      "name": "aspect_ratio",
+                      "orig": "aspect_ratio",
+                      "type": "`$STRING`",
+                      "kind": "query",
+                    },
+                    {
+                      "name": "category",
+                      "orig": "category",
+                      "type": "`$STRING`",
+                      "kind": "query",
+                    },
+                    {
+                      "name": "creator",
+                      "orig": "creator",
+                      "type": "`$STRING`",
+                      "kind": "query",
+                    },
+                    {
+                      "name": "excluded_source",
+                      "orig": "excluded_source",
+                      "type": "`$STRING`",
+                      "kind": "query",
+                    },
+                    {
+                      "name": "extension",
+                      "orig": "extension",
+                      "type": "`$STRING`",
+                      "kind": "query",
+                    },
+                    {
+                      "name": "filter_dead",
+                      "orig": "filter_dead",
+                      "type": "`$BOOLEAN`",
+                      "kind": "query",
+                      "example": True,
+                    },
+                    {
+                      "name": "license",
+                      "orig": "license",
+                      "type": "`$STRING`",
+                      "kind": "query",
+                    },
+                    {
+                      "name": "license_type",
+                      "orig": "license_type",
+                      "type": "`$STRING`",
+                      "kind": "query",
+                    },
+                    {
+                      "name": "mature",
+                      "orig": "mature",
+                      "type": "`$BOOLEAN`",
+                      "kind": "query",
+                      "example": False,
+                    },
+                    {
+                      "name": "page",
+                      "orig": "page",
+                      "type": "`$INTEGER`",
+                      "kind": "query",
+                      "example": 1,
+                    },
+                    {
+                      "name": "page_size",
+                      "orig": "page_size",
+                      "type": "`$INTEGER`",
+                      "kind": "query",
+                      "example": 20,
+                    },
+                    {
+                      "name": "q",
+                      "orig": "q",
+                      "type": "`$STRING`",
+                      "kind": "query",
+                    },
+                    {
+                      "name": "size",
+                      "orig": "size",
+                      "type": "`$STRING`",
+                      "kind": "query",
+                    },
+                    {
+                      "name": "source",
+                      "orig": "source",
+                      "type": "`$STRING`",
+                      "kind": "query",
+                    },
+                    {
+                      "name": "tag",
+                      "orig": "tag",
+                      "type": "`$STRING`",
+                      "kind": "query",
+                    },
+                    {
+                      "name": "title",
+                      "orig": "title",
+                      "type": "`$STRING`",
+                      "kind": "query",
+                    },
+                    {
+                      "name": "unstable_authority",
+                      "orig": "unstable_authority",
+                      "type": "`$BOOLEAN`",
+                      "kind": "query",
+                      "example": False,
+                    },
+                    {
+                      "name": "unstable_authority_boost",
+                      "orig": "unstable_authority_boost",
+                      "type": "`$NUMBER`",
+                      "kind": "query",
+                      "example": 1,
+                    },
+                    {
+                      "name": "unstable_collection",
+                      "orig": "unstable_collection",
+                      "type": "`$STRING`",
+                      "kind": "query",
+                    },
+                    {
+                      "name": "unstable_include_sensitive_result",
+                      "orig": "unstable_include_sensitive_result",
+                      "type": "`$BOOLEAN`",
+                      "kind": "query",
+                      "example": False,
+                    },
+                    {
+                      "name": "unstable_sort_by",
+                      "orig": "unstable_sort_by",
+                      "type": "`$STRING`",
+                      "kind": "query",
+                      "example": "relevance",
+                    },
+                    {
+                      "name": "unstable_sort_dir",
+                      "orig": "unstable_sort_dir",
+                      "type": "`$STRING`",
+                      "kind": "query",
+                      "example": "desc",
+                    },
+                    {
+                      "name": "unstable_tag",
+                      "orig": "unstable_tag",
+                      "type": "`$STRING`",
+                      "kind": "query",
+                    },
+                  ],
+                },
                 "select": {
                   "exist": [
                     "aspect_ratio",
@@ -1263,27 +1330,8 @@ def make_config():
                     "unstable_tag",
                   ],
                 },
-                "transform": {
-                  "req": "`reqdata`",
-                  "res": "`body`",
-                },
-                "parts": [
-                  "v1",
-                  "images",
-                ],
               },
               {
-                "args": {
-                  "params": [
-                    {
-                      "kind": "param",
-                      "name": "identifier",
-                      "orig": "identifier",
-                      "reqd": True,
-                      "type": "`$STRING`",
-                    },
-                  ],
-                },
                 "kind": "http",
                 "method": "GET",
                 "orig": "/v1/images/{identifier}/related/",
@@ -1301,25 +1349,36 @@ def make_config():
                     "lit": "related",
                   },
                 ],
-                "select": {
-                  "$action": "related",
-                  "exist": [
-                    "identifier",
-                  ],
-                },
-                "transform": {
-                  "req": "`reqdata`",
-                  "res": "`body`",
-                },
                 "parts": [
                   "v1",
                   "images",
                   "{identifier}",
                   "related",
                 ],
+                "rename": {},
+                "transform": {
+                  "req": "`reqdata`",
+                  "res": "`body`",
+                },
+                "args": {
+                  "params": [
+                    {
+                      "name": "identifier",
+                      "orig": "identifier",
+                      "type": "`$STRING`",
+                      "kind": "param",
+                      "reqd": True,
+                    },
+                  ],
+                },
+                "select": {
+                  "$action": "related",
+                  "exist": [
+                    "identifier",
+                  ],
+                },
               },
               {
-                "args": {},
                 "kind": "http",
                 "method": "GET",
                 "orig": "/v1/images/stats/",
@@ -1334,18 +1393,20 @@ def make_config():
                     "lit": "stats",
                   },
                 ],
-                "select": {
-                  "$action": "stat",
-                },
-                "transform": {
-                  "req": "`reqdata`",
-                  "res": "`body`",
-                },
                 "parts": [
                   "v1",
                   "images",
                   "stats",
                 ],
+                "rename": {},
+                "transform": {
+                  "req": "`reqdata`",
+                  "res": "`body`",
+                },
+                "args": {},
+                "select": {
+                  "$action": "stat",
+                },
               },
             ],
           },
@@ -1354,25 +1415,9 @@ def make_config():
             "name": "load",
             "points": [
               {
-                "args": {
-                  "params": [
-                    {
-                      "kind": "param",
-                      "name": "id",
-                      "orig": "identifier",
-                      "reqd": True,
-                      "type": "`$STRING`",
-                    },
-                  ],
-                },
                 "kind": "http",
                 "method": "GET",
                 "orig": "/v1/images/{identifier}/",
-                "rename": {
-                  "param": {
-                    "identifier": "id",
-                  },
-                },
                 "segments": [
                   {
                     "lit": "v1",
@@ -1384,33 +1429,38 @@ def make_config():
                     "var": "id",
                   },
                 ],
-                "select": {
-                  "exist": [
-                    "id",
-                  ],
-                },
-                "transform": {
-                  "req": "`reqdata`",
-                  "res": "`body`",
-                },
                 "parts": [
                   "v1",
                   "images",
                   "{id}",
                 ],
-              },
-              {
+                "rename": {
+                  "param": {
+                    "identifier": "id",
+                  },
+                },
+                "transform": {
+                  "req": "`reqdata`",
+                  "res": "`body`",
+                },
                 "args": {
-                  "query": [
+                  "params": [
                     {
-                      "kind": "query",
-                      "name": "url",
-                      "orig": "url",
-                      "reqd": True,
+                      "name": "id",
+                      "orig": "identifier",
                       "type": "`$STRING`",
+                      "kind": "param",
+                      "reqd": True,
                     },
                   ],
                 },
+                "select": {
+                  "exist": [
+                    "id",
+                  ],
+                },
+              },
+              {
                 "kind": "http",
                 "method": "GET",
                 "orig": "/v1/images/oembed/",
@@ -1425,53 +1475,64 @@ def make_config():
                     "lit": "oembed",
                   },
                 ],
+                "parts": [
+                  "v1",
+                  "images",
+                  "oembed",
+                ],
+                "rename": {},
+                "transform": {
+                  "req": "`reqdata`",
+                  "res": "`body`",
+                },
+                "args": {
+                  "query": [
+                    {
+                      "name": "url",
+                      "orig": "url",
+                      "type": "`$STRING`",
+                      "kind": "query",
+                      "reqd": True,
+                    },
+                  ],
+                },
                 "select": {
                   "$action": "oembed",
                   "exist": [
                     "url",
                   ],
                 },
-                "transform": {
-                  "req": "`reqdata`",
-                  "res": "`body`",
-                },
-                "parts": [
-                  "v1",
-                  "images",
-                  "oembed",
-                ],
               },
             ],
           },
         },
         "relations": {
-          "ancestors": [
-            [
-              "image",
-            ],
-          ],
+          "ancestors": [],
         },
       },
       "o_auth2_application": {
         "fields": [
           {
             "name": "description",
+            "title": "Description",
+            "type": "`$STRING`",
             "req": True,
             "short": "A description of what you are trying to achieve with your project using the API.",
-            "type": "`$STRING`",
           },
           {
-            "format": "email",
             "name": "email",
+            "title": "Email",
+            "type": "`$STRING`",
             "req": True,
             "short": "A valid email that we can reach you at if we have any questions about your use case or data consumption.",
-            "type": "`$STRING`",
+            "format": "email",
           },
           {
             "name": "name",
+            "title": "Name",
+            "type": "`$STRING`",
             "req": True,
             "short": "A unique human-readable name for your application or project requiring access to the Openverse API.",
-            "type": "`$STRING`",
           },
         ],
         "name": "o_auth2_application",
@@ -1481,7 +1542,6 @@ def make_config():
             "name": "create",
             "points": [
               {
-                "args": {},
                 "kind": "http",
                 "method": "POST",
                 "orig": "/v1/auth_tokens/register/",
@@ -1496,16 +1556,18 @@ def make_config():
                     "lit": "register",
                   },
                 ],
-                "select": {},
-                "transform": {
-                  "req": "`reqdata`",
-                  "res": "`body`",
-                },
                 "parts": [
                   "v1",
                   "auth_tokens",
                   "register",
                 ],
+                "rename": {},
+                "transform": {
+                  "req": "`reqdata`",
+                  "res": "`body`",
+                },
+                "args": {},
+                "select": {},
               },
             ],
           },
@@ -1518,27 +1580,31 @@ def make_config():
         "fields": [
           {
             "name": "rate_limit_model",
+            "title": "Rate Limit Model",
+            "type": "`$STRING`",
             "req": True,
             "short": "The type of rate limit applied to your key.",
-            "type": "`$STRING`",
           },
           {
             "name": "requests_this_minute",
+            "title": "Requests This Minute",
+            "type": "`$INTEGER`",
             "req": True,
             "short": "The number of requests your key has performed in the last minute.",
-            "type": "`$INTEGER`",
           },
           {
             "name": "requests_today",
+            "title": "Requests Today",
+            "type": "`$INTEGER`",
             "req": True,
             "short": "The number of requests your key has performed in the last day.",
-            "type": "`$INTEGER`",
           },
           {
             "name": "verified",
+            "title": "Verified",
+            "type": "`$BOOLEAN`",
             "req": True,
             "short": "Whether the application has verified the submitted email address.",
-            "type": "`$BOOLEAN`",
           },
         ],
         "name": "o_auth2_key_info",
@@ -1548,7 +1614,6 @@ def make_config():
             "name": "load",
             "points": [
               {
-                "args": {},
                 "kind": "http",
                 "method": "GET",
                 "orig": "/v1/rate_limit/",
@@ -1560,15 +1625,17 @@ def make_config():
                     "lit": "rate_limit",
                   },
                 ],
-                "select": {},
-                "transform": {
-                  "req": "`reqdata`",
-                  "res": "`body`",
-                },
                 "parts": [
                   "v1",
                   "rate_limit",
                 ],
+                "rename": {},
+                "transform": {
+                  "req": "`reqdata`",
+                  "res": "`body`",
+                },
+                "args": {},
+                "select": {},
               },
             ],
           },
@@ -1581,27 +1648,31 @@ def make_config():
         "fields": [
           {
             "name": "access_token",
+            "title": "Access Token",
+            "type": "`$STRING`",
             "req": True,
             "short": "The access token that can be used to authenticate requests.",
-            "type": "`$STRING`",
           },
           {
             "name": "expires_in",
+            "title": "Expires In",
+            "type": "`$INTEGER`",
             "req": True,
             "short": "The number of seconds until the token expires.",
-            "type": "`$INTEGER`",
           },
           {
             "name": "scope",
+            "title": "Scope",
+            "type": "`$STRING`",
             "req": True,
             "short": "The scope of the token.",
-            "type": "`$STRING`",
           },
           {
             "name": "token_type",
+            "title": "Token Type",
+            "type": "`$STRING`",
             "req": True,
             "short": "The type of token.",
-            "type": "`$STRING`",
           },
         ],
         "name": "o_auth2_token",
@@ -1611,7 +1682,6 @@ def make_config():
             "name": "create",
             "points": [
               {
-                "args": {},
                 "kind": "http",
                 "method": "POST",
                 "orig": "/v1/auth_tokens/token/",
@@ -1626,16 +1696,18 @@ def make_config():
                     "lit": "token",
                   },
                 ],
-                "select": {},
-                "transform": {
-                  "req": "`reqdata`",
-                  "res": "`body`",
-                },
                 "parts": [
                   "v1",
                   "auth_tokens",
                   "token",
                 ],
+                "rename": {},
+                "transform": {
+                  "req": "`reqdata`",
+                  "res": "`body`",
+                },
+                "args": {},
+                "select": {},
               },
             ],
           },

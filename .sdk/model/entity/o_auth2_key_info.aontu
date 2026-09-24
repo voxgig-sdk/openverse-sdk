@@ -1,0 +1,70 @@
+# Entity: o_auth2_key_info
+
+main: kit: entity: o_auth2_key_info: {
+
+  alias: field: {}
+
+  fields: {
+    rate_limit_model: {
+      h: "Rate Limit Model"
+      n: "rate_limit_model"
+      r: true
+      sh: "The type of rate limit applied to your key."
+      t: "`$STRING`"
+    }
+    requests_this_minute: {
+      h: "Requests This Minute"
+      n: "requests_this_minute"
+      r: true
+      sh: "The number of requests your key has performed in the last minute."
+      t: "`$INTEGER`"
+    }
+    requests_today: {
+      h: "Requests Today"
+      n: "requests_today"
+      r: true
+      sh: "The number of requests your key has performed in the last day."
+      t: "`$INTEGER`"
+    }
+    verified: {
+      h: "Verified"
+      n: "verified"
+      r: true
+      sh: "Whether the application has verified the submitted email address."
+      t: "`$BOOLEAN`"
+    }
+  }
+
+  name: "o_auth2_key_info"
+  op: {
+    load: {
+      name: "load"
+      points: [
+        {
+          co: {
+            id: "GET /v1/rate_limit/"
+            source: "openapi3"
+            version: 2
+          }
+          m: "GET"
+          o: "/v1/rate_limit/"
+          s: [
+            {
+              lit: "v1"
+            }
+            {
+              lit: "rate_limit"
+            }
+          ]
+          t: {
+            req: "`reqdata`"
+            res: "`body`"
+          }
+        }
+      ]
+    }
+  }
+
+
+
+}

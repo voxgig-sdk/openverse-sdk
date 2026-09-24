@@ -1,0 +1,67 @@
+# Entity: o_auth2_application
+
+main: kit: entity: o_auth2_application: {
+
+  alias: field: {}
+
+  fields: {
+    description: {
+      h: "Description"
+      n: "description"
+      r: true
+      sh: "A description of what you are trying to achieve with your project using the API."
+      t: "`$STRING`"
+    }
+    email: {
+      fo: "email"
+      h: "Email"
+      n: "email"
+      r: true
+      sh: "A valid email that we can reach you at if we have any questions about your use case or data consumption."
+      t: "`$STRING`"
+    }
+    name: {
+      h: "Name"
+      n: "name"
+      r: true
+      sh: "A unique human-readable name for your application or project requiring access to the Openverse API."
+      t: "`$STRING`"
+    }
+  }
+
+  name: "o_auth2_application"
+  op: {
+    create: {
+      name: "create"
+      points: [
+        {
+          co: {
+            id: "POST /v1/auth_tokens/register/"
+            source: "openapi3"
+            version: 2
+          }
+          m: "POST"
+          o: "/v1/auth_tokens/register/"
+          s: [
+            {
+              lit: "v1"
+            }
+            {
+              lit: "auth_tokens"
+            }
+            {
+              lit: "register"
+            }
+          ]
+          t: {
+            req: "`reqdata`"
+            res: "`body`"
+          }
+        }
+      ]
+    }
+  }
+
+
+
+}

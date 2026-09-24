@@ -45,7 +45,7 @@ local audios, err = client:Audio():list()
 if err then error(err) end
 
 for _, item in ipairs(audios) do
-  print(item["id"], item["attribution"])
+  print(item["id"])
 end
 ```
 

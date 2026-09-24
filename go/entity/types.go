@@ -1,7 +1,7 @@
 // Typed models for the Openverse SDK.
 //
-// GENERATED from the API model: main.kit.entity.<e>.fields[] and per-op
-// params (op.<name>.points[].args.params[]). Field/param types come from the
+// GENERATED from the API model: main.kit.entity.<e>.fields{} and per-op
+// params (op.<name>.points[].g.params[]). Field/param types come from the
 // canonical type sentinels via @voxgig/sdkgen canonToType (source of truth:
 // @voxgig/apidef VALID_CANON). Do not edit by hand.
 package entity
@@ -14,35 +14,6 @@ import (
 
 // Audio is the typed data model for the audio entity.
 type Audio struct {
-	AltFiles []any `json:"alt_files"`
-	Attribution string `json:"attribution"`
-	AudioSet any `json:"audio_set"`
-	BitRate *int `json:"bit_rate,omitempty"`
-	Category *string `json:"category,omitempty"`
-	Creator *string `json:"creator,omitempty"`
-	CreatorUrl *string `json:"creator_url,omitempty"`
-	DetailUrl string `json:"detail_url"`
-	Duration *int `json:"duration,omitempty"`
-	FieldsMatched []any `json:"fields_matched"`
-	Filesize *int `json:"filesize,omitempty"`
-	Filetype *string `json:"filetype,omitempty"`
-	ForeignLandingUrl *string `json:"foreign_landing_url,omitempty"`
-	Genres *[]any `json:"genres,omitempty"`
-	Id string `json:"id"`
-	IndexedOn string `json:"indexed_on"`
-	License string `json:"license"`
-	LicenseUrl string `json:"license_url"`
-	LicenseVersion *string `json:"license_version,omitempty"`
-	Mature bool `json:"mature"`
-	Provider *string `json:"provider,omitempty"`
-	RelatedUrl string `json:"related_url"`
-	SampleRate *int `json:"sample_rate,omitempty"`
-	Source *string `json:"source,omitempty"`
-	Tags []any `json:"tags"`
-	Thumbnail string `json:"thumbnail"`
-	Title *string `json:"title,omitempty"`
-	Url *string `json:"url,omitempty"`
-	Waveform string `json:"waveform"`
 }
 
 // AudioLoadMatch is the typed request payload for Audio.LoadTyped.
@@ -113,30 +84,6 @@ type AudioCreateData struct {
 
 // Image is the typed data model for the image entity.
 type Image struct {
-	Attribution string `json:"attribution"`
-	Category *string `json:"category,omitempty"`
-	Creator *string `json:"creator,omitempty"`
-	CreatorUrl *string `json:"creator_url,omitempty"`
-	DetailUrl string `json:"detail_url"`
-	FieldsMatched []any `json:"fields_matched"`
-	Filesize *int `json:"filesize,omitempty"`
-	Filetype *string `json:"filetype,omitempty"`
-	ForeignLandingUrl *string `json:"foreign_landing_url,omitempty"`
-	Height *int `json:"height,omitempty"`
-	Id string `json:"id"`
-	IndexedOn string `json:"indexed_on"`
-	License string `json:"license"`
-	LicenseUrl string `json:"license_url"`
-	LicenseVersion *string `json:"license_version,omitempty"`
-	Mature bool `json:"mature"`
-	Provider *string `json:"provider,omitempty"`
-	RelatedUrl string `json:"related_url"`
-	Source *string `json:"source,omitempty"`
-	Tags []any `json:"tags"`
-	Thumbnail string `json:"thumbnail"`
-	Title *string `json:"title,omitempty"`
-	Url *string `json:"url,omitempty"`
-	Width *int `json:"width,omitempty"`
 }
 
 // ImageLoadMatch is the typed request payload for Image.LoadTyped.
@@ -202,9 +149,6 @@ type ImageCreateData struct {
 
 // OAuth2Application is the typed data model for the o_auth2_application entity.
 type OAuth2Application struct {
-	Description string `json:"description"`
-	Email string `json:"email"`
-	Name string `json:"name"`
 }
 
 // OAuth2ApplicationCreateData is the typed request payload for OAuth2Application.CreateTyped.
@@ -216,10 +160,6 @@ type OAuth2ApplicationCreateData struct {
 
 // OAuth2KeyInfo is the typed data model for the o_auth2_key_info entity.
 type OAuth2KeyInfo struct {
-	RateLimitModel string `json:"rate_limit_model"`
-	RequestsThisMinute int `json:"requests_this_minute"`
-	RequestsToday int `json:"requests_today"`
-	Verified bool `json:"verified"`
 }
 
 // OAuth2KeyInfoLoadMatch is the typed request payload for OAuth2KeyInfo.LoadTyped.
@@ -232,10 +172,6 @@ type OAuth2KeyInfoLoadMatch struct {
 
 // OAuth2Token is the typed data model for the o_auth2_token entity.
 type OAuth2Token struct {
-	AccessToken string `json:"access_token"`
-	ExpiresIn int `json:"expires_in"`
-	Scope string `json:"scope"`
-	TokenType string `json:"token_type"`
 }
 
 // OAuth2TokenCreateData is the typed request payload for OAuth2Token.CreateTyped.

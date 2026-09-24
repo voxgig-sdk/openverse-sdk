@@ -1,0 +1,636 @@
+# Entity: image
+
+main: kit: entity: image: {
+
+  alias: field: {}
+
+  fields: {
+    attribution: {
+      h: "Attribution"
+      n: "attribution"
+      r: true
+      ro: true
+      sh: "Legally valid attribution for the media item in plain-text English."
+      t: "`$STRING`"
+    }
+    category: {
+      h: "Category"
+      n: "category"
+      r: false
+      sh: "The top-level classification of this media file."
+      t: "`$STRING`"
+    }
+    creator: {
+      h: "Creator"
+      n: "creator"
+      r: false
+      sh: "The name of the media creator."
+      t: "`$STRING`"
+    }
+    creator_url: {
+      h: "Creator Url"
+      n: "creator_url"
+      r: false
+      sh: "A direct link to the media creator."
+      t: "`$STRING`"
+    }
+    detail_url: {
+      fo: "uri"
+      h: "Detail Url"
+      n: "detail_url"
+      r: true
+      ro: true
+      sh: "A direct link to the detail view of this audio file."
+      t: "`$STRING`"
+    }
+    fields_matched: {
+      h: "Fields Matched"
+      n: "fields_matched"
+      r: true
+      sh: "List the fields that matched the query for this result."
+      t: "`$ARRAY`"
+    }
+    filesize: {
+      h: "Filesize"
+      n: "filesize"
+      r: false
+      sh: "Number in bytes, e.g."
+      t: "`$INTEGER`"
+    }
+    filetype: {
+      h: "Filetype"
+      n: "filetype"
+      r: false
+      sh: "The type of the file, related to the file extension."
+      t: "`$STRING`"
+    }
+    foreign_landing_url: {
+      h: "Foreign Landing Url"
+      n: "foreign_landing_url"
+      r: false
+      sh: "The landing page of the work."
+      t: "`$STRING`"
+    }
+    height: {
+      h: "Height"
+      n: "height"
+      r: false
+      sh: "The height of the image in pixels."
+      t: "`$INTEGER`"
+    }
+    id: {
+      h: "Id"
+      n: "id"
+      r: true
+      sh: "Our unique identifier for an open-licensed work."
+      t: "`$STRING`"
+    }
+    indexed_on: {
+      fo: "date-time"
+      h: "Indexed On"
+      n: "indexed_on"
+      r: true
+      sh: "The timestamp of when the media was indexed by Openverse."
+      t: "`$STRING`"
+    }
+    license: {
+      h: "License"
+      n: "license"
+      r: true
+      sh: "The name of license for the media."
+      t: "`$STRING`"
+    }
+    license_url: {
+      h: "License Url"
+      n: "license_url"
+      r: true
+      ro: true
+      sh: "A direct link to the license deed or legal terms."
+      t: "`$STRING`"
+    }
+    license_version: {
+      h: "License Version"
+      n: "license_version"
+      r: false
+      sh: "The version of the media license."
+      t: "`$STRING`"
+    }
+    mature: {
+      h: "Mature"
+      n: "mature"
+      r: true
+      sh: "Whether the media item is marked as mature"
+      t: "`$BOOLEAN`"
+    }
+    provider: {
+      h: "Provider"
+      n: "provider"
+      r: false
+      sh: "The content provider, e.g."
+      t: "`$STRING`"
+    }
+    related_url: {
+      fo: "uri"
+      h: "Related Url"
+      n: "related_url"
+      r: true
+      ro: true
+      sh: "A link to an endpoint that provides similar audio files."
+      t: "`$STRING`"
+    }
+    source: {
+      h: "Source"
+      n: "source"
+      r: false
+      sh: "The source of the data, meaning a particular dataset."
+      t: "`$STRING`"
+    }
+    tags: {
+      h: "Tags"
+      n: "tags"
+      r: true
+      sh: "Tags with detailed metadata, such as accuracy."
+      t: "`$ARRAY`"
+    }
+    thumbnail: {
+      fo: "uri"
+      h: "Thumbnail"
+      n: "thumbnail"
+      r: true
+      ro: true
+      sh: "A direct link to the miniature artwork."
+      t: "`$STRING`"
+    }
+    title: {
+      h: "Title"
+      n: "title"
+      r: false
+      sh: "The name of the media."
+      t: "`$STRING`"
+    }
+    url: {
+      h: "Url"
+      n: "url"
+      r: false
+      sh: "The actual URL to the media file."
+      t: "`$STRING`"
+    }
+    width: {
+      h: "Width"
+      n: "width"
+      r: false
+      sh: "The width of the image in pixels."
+      t: "`$INTEGER`"
+    }
+  }
+
+  id: {
+    field: "id"
+    name: "id"
+  }
+
+  name: "image"
+  op: {
+    create: {
+      name: "create"
+      points: [
+        {
+          co: {
+            id: "POST /v1/images/{identifier}/report/"
+            source: "openapi3"
+            version: 2
+          }
+          g: {
+            params: [
+              {
+                k: "param"
+                n: "identifier"
+                or: "identifier"
+                r: true
+                t: "`$STRING`"
+              }
+            ]
+          }
+          m: "POST"
+          o: "/v1/images/{identifier}/report/"
+          q: {
+            "$action": "report"
+            exist: [
+              "identifier"
+            ]
+          }
+          s: [
+            {
+              lit: "v1"
+            }
+            {
+              lit: "images"
+            }
+            {
+              var: "identifier"
+            }
+            {
+              lit: "report"
+            }
+          ]
+          t: {
+            req: "`reqdata`"
+            res: "`body.reason`"
+          }
+        }
+      ]
+    }
+    list: {
+      name: "list"
+      points: [
+        {
+          co: {
+            id: "GET /v1/images/"
+            source: "openapi3"
+            version: 2
+          }
+          g: {
+            query: [
+              {
+                k: "query"
+                n: "aspect_ratio"
+                or: "aspect_ratio"
+                r: false
+                t: "`$STRING`"
+              }
+              {
+                k: "query"
+                n: "category"
+                or: "category"
+                r: false
+                t: "`$STRING`"
+              }
+              {
+                k: "query"
+                n: "creator"
+                or: "creator"
+                r: false
+                t: "`$STRING`"
+              }
+              {
+                k: "query"
+                n: "excluded_source"
+                or: "excluded_source"
+                r: false
+                t: "`$STRING`"
+              }
+              {
+                k: "query"
+                n: "extension"
+                or: "extension"
+                r: false
+                t: "`$STRING`"
+              }
+              {
+                ex: true
+                k: "query"
+                n: "filter_dead"
+                or: "filter_dead"
+                r: false
+                t: "`$BOOLEAN`"
+              }
+              {
+                k: "query"
+                n: "license"
+                or: "license"
+                r: false
+                t: "`$STRING`"
+              }
+              {
+                k: "query"
+                n: "license_type"
+                or: "license_type"
+                r: false
+                t: "`$STRING`"
+              }
+              {
+                ex: false
+                k: "query"
+                n: "mature"
+                or: "mature"
+                r: false
+                t: "`$BOOLEAN`"
+              }
+              {
+                ex: 1
+                k: "query"
+                n: "page"
+                or: "page"
+                r: false
+                t: "`$INTEGER`"
+              }
+              {
+                ex: 20
+                k: "query"
+                n: "page_size"
+                or: "page_size"
+                r: false
+                t: "`$INTEGER`"
+              }
+              {
+                k: "query"
+                n: "q"
+                or: "q"
+                r: false
+                t: "`$STRING`"
+              }
+              {
+                k: "query"
+                n: "size"
+                or: "size"
+                r: false
+                t: "`$STRING`"
+              }
+              {
+                k: "query"
+                n: "source"
+                or: "source"
+                r: false
+                t: "`$STRING`"
+              }
+              {
+                k: "query"
+                n: "tag"
+                or: "tag"
+                r: false
+                t: "`$STRING`"
+              }
+              {
+                k: "query"
+                n: "title"
+                or: "title"
+                r: false
+                t: "`$STRING`"
+              }
+              {
+                ex: false
+                k: "query"
+                n: "unstable_authority"
+                or: "unstable_authority"
+                r: false
+                t: "`$BOOLEAN`"
+              }
+              {
+                ex: 1
+                k: "query"
+                n: "unstable_authority_boost"
+                or: "unstable_authority_boost"
+                r: false
+                t: "`$NUMBER`"
+              }
+              {
+                k: "query"
+                n: "unstable_collection"
+                or: "unstable_collection"
+                r: false
+                t: "`$STRING`"
+              }
+              {
+                ex: false
+                k: "query"
+                n: "unstable_include_sensitive_result"
+                or: "unstable_include_sensitive_result"
+                r: false
+                t: "`$BOOLEAN`"
+              }
+              {
+                ex: "relevance"
+                k: "query"
+                n: "unstable_sort_by"
+                or: "unstable_sort_by"
+                r: false
+                t: "`$STRING`"
+              }
+              {
+                ex: "desc"
+                k: "query"
+                n: "unstable_sort_dir"
+                or: "unstable_sort_dir"
+                r: false
+                t: "`$STRING`"
+              }
+              {
+                k: "query"
+                n: "unstable_tag"
+                or: "unstable_tag"
+                r: false
+                t: "`$STRING`"
+              }
+            ]
+          }
+          m: "GET"
+          o: "/v1/images/"
+          q: {
+            exist: [
+              "aspect_ratio"
+              "category"
+              "creator"
+              "excluded_source"
+              "extension"
+              "filter_dead"
+              "license"
+              "license_type"
+              "mature"
+              "page"
+              "page_size"
+              "q"
+              "size"
+              "source"
+              "tag"
+              "title"
+              "unstable_authority"
+              "unstable_authority_boost"
+              "unstable_collection"
+              "unstable_include_sensitive_result"
+              "unstable_sort_by"
+              "unstable_sort_dir"
+              "unstable_tag"
+            ]
+          }
+          s: [
+            {
+              lit: "v1"
+            }
+            {
+              lit: "images"
+            }
+          ]
+          t: {
+            req: "`reqdata`"
+            res: "`body`"
+          }
+        }
+        {
+          co: {
+            id: "GET /v1/images/{identifier}/related/"
+            source: "openapi3"
+            version: 2
+          }
+          g: {
+            params: [
+              {
+                k: "param"
+                n: "identifier"
+                or: "identifier"
+                r: true
+                t: "`$STRING`"
+              }
+            ]
+          }
+          m: "GET"
+          o: "/v1/images/{identifier}/related/"
+          q: {
+            "$action": "related"
+            exist: [
+              "identifier"
+            ]
+          }
+          s: [
+            {
+              lit: "v1"
+            }
+            {
+              lit: "images"
+            }
+            {
+              var: "identifier"
+            }
+            {
+              lit: "related"
+            }
+          ]
+          t: {
+            req: "`reqdata`"
+            res: "`body`"
+          }
+        }
+        {
+          co: {
+            id: "GET /v1/images/stats/"
+            source: "openapi3"
+            version: 2
+          }
+          m: "GET"
+          o: "/v1/images/stats/"
+          q: {
+            "$action": "stat"
+          }
+          s: [
+            {
+              lit: "v1"
+            }
+            {
+              lit: "images"
+            }
+            {
+              lit: "stats"
+            }
+          ]
+          t: {
+            req: "`reqdata`"
+            res: "`body`"
+          }
+        }
+      ]
+    }
+    load: {
+      name: "load"
+      points: [
+        {
+          co: {
+            id: "GET /v1/images/{identifier}/"
+            source: "openapi3"
+            version: 2
+          }
+          g: {
+            params: [
+              {
+                k: "param"
+                n: "id"
+                or: "identifier"
+                r: true
+                t: "`$STRING`"
+              }
+            ]
+          }
+          m: "GET"
+          o: "/v1/images/{identifier}/"
+          q: {
+            exist: [
+              "id"
+            ]
+          }
+          r: {
+            param: {
+              identifier: "id"
+            }
+          }
+          s: [
+            {
+              lit: "v1"
+            }
+            {
+              lit: "images"
+            }
+            {
+              var: "id"
+            }
+          ]
+          t: {
+            req: "`reqdata`"
+            res: "`body`"
+          }
+        }
+        {
+          co: {
+            id: "GET /v1/images/oembed/"
+            source: "openapi3"
+            version: 2
+          }
+          g: {
+            query: [
+              {
+                k: "query"
+                n: "url"
+                or: "url"
+                r: true
+                t: "`$STRING`"
+              }
+            ]
+          }
+          m: "GET"
+          o: "/v1/images/oembed/"
+          q: {
+            "$action": "oembed"
+            exist: [
+              "url"
+            ]
+          }
+          s: [
+            {
+              lit: "v1"
+            }
+            {
+              lit: "images"
+            }
+            {
+              lit: "oembed"
+            }
+          ]
+          t: {
+            req: "`reqdata`"
+            res: "`body`"
+          }
+        }
+      ]
+    }
+  }
+
+
+
+}

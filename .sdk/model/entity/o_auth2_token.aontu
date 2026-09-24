@@ -1,0 +1,73 @@
+# Entity: o_auth2_token
+
+main: kit: entity: o_auth2_token: {
+
+  alias: field: {}
+
+  fields: {
+    access_token: {
+      h: "Access Token"
+      n: "access_token"
+      r: true
+      sh: "The access token that can be used to authenticate requests."
+      t: "`$STRING`"
+    }
+    expires_in: {
+      h: "Expires In"
+      n: "expires_in"
+      r: true
+      sh: "The number of seconds until the token expires."
+      t: "`$INTEGER`"
+    }
+    scope: {
+      h: "Scope"
+      n: "scope"
+      r: true
+      sh: "The scope of the token."
+      t: "`$STRING`"
+    }
+    token_type: {
+      h: "Token Type"
+      n: "token_type"
+      r: true
+      sh: "The type of token."
+      t: "`$STRING`"
+    }
+  }
+
+  name: "o_auth2_token"
+  op: {
+    create: {
+      name: "create"
+      points: [
+        {
+          co: {
+            id: "POST /v1/auth_tokens/token/"
+            source: "openapi3"
+            version: 2
+          }
+          m: "POST"
+          o: "/v1/auth_tokens/token/"
+          s: [
+            {
+              lit: "v1"
+            }
+            {
+              lit: "auth_tokens"
+            }
+            {
+              lit: "token"
+            }
+          ]
+          t: {
+            req: "`reqdata`"
+            res: "`body`"
+          }
+        }
+      ]
+    }
+  }
+
+
+
+}
