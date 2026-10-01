@@ -27,7 +27,6 @@ guide: {
     path: "/v1/audio/{identifier}/report/": {
       action: "report": {}
       op: create: method: *POST
-      op: create: transform: res: *("`body.reason`")|top
     }
     path: "/v1/audio/{identifier}/thumb/": {
       action: "thumb": {}
@@ -66,7 +65,6 @@ guide: {
     path: "/v1/images/{identifier}/report/": {
       action: "report": {}
       op: create: method: *POST
-      op: create: transform: res: *("`body.reason`")|top
     }
   }
 

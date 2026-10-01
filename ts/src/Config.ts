@@ -385,7 +385,7 @@ class Config {
               "rename": {},
               "transform": {
                 "req": "`reqdata`",
-                "res": "`body.reason`"
+                "res": "`body`"
               },
               "args": {
                 "params": [
@@ -506,7 +506,7 @@ class Config {
                   },
                   {
                     "name": "peak",
-                    "orig": "peak",
+                    "orig": "peaks",
                     "type": "`$BOOLEAN`",
                     "kind": "query",
                     "example": false
@@ -525,7 +525,7 @@ class Config {
                   },
                   {
                     "name": "tag",
-                    "orig": "tag",
+                    "orig": "tags",
                     "type": "`$STRING`",
                     "kind": "query"
                   },
@@ -537,48 +537,48 @@ class Config {
                   },
                   {
                     "name": "unstable_authority",
-                    "orig": "unstable_authority",
+                    "orig": "unstable__authority",
                     "type": "`$BOOLEAN`",
                     "kind": "query",
                     "example": false
                   },
                   {
                     "name": "unstable_authority_boost",
-                    "orig": "unstable_authority_boost",
+                    "orig": "unstable__authority_boost",
                     "type": "`$NUMBER`",
                     "kind": "query",
                     "example": 1
                   },
                   {
                     "name": "unstable_collection",
-                    "orig": "unstable_collection",
+                    "orig": "unstable__collection",
                     "type": "`$STRING`",
                     "kind": "query"
                   },
                   {
                     "name": "unstable_include_sensitive_result",
-                    "orig": "unstable_include_sensitive_result",
+                    "orig": "unstable__include_sensitive_results",
                     "type": "`$BOOLEAN`",
                     "kind": "query",
                     "example": false
                   },
                   {
                     "name": "unstable_sort_by",
-                    "orig": "unstable_sort_by",
+                    "orig": "unstable__sort_by",
                     "type": "`$STRING`",
                     "kind": "query",
                     "example": "relevance"
                   },
                   {
                     "name": "unstable_sort_dir",
-                    "orig": "unstable_sort_dir",
+                    "orig": "unstable__sort_dir",
                     "type": "`$STRING`",
                     "kind": "query",
                     "example": "desc"
                   },
                   {
                     "name": "unstable_tag",
-                    "orig": "unstable_tag",
+                    "orig": "unstable__tag",
                     "type": "`$STRING`",
                     "kind": "query"
                   }
@@ -1130,7 +1130,7 @@ class Config {
               "rename": {},
               "transform": {
                 "req": "`reqdata`",
-                "res": "`body.reason`"
+                "res": "`body`"
               },
               "args": {
                 "params": [
@@ -1269,7 +1269,7 @@ class Config {
                   },
                   {
                     "name": "tag",
-                    "orig": "tag",
+                    "orig": "tags",
                     "type": "`$STRING`",
                     "kind": "query"
                   },
@@ -1281,48 +1281,48 @@ class Config {
                   },
                   {
                     "name": "unstable_authority",
-                    "orig": "unstable_authority",
+                    "orig": "unstable__authority",
                     "type": "`$BOOLEAN`",
                     "kind": "query",
                     "example": false
                   },
                   {
                     "name": "unstable_authority_boost",
-                    "orig": "unstable_authority_boost",
+                    "orig": "unstable__authority_boost",
                     "type": "`$NUMBER`",
                     "kind": "query",
                     "example": 1
                   },
                   {
                     "name": "unstable_collection",
-                    "orig": "unstable_collection",
+                    "orig": "unstable__collection",
                     "type": "`$STRING`",
                     "kind": "query"
                   },
                   {
                     "name": "unstable_include_sensitive_result",
-                    "orig": "unstable_include_sensitive_result",
+                    "orig": "unstable__include_sensitive_results",
                     "type": "`$BOOLEAN`",
                     "kind": "query",
                     "example": false
                   },
                   {
                     "name": "unstable_sort_by",
-                    "orig": "unstable_sort_by",
+                    "orig": "unstable__sort_by",
                     "type": "`$STRING`",
                     "kind": "query",
                     "example": "relevance"
                   },
                   {
                     "name": "unstable_sort_dir",
-                    "orig": "unstable_sort_dir",
+                    "orig": "unstable__sort_dir",
                     "type": "`$STRING`",
                     "kind": "query",
                     "example": "desc"
                   },
                   {
                     "name": "unstable_tag",
-                    "orig": "unstable_tag",
+                    "orig": "unstable__tag",
                     "type": "`$STRING`",
                     "kind": "query"
                   }

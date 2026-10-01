@@ -398,7 +398,7 @@
                   ],
                   "t": {
                     "req": "`reqdata`",
-                    "res": "`body.reason`"
+                    "res": "`body`"
                   }
                 }
               ]
@@ -513,7 +513,7 @@
                         "ex": false,
                         "k": "query",
                         "n": "peak",
-                        "or": "peak",
+                        "or": "peaks",
                         "r": false,
                         "t": "`$BOOLEAN`"
                       },
@@ -537,7 +537,7 @@
                         "a": true,
                         "k": "query",
                         "n": "tag",
-                        "or": "tag",
+                        "or": "tags",
                         "r": false,
                         "t": "`$STRING`"
                       },
@@ -554,7 +554,7 @@
                         "ex": false,
                         "k": "query",
                         "n": "unstable_authority",
-                        "or": "unstable_authority",
+                        "or": "unstable__authority",
                         "r": false,
                         "t": "`$BOOLEAN`"
                       },
@@ -563,7 +563,7 @@
                         "ex": 1,
                         "k": "query",
                         "n": "unstable_authority_boost",
-                        "or": "unstable_authority_boost",
+                        "or": "unstable__authority_boost",
                         "r": false,
                         "t": "`$NUMBER`"
                       },
@@ -571,7 +571,7 @@
                         "a": true,
                         "k": "query",
                         "n": "unstable_collection",
-                        "or": "unstable_collection",
+                        "or": "unstable__collection",
                         "r": false,
                         "t": "`$STRING`"
                       },
@@ -580,7 +580,7 @@
                         "ex": false,
                         "k": "query",
                         "n": "unstable_include_sensitive_result",
-                        "or": "unstable_include_sensitive_result",
+                        "or": "unstable__include_sensitive_results",
                         "r": false,
                         "t": "`$BOOLEAN`"
                       },
@@ -589,7 +589,7 @@
                         "ex": "relevance",
                         "k": "query",
                         "n": "unstable_sort_by",
-                        "or": "unstable_sort_by",
+                        "or": "unstable__sort_by",
                         "r": false,
                         "t": "`$STRING`"
                       },
@@ -598,7 +598,7 @@
                         "ex": "desc",
                         "k": "query",
                         "n": "unstable_sort_dir",
-                        "or": "unstable_sort_dir",
+                        "or": "unstable__sort_dir",
                         "r": false,
                         "t": "`$STRING`"
                       },
@@ -606,7 +606,7 @@
                         "a": true,
                         "k": "query",
                         "n": "unstable_tag",
-                        "or": "unstable_tag",
+                        "or": "unstable__tag",
                         "r": false,
                         "t": "`$STRING`"
                       }
@@ -1248,7 +1248,7 @@
                   ],
                   "t": {
                     "req": "`reqdata`",
-                    "res": "`body.reason`"
+                    "res": "`body`"
                   }
                 }
               ]
@@ -1386,7 +1386,7 @@
                         "a": true,
                         "k": "query",
                         "n": "tag",
-                        "or": "tag",
+                        "or": "tags",
                         "r": false,
                         "t": "`$STRING`"
                       },
@@ -1403,7 +1403,7 @@
                         "ex": false,
                         "k": "query",
                         "n": "unstable_authority",
-                        "or": "unstable_authority",
+                        "or": "unstable__authority",
                         "r": false,
                         "t": "`$BOOLEAN`"
                       },
@@ -1412,7 +1412,7 @@
                         "ex": 1,
                         "k": "query",
                         "n": "unstable_authority_boost",
-                        "or": "unstable_authority_boost",
+                        "or": "unstable__authority_boost",
                         "r": false,
                         "t": "`$NUMBER`"
                       },
@@ -1420,7 +1420,7 @@
                         "a": true,
                         "k": "query",
                         "n": "unstable_collection",
-                        "or": "unstable_collection",
+                        "or": "unstable__collection",
                         "r": false,
                         "t": "`$STRING`"
                       },
@@ -1429,7 +1429,7 @@
                         "ex": false,
                         "k": "query",
                         "n": "unstable_include_sensitive_result",
-                        "or": "unstable_include_sensitive_result",
+                        "or": "unstable__include_sensitive_results",
                         "r": false,
                         "t": "`$BOOLEAN`"
                       },
@@ -1438,7 +1438,7 @@
                         "ex": "relevance",
                         "k": "query",
                         "n": "unstable_sort_by",
-                        "or": "unstable_sort_by",
+                        "or": "unstable__sort_by",
                         "r": false,
                         "t": "`$STRING`"
                       },
@@ -1447,7 +1447,7 @@
                         "ex": "desc",
                         "k": "query",
                         "n": "unstable_sort_dir",
-                        "or": "unstable_sort_dir",
+                        "or": "unstable__sort_dir",
                         "r": false,
                         "t": "`$STRING`"
                       },
@@ -1455,7 +1455,7 @@
                         "a": true,
                         "k": "query",
                         "n": "unstable_tag",
-                        "or": "unstable_tag",
+                        "or": "unstable__tag",
                         "r": false,
                         "t": "`$STRING`"
                       }
@@ -2576,7 +2576,12 @@
         },
         "base": "http://localhost:8000",
         "clean": {
-          "keys": "key,token,id"
+          "active": true,
+          "hint": "0",
+          "keys": "key,secret,token,password,passwd,authorization,cookie,credential,signature",
+          "mask": "[redacted]",
+          "min": "4",
+          "values": ""
         },
         "entity": {
           "`$CHILD`": {

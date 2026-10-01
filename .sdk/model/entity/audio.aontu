@@ -274,7 +274,7 @@ main: kit: entity: audio: {
           ]
           t: {
             req: "`reqdata`"
-            res: "`body.reason`"
+            res: "`body`"
           }
         }
       ]
@@ -375,7 +375,7 @@ main: kit: entity: audio: {
                 ex: false
                 k: "query"
                 n: "peak"
-                or: "peak"
+                or: "peaks"
                 r: false
                 t: "`$BOOLEAN`"
               }
@@ -396,7 +396,7 @@ main: kit: entity: audio: {
               {
                 k: "query"
                 n: "tag"
-                or: "tag"
+                or: "tags"
                 r: false
                 t: "`$STRING`"
               }
@@ -411,7 +411,7 @@ main: kit: entity: audio: {
                 ex: false
                 k: "query"
                 n: "unstable_authority"
-                or: "unstable_authority"
+                or: "unstable__authority"
                 r: false
                 t: "`$BOOLEAN`"
               }
@@ -419,14 +419,14 @@ main: kit: entity: audio: {
                 ex: 1
                 k: "query"
                 n: "unstable_authority_boost"
-                or: "unstable_authority_boost"
+                or: "unstable__authority_boost"
                 r: false
                 t: "`$NUMBER`"
               }
               {
                 k: "query"
                 n: "unstable_collection"
-                or: "unstable_collection"
+                or: "unstable__collection"
                 r: false
                 t: "`$STRING`"
               }
@@ -434,7 +434,7 @@ main: kit: entity: audio: {
                 ex: false
                 k: "query"
                 n: "unstable_include_sensitive_result"
-                or: "unstable_include_sensitive_result"
+                or: "unstable__include_sensitive_results"
                 r: false
                 t: "`$BOOLEAN`"
               }
@@ -442,7 +442,7 @@ main: kit: entity: audio: {
                 ex: "relevance"
                 k: "query"
                 n: "unstable_sort_by"
-                or: "unstable_sort_by"
+                or: "unstable__sort_by"
                 r: false
                 t: "`$STRING`"
               }
@@ -450,14 +450,14 @@ main: kit: entity: audio: {
                 ex: "desc"
                 k: "query"
                 n: "unstable_sort_dir"
-                or: "unstable_sort_dir"
+                or: "unstable__sort_dir"
                 r: false
                 t: "`$STRING`"
               }
               {
                 k: "query"
                 n: "unstable_tag"
-                or: "unstable_tag"
+                or: "unstable__tag"
                 r: false
                 t: "`$STRING`"
               }

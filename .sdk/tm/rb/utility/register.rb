@@ -33,6 +33,8 @@ require_relative 'transform_response'
 
 OpenverseUtility.registrar = ->(u) {
   u.clean = OpenverseUtilities::Clean
+  u.clean_add = OpenverseUtilities::CleanAdd
+  u.clean_explain = OpenverseUtilities::CleanExplain
   u.done = OpenverseUtilities::Done
   u.make_error = OpenverseUtilities::MakeError
   u.feature_add = OpenverseUtilities::FeatureAdd

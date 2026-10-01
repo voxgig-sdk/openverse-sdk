@@ -12,9 +12,14 @@ The SDK exposes the API as capitalised, semantic **Entities** — for example `$
 
 ## Install
 This package is not yet published to Packagist. Install it from the
-GitHub release tag (`php/vX.Y.Z`):
+GitHub release tag (`php/vX.Y.Z`, see [Releases](https://github.com/voxgig-sdk/openverse-sdk/releases)), or
+from a clone as a Composer path repository:
 
-- Releases: [https://github.com/voxgig-sdk/openverse-sdk/releases](https://github.com/voxgig-sdk/openverse-sdk/releases)
+```bash
+git clone https://github.com/voxgig-sdk/openverse-sdk
+composer config repositories.openverse-sdk path ./openverse-sdk/php
+composer require voxgig-sdk/openverse-sdk:@dev
+```
 
 
 ## Tutorial: your first API call

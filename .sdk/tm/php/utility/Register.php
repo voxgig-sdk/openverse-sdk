@@ -37,6 +37,8 @@ require_once __DIR__ . '/TransformResponse.php';
 
 OpenverseUtility::setRegistrar(function (OpenverseUtility $u): void {
     $u->clean = [OpenverseClean::class, 'call'];
+    $u->clean_add = [OpenverseClean::class, 'add'];
+    $u->clean_explain = [OpenverseDone::class, 'clean_explain'];
     $u->done = [OpenverseDone::class, 'call'];
     $u->make_error = [OpenverseMakeError::class, 'call'];
     $u->feature_add = [OpenverseFeatureAdd::class, 'call'];
