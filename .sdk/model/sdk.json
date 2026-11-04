@@ -24,6 +24,7 @@
         "repr": "auto"
       },
       "contributor": {},
+      "copies": "merge",
       "doc": {
         "active": true,
         "assets": {
@@ -355,6 +356,11 @@
               "points": [
                 {
                   "a": true,
+                  "bf": [
+                    "description",
+                    "identifier",
+                    "reason"
+                  ],
                   "co": {
                     "id": "POST /v1/audio/{identifier}/report/",
                     "source": "openapi3",
@@ -364,6 +370,7 @@
                     "params": [
                       {
                         "a": true,
+                        "ex": "0e2335ff-d7fe-41d2-976b-4f3207392955",
                         "k": "param",
                         "n": "identifier",
                         "or": "identifier",
@@ -382,6 +389,46 @@
                     ]
                   },
                   "r": {},
+                  "rb": {
+                    "alternatives": [
+                      {
+                        "fields": [
+                          {
+                            "name": "description"
+                          },
+                          {
+                            "name": "identifier"
+                          },
+                          {
+                            "name": "reason"
+                          }
+                        ],
+                        "kind": "multipart",
+                        "media": "multipart/form-data"
+                      },
+                      {
+                        "fields": [
+                          {
+                            "name": "description"
+                          },
+                          {
+                            "name": "identifier"
+                          },
+                          {
+                            "name": "reason"
+                          }
+                        ],
+                        "kind": "form",
+                        "media": "application/x-www-form-urlencoded"
+                      }
+                    ],
+                    "kind": "json",
+                    "media": "application/json"
+                  },
+                  "rs": {
+                    "kind": "json",
+                    "media": "application/json"
+                  },
                   "s": [
                     {
                       "lit": "v1"
@@ -407,6 +454,112 @@
               "input": "data",
               "name": "list",
               "points": [
+                {
+                  "a": true,
+                  "co": {
+                    "id": "GET /v1/audio/{identifier}/related/",
+                    "source": "openapi3",
+                    "version": 2
+                  },
+                  "g": {
+                    "params": [
+                      {
+                        "a": true,
+                        "ex": "0e2335ff-d7fe-41d2-976b-4f3207392955",
+                        "k": "param",
+                        "n": "identifier",
+                        "or": "identifier",
+                        "r": true,
+                        "t": "`$STRING`"
+                      }
+                    ]
+                  },
+                  "k": "http",
+                  "m": "GET",
+                  "o": "/v1/audio/{identifier}/related/",
+                  "q": {
+                    "$action": "related",
+                    "exist": [
+                      "identifier"
+                    ]
+                  },
+                  "r": {},
+                  "rs": {
+                    "kind": "json",
+                    "media": "application/json"
+                  },
+                  "s": [
+                    {
+                      "lit": "v1"
+                    },
+                    {
+                      "lit": "audio"
+                    },
+                    {
+                      "var": "identifier"
+                    },
+                    {
+                      "lit": "related"
+                    }
+                  ],
+                  "t": {
+                    "req": "`reqdata`",
+                    "res": "`body`"
+                  }
+                },
+                {
+                  "a": true,
+                  "co": {
+                    "id": "GET /v1/audio/{identifier}/waveform/",
+                    "source": "openapi3",
+                    "version": 2
+                  },
+                  "g": {
+                    "params": [
+                      {
+                        "a": true,
+                        "ex": "0e2335ff-d7fe-41d2-976b-4f3207392955",
+                        "k": "param",
+                        "n": "identifier",
+                        "or": "identifier",
+                        "r": true,
+                        "t": "`$STRING`"
+                      }
+                    ]
+                  },
+                  "k": "http",
+                  "m": "GET",
+                  "o": "/v1/audio/{identifier}/waveform/",
+                  "q": {
+                    "$action": "waveform",
+                    "exist": [
+                      "identifier"
+                    ]
+                  },
+                  "r": {},
+                  "rs": {
+                    "kind": "json",
+                    "media": "application/json"
+                  },
+                  "s": [
+                    {
+                      "lit": "v1"
+                    },
+                    {
+                      "lit": "audio"
+                    },
+                    {
+                      "var": "identifier"
+                    },
+                    {
+                      "lit": "waveform"
+                    }
+                  ],
+                  "t": {
+                    "req": "`reqdata`",
+                    "res": "`body.points`"
+                  }
+                },
                 {
                   "a": true,
                   "co": {
@@ -615,34 +768,12 @@
                   "k": "http",
                   "m": "GET",
                   "o": "/v1/audio/",
-                  "q": {
-                    "exist": [
-                      "category",
-                      "creator",
-                      "excluded_source",
-                      "extension",
-                      "filter_dead",
-                      "length",
-                      "license",
-                      "license_type",
-                      "mature",
-                      "page",
-                      "page_size",
-                      "peak",
-                      "q",
-                      "source",
-                      "tag",
-                      "title",
-                      "unstable_authority",
-                      "unstable_authority_boost",
-                      "unstable_collection",
-                      "unstable_include_sensitive_result",
-                      "unstable_sort_by",
-                      "unstable_sort_dir",
-                      "unstable_tag"
-                    ]
-                  },
+                  "q": {},
                   "r": {},
+                  "rs": {
+                    "kind": "json",
+                    "media": "application/json"
+                  },
                   "s": [
                     {
                       "lit": "v1"
@@ -654,102 +785,6 @@
                   "t": {
                     "req": "`reqdata`",
                     "res": "`body`"
-                  }
-                },
-                {
-                  "a": true,
-                  "co": {
-                    "id": "GET /v1/audio/{identifier}/related/",
-                    "source": "openapi3",
-                    "version": 2
-                  },
-                  "g": {
-                    "params": [
-                      {
-                        "a": true,
-                        "k": "param",
-                        "n": "identifier",
-                        "or": "identifier",
-                        "r": true,
-                        "t": "`$STRING`"
-                      }
-                    ]
-                  },
-                  "k": "http",
-                  "m": "GET",
-                  "o": "/v1/audio/{identifier}/related/",
-                  "q": {
-                    "$action": "related",
-                    "exist": [
-                      "identifier"
-                    ]
-                  },
-                  "r": {},
-                  "s": [
-                    {
-                      "lit": "v1"
-                    },
-                    {
-                      "lit": "audio"
-                    },
-                    {
-                      "var": "identifier"
-                    },
-                    {
-                      "lit": "related"
-                    }
-                  ],
-                  "t": {
-                    "req": "`reqdata`",
-                    "res": "`body`"
-                  }
-                },
-                {
-                  "a": true,
-                  "co": {
-                    "id": "GET /v1/audio/{identifier}/waveform/",
-                    "source": "openapi3",
-                    "version": 2
-                  },
-                  "g": {
-                    "params": [
-                      {
-                        "a": true,
-                        "k": "param",
-                        "n": "identifier",
-                        "or": "identifier",
-                        "r": true,
-                        "t": "`$STRING`"
-                      }
-                    ]
-                  },
-                  "k": "http",
-                  "m": "GET",
-                  "o": "/v1/audio/{identifier}/waveform/",
-                  "q": {
-                    "$action": "waveform",
-                    "exist": [
-                      "identifier"
-                    ]
-                  },
-                  "r": {},
-                  "s": [
-                    {
-                      "lit": "v1"
-                    },
-                    {
-                      "lit": "audio"
-                    },
-                    {
-                      "var": "identifier"
-                    },
-                    {
-                      "lit": "waveform"
-                    }
-                  ],
-                  "t": {
-                    "req": "`reqdata`",
-                    "res": "`body.points`"
                   }
                 },
                 {
@@ -767,6 +802,10 @@
                     "$action": "stat"
                   },
                   "r": {},
+                  "rs": {
+                    "kind": "json",
+                    "media": "application/json"
+                  },
                   "s": [
                     {
                       "lit": "v1"
@@ -792,6 +831,59 @@
                 {
                   "a": true,
                   "co": {
+                    "id": "GET /v1/audio/{identifier}/",
+                    "source": "openapi3",
+                    "version": 2
+                  },
+                  "g": {
+                    "params": [
+                      {
+                        "a": true,
+                        "ex": "0e2335ff-d7fe-41d2-976b-4f3207392955",
+                        "k": "param",
+                        "n": "id",
+                        "or": "identifier",
+                        "r": true,
+                        "t": "`$STRING`"
+                      }
+                    ]
+                  },
+                  "k": "http",
+                  "m": "GET",
+                  "o": "/v1/audio/{identifier}/",
+                  "q": {
+                    "exist": [
+                      "id"
+                    ]
+                  },
+                  "r": {
+                    "param": {
+                      "identifier": "id"
+                    }
+                  },
+                  "rs": {
+                    "kind": "json",
+                    "media": "application/json"
+                  },
+                  "s": [
+                    {
+                      "lit": "v1"
+                    },
+                    {
+                      "lit": "audio"
+                    },
+                    {
+                      "var": "id"
+                    }
+                  ],
+                  "t": {
+                    "req": "`reqdata`",
+                    "res": "`body`"
+                  }
+                },
+                {
+                  "a": true,
+                  "co": {
                     "id": "GET /v1/audio/{identifier}/thumb/",
                     "source": "openapi3",
                     "version": 2
@@ -800,6 +892,7 @@
                     "params": [
                       {
                         "a": true,
+                        "ex": "0e2335ff-d7fe-41d2-976b-4f3207392955",
                         "k": "param",
                         "n": "identifier",
                         "or": "identifier",
@@ -833,8 +926,6 @@
                   "q": {
                     "$action": "thumb",
                     "exist": [
-                      "compressed",
-                      "full_size",
                       "identifier"
                     ]
                   },
@@ -869,6 +960,7 @@
                     "params": [
                       {
                         "a": true,
+                        "ex": "df2b0e6a-6543-4530-9982-5635b3a9f7da",
                         "k": "param",
                         "n": "identifier",
                         "or": "identifier",
@@ -901,8 +993,6 @@
                   "o": "/v1/images/{identifier}/thumb/",
                   "q": {
                     "exist": [
-                      "compressed",
-                      "full_size",
                       "identifier"
                     ]
                   },
@@ -919,54 +1009,6 @@
                     },
                     {
                       "lit": "thumb"
-                    }
-                  ],
-                  "t": {
-                    "req": "`reqdata`",
-                    "res": "`body`"
-                  }
-                },
-                {
-                  "a": true,
-                  "co": {
-                    "id": "GET /v1/audio/{identifier}/",
-                    "source": "openapi3",
-                    "version": 2
-                  },
-                  "g": {
-                    "params": [
-                      {
-                        "a": true,
-                        "k": "param",
-                        "n": "id",
-                        "or": "identifier",
-                        "r": true,
-                        "t": "`$STRING`"
-                      }
-                    ]
-                  },
-                  "k": "http",
-                  "m": "GET",
-                  "o": "/v1/audio/{identifier}/",
-                  "q": {
-                    "exist": [
-                      "id"
-                    ]
-                  },
-                  "r": {
-                    "param": {
-                      "identifier": "id"
-                    }
-                  },
-                  "s": [
-                    {
-                      "lit": "v1"
-                    },
-                    {
-                      "lit": "audio"
-                    },
-                    {
-                      "var": "id"
                     }
                   ],
                   "t": {
@@ -1205,6 +1247,11 @@
               "points": [
                 {
                   "a": true,
+                  "bf": [
+                    "description",
+                    "identifier",
+                    "reason"
+                  ],
                   "co": {
                     "id": "POST /v1/images/{identifier}/report/",
                     "source": "openapi3",
@@ -1214,6 +1261,7 @@
                     "params": [
                       {
                         "a": true,
+                        "ex": "df2b0e6a-6543-4530-9982-5635b3a9f7da",
                         "k": "param",
                         "n": "identifier",
                         "or": "identifier",
@@ -1232,6 +1280,46 @@
                     ]
                   },
                   "r": {},
+                  "rb": {
+                    "alternatives": [
+                      {
+                        "fields": [
+                          {
+                            "name": "description"
+                          },
+                          {
+                            "name": "identifier"
+                          },
+                          {
+                            "name": "reason"
+                          }
+                        ],
+                        "kind": "multipart",
+                        "media": "multipart/form-data"
+                      },
+                      {
+                        "fields": [
+                          {
+                            "name": "description"
+                          },
+                          {
+                            "name": "identifier"
+                          },
+                          {
+                            "name": "reason"
+                          }
+                        ],
+                        "kind": "form",
+                        "media": "application/x-www-form-urlencoded"
+                      }
+                    ],
+                    "kind": "json",
+                    "media": "application/json"
+                  },
+                  "rs": {
+                    "kind": "json",
+                    "media": "application/json"
+                  },
                   "s": [
                     {
                       "lit": "v1"
@@ -1257,6 +1345,59 @@
               "input": "data",
               "name": "list",
               "points": [
+                {
+                  "a": true,
+                  "co": {
+                    "id": "GET /v1/images/{identifier}/related/",
+                    "source": "openapi3",
+                    "version": 2
+                  },
+                  "g": {
+                    "params": [
+                      {
+                        "a": true,
+                        "ex": "df2b0e6a-6543-4530-9982-5635b3a9f7da",
+                        "k": "param",
+                        "n": "identifier",
+                        "or": "identifier",
+                        "r": true,
+                        "t": "`$STRING`"
+                      }
+                    ]
+                  },
+                  "k": "http",
+                  "m": "GET",
+                  "o": "/v1/images/{identifier}/related/",
+                  "q": {
+                    "$action": "related",
+                    "exist": [
+                      "identifier"
+                    ]
+                  },
+                  "r": {},
+                  "rs": {
+                    "kind": "json",
+                    "media": "application/json"
+                  },
+                  "s": [
+                    {
+                      "lit": "v1"
+                    },
+                    {
+                      "lit": "images"
+                    },
+                    {
+                      "var": "identifier"
+                    },
+                    {
+                      "lit": "related"
+                    }
+                  ],
+                  "t": {
+                    "req": "`reqdata`",
+                    "res": "`body`"
+                  }
+                },
                 {
                   "a": true,
                   "co": {
@@ -1464,88 +1605,18 @@
                   "k": "http",
                   "m": "GET",
                   "o": "/v1/images/",
-                  "q": {
-                    "exist": [
-                      "aspect_ratio",
-                      "category",
-                      "creator",
-                      "excluded_source",
-                      "extension",
-                      "filter_dead",
-                      "license",
-                      "license_type",
-                      "mature",
-                      "page",
-                      "page_size",
-                      "q",
-                      "size",
-                      "source",
-                      "tag",
-                      "title",
-                      "unstable_authority",
-                      "unstable_authority_boost",
-                      "unstable_collection",
-                      "unstable_include_sensitive_result",
-                      "unstable_sort_by",
-                      "unstable_sort_dir",
-                      "unstable_tag"
-                    ]
-                  },
+                  "q": {},
                   "r": {},
+                  "rs": {
+                    "kind": "json",
+                    "media": "application/json"
+                  },
                   "s": [
                     {
                       "lit": "v1"
                     },
                     {
                       "lit": "images"
-                    }
-                  ],
-                  "t": {
-                    "req": "`reqdata`",
-                    "res": "`body`"
-                  }
-                },
-                {
-                  "a": true,
-                  "co": {
-                    "id": "GET /v1/images/{identifier}/related/",
-                    "source": "openapi3",
-                    "version": 2
-                  },
-                  "g": {
-                    "params": [
-                      {
-                        "a": true,
-                        "k": "param",
-                        "n": "identifier",
-                        "or": "identifier",
-                        "r": true,
-                        "t": "`$STRING`"
-                      }
-                    ]
-                  },
-                  "k": "http",
-                  "m": "GET",
-                  "o": "/v1/images/{identifier}/related/",
-                  "q": {
-                    "$action": "related",
-                    "exist": [
-                      "identifier"
-                    ]
-                  },
-                  "r": {},
-                  "s": [
-                    {
-                      "lit": "v1"
-                    },
-                    {
-                      "lit": "images"
-                    },
-                    {
-                      "var": "identifier"
-                    },
-                    {
-                      "lit": "related"
                     }
                   ],
                   "t": {
@@ -1568,6 +1639,10 @@
                     "$action": "stat"
                   },
                   "r": {},
+                  "rs": {
+                    "kind": "json",
+                    "media": "application/json"
+                  },
                   "s": [
                     {
                       "lit": "v1"
@@ -1601,6 +1676,7 @@
                     "params": [
                       {
                         "a": true,
+                        "ex": "df2b0e6a-6543-4530-9982-5635b3a9f7da",
                         "k": "param",
                         "n": "id",
                         "or": "identifier",
@@ -1621,6 +1697,10 @@
                     "param": {
                       "identifier": "id"
                     }
+                  },
+                  "rs": {
+                    "kind": "json",
+                    "media": "application/json"
                   },
                   "s": [
                     {
@@ -1667,6 +1747,10 @@
                     ]
                   },
                   "r": {},
+                  "rs": {
+                    "kind": "json",
+                    "media": "application/json"
+                  },
                   "s": [
                     {
                       "lit": "v1"
@@ -1730,6 +1814,11 @@
               "points": [
                 {
                   "a": true,
+                  "bf": [
+                    "description",
+                    "email",
+                    "name"
+                  ],
                   "co": {
                     "id": "POST /v1/auth_tokens/register/",
                     "source": "openapi3",
@@ -1741,6 +1830,46 @@
                   "o": "/v1/auth_tokens/register/",
                   "q": {},
                   "r": {},
+                  "rb": {
+                    "alternatives": [
+                      {
+                        "fields": [
+                          {
+                            "name": "description"
+                          },
+                          {
+                            "name": "email"
+                          },
+                          {
+                            "name": "name"
+                          }
+                        ],
+                        "kind": "multipart",
+                        "media": "multipart/form-data"
+                      },
+                      {
+                        "fields": [
+                          {
+                            "name": "description"
+                          },
+                          {
+                            "name": "email"
+                          },
+                          {
+                            "name": "name"
+                          }
+                        ],
+                        "kind": "form",
+                        "media": "application/x-www-form-urlencoded"
+                      }
+                    ],
+                    "kind": "json",
+                    "media": "application/json"
+                  },
+                  "rs": {
+                    "kind": "json",
+                    "media": "application/json"
+                  },
                   "s": [
                     {
                       "lit": "v1"
@@ -1750,84 +1879,6 @@
                     },
                     {
                       "lit": "register"
-                    }
-                  ],
-                  "t": {
-                    "req": "`reqdata`",
-                    "res": "`body`"
-                  }
-                }
-              ]
-            }
-          },
-          "relations": {
-            "ancestors": []
-          }
-        },
-        "o_auth2_key_info": {
-          "active": true,
-          "alias": {
-            "field": {}
-          },
-          "fields": {
-            "rate_limit_model": {
-              "a": true,
-              "h": "Rate Limit Model",
-              "n": "rate_limit_model",
-              "r": true,
-              "sh": "The type of rate limit applied to your key.",
-              "t": "`$STRING`"
-            },
-            "requests_this_minute": {
-              "a": true,
-              "h": "Requests This Minute",
-              "n": "requests_this_minute",
-              "r": true,
-              "sh": "The number of requests your key has performed in the last minute.",
-              "t": "`$INTEGER`"
-            },
-            "requests_today": {
-              "a": true,
-              "h": "Requests Today",
-              "n": "requests_today",
-              "r": true,
-              "sh": "The number of requests your key has performed in the last day.",
-              "t": "`$INTEGER`"
-            },
-            "verified": {
-              "a": true,
-              "h": "Verified",
-              "n": "verified",
-              "r": true,
-              "sh": "Whether the application has verified the submitted email address.",
-              "t": "`$BOOLEAN`"
-            }
-          },
-          "name": "o_auth2_key_info",
-          "op": {
-            "load": {
-              "input": "data",
-              "name": "load",
-              "points": [
-                {
-                  "a": true,
-                  "co": {
-                    "id": "GET /v1/rate_limit/",
-                    "source": "openapi3",
-                    "version": 2
-                  },
-                  "g": {},
-                  "k": "http",
-                  "m": "GET",
-                  "o": "/v1/rate_limit/",
-                  "q": {},
-                  "r": {},
-                  "s": [
-                    {
-                      "lit": "v1"
-                    },
-                    {
-                      "lit": "rate_limit"
                     }
                   ],
                   "t": {
@@ -1856,6 +1907,22 @@
               "sh": "The access token that can be used to authenticate requests.",
               "t": "`$STRING`"
             },
+            "client_id": {
+              "a": true,
+              "h": "Client Id",
+              "n": "client_id",
+              "r": true,
+              "sh": "The unique, public identifier of your application.",
+              "t": "`$STRING`"
+            },
+            "client_secret": {
+              "a": true,
+              "h": "Client Secret",
+              "n": "client_secret",
+              "r": true,
+              "sh": "The secret key used to authenticate your application.",
+              "t": "`$STRING`"
+            },
             "expires_in": {
               "a": true,
               "h": "Expires In",
@@ -1863,6 +1930,14 @@
               "r": true,
               "sh": "The number of seconds until the token expires.",
               "t": "`$INTEGER`"
+            },
+            "grant_type": {
+              "a": true,
+              "h": "Grant Type",
+              "n": "grant_type",
+              "r": true,
+              "sh": "* `client_credentials` - client_credentials",
+              "t": "`$STRING`"
             },
             "scope": {
               "a": true,
@@ -1900,6 +1975,25 @@
                   "o": "/v1/auth_tokens/token/",
                   "q": {},
                   "r": {},
+                  "rb": {
+                    "fields": [
+                      {
+                        "name": "client_id"
+                      },
+                      {
+                        "name": "client_secret"
+                      },
+                      {
+                        "name": "grant_type"
+                      }
+                    ],
+                    "kind": "form",
+                    "media": "application/x-www-form-urlencoded"
+                  },
+                  "rs": {
+                    "kind": "json",
+                    "media": "application/json"
+                  },
                   "s": [
                     {
                       "lit": "v1"
@@ -2246,6 +2340,7 @@
             },
             "optspec": {
               "clearTimer": "`$FUNCTION`",
+              "now": "`$FUNCTION`",
               "setTimer": "`$FUNCTION`"
             },
             "strict": false
@@ -2476,36 +2571,6 @@
             }
           ]
         },
-        "BasicOAuth2KeyInfoFlow": {
-          "active": true,
-          "entity": "o_auth2_key_info",
-          "key$": "BasicOAuth2KeyInfoFlow",
-          "kind": "basic",
-          "name": "BasicOAuth2KeyInfoFlow",
-          "param": {},
-          "step": [
-            {
-              "a": true,
-              "d": {},
-              "i": {
-                "ref": "o_auth2_key_info_ref01",
-                "srcdatavar": "o_auth2_key_info_ref01_data",
-                "suffix": "_dt0"
-              },
-              "m": {},
-              "o": "load",
-              "s": [],
-              "v": [
-                {
-                  "apply": "TextFieldMark",
-                  "def": {
-                    "mark": "Mark01-o_auth2_key_info_ref01"
-                  }
-                }
-              ]
-            }
-          ]
-        },
         "BasicOAuth2TokenFlow": {
           "active": true,
           "entity": "o_auth2_token",
@@ -2565,7 +2630,7 @@
       "optspec": {
         "allow": {
           "method": "GET,PUT,POST,PATCH,DELETE,OPTIONS",
-          "op": "create,update,load,list,remove,command,direct,graphql"
+          "op": "create,update,patch,load,list,remove,command,direct,graphql"
         },
         "apikey": "",
         "auth": {
@@ -2618,6 +2683,11 @@
         "top": {
           "active": true
         }
+      },
+      "publisher": {
+        "name": "",
+        "security": "",
+        "url": ""
       },
       "repo": {
         "host": "github.com",
@@ -2848,7 +2918,10 @@
             "version": "0.0.1"
           },
           "superseded": [],
-          "title": "Go MCP server"
+          "title": "Go MCP server",
+          "tool": {
+            "write": false
+          }
         },
         "lua": {
           "active": true,
@@ -3225,6 +3298,17 @@
           "base": "",
           "strict": true
         }
+      },
+      "text": {
+        "about_md": "",
+        "docs_url": "",
+        "entity_desc": {},
+        "homepage": "",
+        "meta_source": "",
+        "summary": "",
+        "tagline": "",
+        "title": "",
+        "website": ""
       }
     }
   },

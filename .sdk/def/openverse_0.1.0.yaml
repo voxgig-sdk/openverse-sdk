@@ -577,6 +577,7 @@ paths:
           type: string
           format: uuid
         required: true
+        example: 0e2335ff-d7fe-41d2-976b-4f3207392955
       tags:
       - audio
       security:
@@ -709,6 +710,7 @@ paths:
           type: string
           format: uuid
         required: true
+        example: 0e2335ff-d7fe-41d2-976b-4f3207392955
       tags:
       - audio
       security:
@@ -797,6 +799,7 @@ paths:
           type: string
           format: uuid
         required: true
+        example: 0e2335ff-d7fe-41d2-976b-4f3207392955
       tags:
       - audio
       requestBody:
@@ -884,6 +887,7 @@ paths:
           type: string
           format: uuid
         required: true
+        example: 0e2335ff-d7fe-41d2-976b-4f3207392955
       - in: query
         name: full_size
         schema:
@@ -934,6 +938,7 @@ paths:
           type: string
           format: uuid
         required: true
+        example: 0e2335ff-d7fe-41d2-976b-4f3207392955
       tags:
       - audio
       security:
@@ -1762,6 +1767,7 @@ paths:
           type: string
           format: uuid
         required: true
+        example: df2b0e6a-6543-4530-9982-5635b3a9f7da
       tags:
       - images
       security:
@@ -1920,6 +1926,7 @@ paths:
           type: string
           format: uuid
         required: true
+        example: df2b0e6a-6543-4530-9982-5635b3a9f7da
       tags:
       - images
       security:
@@ -2006,6 +2013,7 @@ paths:
           type: string
           format: uuid
         required: true
+        example: df2b0e6a-6543-4530-9982-5635b3a9f7da
       tags:
       - images
       requestBody:
@@ -2091,6 +2099,7 @@ paths:
           type: string
           format: uuid
         required: true
+        example: df2b0e6a-6543-4530-9982-5635b3a9f7da
       - in: query
         name: full_size
         schema:
@@ -2258,68 +2267,6 @@ paths:
           curl \
             -H "Authorization: Bearer <Openverse API token>" \
             "https://api.openverse.org/v1/images/stats/"
-  /v1/rate_limit/:
-    get:
-      operationId: key_info
-      description: |-
-        Get information about your API key.
-
-        You can use this endpoint to get information about your API key such as
-        `requests_this_minute`, `requests_today`, and `rate_limit_model`.
-
-        > ℹ️ **NOTE:** If you get a 401 Unauthorized, it means your token is invalid
-        > (malformed, non-existent, or expired).
-      tags:
-      - auth
-      security:
-      - Openverse API Token: []
-      responses:
-        '200':
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/OAuth2KeyInfo'
-              examples:
-                OK:
-                  value:
-                    requests_this_minute: 2
-                    requests_today: 40
-                    rate_limit_model: enhanced
-          description: OK
-        '401':
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/NotAuthenticated'
-              examples:
-                Unauthorized:
-                  value:
-                    detail: Authentication credentials were not provided.
-          description: Unauthorized
-        '429':
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/APIException'
-          description: Too Many Requests
-        '500':
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/APIException'
-              examples:
-                InternalServerError:
-                  value:
-                    detail: A server error occurred.
-                  summary: Internal Server Error
-          description: Internal Server Error
-      x-codeSamples:
-      - lang: cURL
-        source: |2
-
-          curl \
-            -H "Authorization: Bearer <Openverse API token>" \
-            "https://api.openverse.org/v1/rate_limit/"
 components:
   schemas:
     APIException:

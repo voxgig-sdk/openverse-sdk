@@ -9,7 +9,7 @@ import { createLiveTransport } from '../../live-runner'
 import { runLiveEntity } from '../../live-entity'
 
 
-import { OpenverseSDK, BaseFeature, stdutil } from '../../..'
+import { OpenverseSDK, BaseFeature, config, stdutil } from '../../..'
 
 import {
   envOverride,
@@ -41,6 +41,18 @@ describe('OAuth2ApplicationEntity', async () => {
   })
 
 
+  test('validate', async (t) => {
+    if (null == (config as any).feature?.validate) {
+      t.skip('feature not present in this SDK: validate')
+      return
+    }
+    const client = OpenverseSDK.test(undefined, { feature: { validate: { active: true } } })
+    await assert.rejects(client.OAuth2Application().create({"description":1,"email":"x","name":"x"} as any),
+      (err: any) => 'validate_failed' === err.code)
+  })
+
+
+
   test('basic', async (t) => {
 
     const live = 'TRUE' === process.env.OPENVERSE_TEST_LIVE
@@ -51,7 +63,7 @@ describe('OAuth2ApplicationEntity', async () => {
     
     const setup = basicSetup()
     if (setup.live) {
-      return runLiveEntity(setup, {"active":true,"alias":{"field":{}},"fields":{"description":{"a":true,"h":"Description","n":"description","r":true,"sh":"A description of what you are trying to achieve with your project using the API.","t":"`$STRING`","key$":"description","index$":0},"email":{"a":true,"fo":"email","h":"Email","n":"email","r":true,"sh":"A valid email that we can reach you at if we have any questions about your use case or data consumption.","t":"`$STRING`","key$":"email","index$":1},"name":{"a":true,"h":"Name","n":"name","r":true,"sh":"A unique human-readable name for your application or project requiring access to the Openverse API.","t":"`$STRING`","key$":"name","index$":2}},"name":"o_auth2_application","op":{"create":{"input":"data","name":"create","points":[{"a":true,"co":{"id":"POST /v1/auth_tokens/register/","source":"openapi3","version":2},"g":{},"k":"http","m":"POST","o":"/v1/auth_tokens/register/","q":{},"r":{},"s":[{"lit":"v1"},{"lit":"auth_tokens"},{"lit":"register"}],"t":{"req":"`reqdata`","res":"`body`"},"index$":0}],"key$":"create"}},"relations":{"ancestors":[]},"key$":"o_auth2_application","name__orig":"o_auth2_application","Name":"OAuth2Application","name_":"o_auth2_application","name-":"o-auth2-application","NAME":"O_AUTH2_APPLICATION","index$":2}, {"active":true,"entity":"o_auth2_application","key$":"BasicOAuth2ApplicationFlow","kind":"basic","name":"BasicOAuth2ApplicationFlow","param":{},"step":[{"a":true,"d":{},"i":{"ref":"o_auth2_application_ref01"},"m":{},"o":"create","s":[],"v":[],"index$":0}]}, 'OAuth2Application', {"POST /v1/auth_tokens/register/":{"protocol":"http","requestBody":{"content":{"application/json":{"schema":{"type":"object","properties":{"name":{"type":"string","description":"A unique human-readable name for your application or project requiring access to the Openverse API.","maxLength":150,"key$":"name"},"description":{"type":"string","description":"A description of what you are trying to achieve with your project using the API. Please provide as much detail as possible!","maxLength":10000,"key$":"description"},"email":{"type":"string","format":"email","description":"A valid email that we can reach you at if we have any questions about your use case or data consumption.","maxLength":254,"key$":"email"}},"required":["description","email","name"],"x-ref":"#/components/schemas/OAuth2Registration","index$":1}},"application/x-www-form-urlencoded":{"schema":{"type":"object","properties":{"name":{"type":"string","description":"A unique human-readable name for your application or project requiring access to the Openverse API.","maxLength":150,"key$":"name"},"description":{"type":"string","description":"A description of what you are trying to achieve with your project using the API. Please provide as much detail as possible!","maxLength":10000,"key$":"description"},"email":{"type":"string","format":"email","description":"A valid email that we can reach you at if we have any questions about your use case or data consumption.","maxLength":254,"key$":"email"}},"required":["description","email","name"],"x-ref":"#/components/schemas/OAuth2Registration"}},"multipart/form-data":{"schema":{"type":"object","properties":{"name":{"type":"string","description":"A unique human-readable name for your application or project requiring access to the Openverse API.","maxLength":150,"key$":"name"},"description":{"type":"string","description":"A description of what you are trying to achieve with your project using the API. Please provide as much detail as possible!","maxLength":10000,"key$":"description"},"email":{"type":"string","format":"email","description":"A valid email that we can reach you at if we have any questions about your use case or data consumption.","maxLength":254,"key$":"email"}},"required":["description","email","name"],"x-ref":"#/components/schemas/OAuth2Registration"}}},"required":true},"parameters":[]}})
+      return runLiveEntity(setup, {"active":true,"alias":{"field":{}},"fields":{"description":{"a":true,"h":"Description","n":"description","r":true,"sh":"A description of what you are trying to achieve with your project using the API.","t":"`$STRING`","key$":"description","index$":0},"email":{"a":true,"fo":"email","h":"Email","n":"email","r":true,"sh":"A valid email that we can reach you at if we have any questions about your use case or data consumption.","t":"`$STRING`","key$":"email","index$":1},"name":{"a":true,"h":"Name","n":"name","r":true,"sh":"A unique human-readable name for your application or project requiring access to the Openverse API.","t":"`$STRING`","key$":"name","index$":2}},"name":"o_auth2_application","op":{"create":{"input":"data","name":"create","points":[{"a":true,"bf":["description","email","name"],"co":{"id":"POST /v1/auth_tokens/register/","source":"openapi3","version":2},"g":{},"k":"http","m":"POST","o":"/v1/auth_tokens/register/","q":{},"r":{},"rb":{"alternatives":[{"fields":[{"name":"description"},{"name":"email"},{"name":"name"}],"kind":"multipart","media":"multipart/form-data"},{"fields":[{"name":"description"},{"name":"email"},{"name":"name"}],"kind":"form","media":"application/x-www-form-urlencoded"}],"kind":"json","media":"application/json"},"rs":{"kind":"json","media":"application/json"},"s":[{"lit":"v1"},{"lit":"auth_tokens"},{"lit":"register"}],"t":{"req":"`reqdata`","res":"`body`"},"index$":0}],"key$":"create"}},"relations":{"ancestors":[]},"key$":"o_auth2_application","name__orig":"o_auth2_application","Name":"OAuth2Application","name_":"o_auth2_application","name-":"o-auth2-application","NAME":"O_AUTH2_APPLICATION","index$":2}, {"active":true,"entity":"o_auth2_application","key$":"BasicOAuth2ApplicationFlow","kind":"basic","name":"BasicOAuth2ApplicationFlow","param":{},"step":[{"a":true,"d":{},"i":{"ref":"o_auth2_application_ref01"},"m":{},"o":"create","s":[],"v":[],"index$":0}]}, 'OAuth2Application', {"POST /v1/auth_tokens/register/":{"protocol":"http","requestBody":{"content":{"application/json":{"schema":{"type":"object","properties":{"name":{"type":"string","description":"A unique human-readable name for your application or project requiring access to the Openverse API.","maxLength":150,"key$":"name"},"description":{"type":"string","description":"A description of what you are trying to achieve with your project using the API. Please provide as much detail as possible!","maxLength":10000,"key$":"description"},"email":{"type":"string","format":"email","description":"A valid email that we can reach you at if we have any questions about your use case or data consumption.","maxLength":254,"key$":"email"}},"required":["description","email","name"],"x-ref":"#/components/schemas/OAuth2Registration","index$":1}},"application/x-www-form-urlencoded":{"schema":{"type":"object","properties":{"name":{"type":"string","description":"A unique human-readable name for your application or project requiring access to the Openverse API.","maxLength":150,"key$":"name"},"description":{"type":"string","description":"A description of what you are trying to achieve with your project using the API. Please provide as much detail as possible!","maxLength":10000,"key$":"description"},"email":{"type":"string","format":"email","description":"A valid email that we can reach you at if we have any questions about your use case or data consumption.","maxLength":254,"key$":"email"}},"required":["description","email","name"],"x-ref":"#/components/schemas/OAuth2Registration"}},"multipart/form-data":{"schema":{"type":"object","properties":{"name":{"type":"string","description":"A unique human-readable name for your application or project requiring access to the Openverse API.","maxLength":150,"key$":"name"},"description":{"type":"string","description":"A description of what you are trying to achieve with your project using the API. Please provide as much detail as possible!","maxLength":10000,"key$":"description"},"email":{"type":"string","format":"email","description":"A valid email that we can reach you at if we have any questions about your use case or data consumption.","maxLength":254,"key$":"email"}},"required":["description","email","name"],"x-ref":"#/components/schemas/OAuth2Registration"}}},"required":true},"parameters":[]}}, { strict: LIVE_STRICT, t }, 'TRUE' === process.env.VOXGIG_GETONLY_GUARD ? {"o_auth2_application.create.0":"GET-only live run: needs POST /v1/auth_tokens/register/"} : {})
     }
     const client = setup.client
     const struct = setup.struct
@@ -72,6 +84,12 @@ describe('OAuth2ApplicationEntity', async () => {
 })
 
 
+
+// main.kit.test.live.strict is true (the default is true): a live
+// request that fails, or a live test missing an input it needs,
+// fails the test.
+// An account with no record for a test to read skips it either way.
+const LIVE_STRICT = true
 
 function basicSetup(extra?: any) {
   // TODO: fix test def options

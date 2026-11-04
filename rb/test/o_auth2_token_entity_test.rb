@@ -6,10 +6,28 @@ require_relative "../Openverse_sdk"
 require_relative "runner"
 
 class OAuth2TokenEntityTest < Minitest::Test
+  # main.kit.test.live.strict is true (the default is true): a live
+  # request that fails, or a live test missing an input it needs,
+  # fails the test.
+  # An account with no record for a test to read skips it either way.
+  LIVE_STRICT = true
+
   def test_create_instance
     testsdk = OpenverseSDK.test(nil, nil)
     ent = testsdk.OAuth2Token(nil)
     assert !ent.nil?
+  end
+
+  def test_validate
+    cfg = OpenverseConfig.shared_config
+    unless cfg["feature"].is_a?(Hash) && cfg["feature"].key?("validate")
+      skip("feature not present in this SDK: validate")
+    end
+    client = OpenverseSDK.test(nil, { "feature" => { "validate" => { "active" => true } } })
+    err = assert_raises(StandardError) do
+      client.OAuth2Token(nil).create({ "access_token" => 1, "client_id" => "x", "client_secret" => "x", "expires_in" => 1, "grant_type" => "x", "scope" => "x", "token_type" => "x" }, nil)
+    end
+    assert_equal "validate_failed", err.code
   end
 
   def test_basic_flow
@@ -23,14 +41,14 @@ class OAuth2TokenEntityTest < Minitest::Test
         return
       end
     end
-    # The basic flow consumes synthetic IDs from the fixture. In live mode
-    # without an *_ENTID env override, those IDs hit the live API and 4xx.
-    if setup[:synthetic_only]
-      skip "live entity test uses synthetic IDs from fixture — set OPENVERSE_TEST_O_AUTH2_TOKEN_ENTID JSON to run live"
-      return
+    if setup[:live] && ENV["VOXGIG_GETONLY_GUARD"] == "TRUE"
+      puts "LIVE STEP {\"id\":\"o_auth2_token.create.0\",\"state\":\"excluded\",\"attempted\":false,\"reason\":\"GET-only live run: needs POST /v1/auth_tokens/token/\"}"
+      skip("Live coverage incomplete: o_auth2_token.create.0 excluded (GET-only live run: needs POST /v1/auth_tokens/token/)")
     end
+
     client = setup[:client]
 
+    Runner.live_pace if setup[:live]
     # CREATE
     o_auth2_token_ref01_ent = client.OAuth2Token(nil)
     o_auth2_token_ref01_data = Helpers.to_map(Vs.getprop(
@@ -47,7 +65,7 @@ def o_auth2_token_basic_setup(extra)
   Runner.load_env_local
 
   entity_data_file = File.join(__dir__, "..", "..", ".sdk", "test", "entity", "o_auth2_token", "OAuth2TokenTestData.json")
-  entity_data_source = File.read(entity_data_file)
+  entity_data_source = File.read(entity_data_file, encoding: "UTF-8")
   entity_data = JSON.parse(entity_data_source)
 
   options = {}
@@ -66,9 +84,8 @@ def o_auth2_token_basic_setup(extra)
     }
   )
 
-  # Detect ENTID env override before envOverride consumes it. When live
-  # mode is on without a real override, the basic test runs against synthetic
-  # IDs from the fixture and 4xx's. Surface this so the test can skip.
+  # Whether *_ENTID supplied the idmap, read before env_override consumes
+  # it: without it, the ids a live flow binds are the fixture's synthetic ones.
   entid_env_raw = ENV["OPENVERSE_TEST_O_AUTH2_TOKEN_ENTID"]
   idmap_overridden = !entid_env_raw.nil? && entid_env_raw.strip.start_with?("{")
 

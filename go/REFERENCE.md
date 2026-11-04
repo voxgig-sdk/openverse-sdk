@@ -48,23 +48,19 @@ client := sdk.TestSDK(testopts, sdkopts)
 
 ### Instance Methods
 
-#### `Audio(data map[string]any) OpenverseEntity`
+#### `Audio(data map[string]any) OpenverseEntityBase`
 
 Create a new `Audio` entity instance. Pass `nil` for no initial data.
 
-#### `Image(data map[string]any) OpenverseEntity`
+#### `Image(data map[string]any) OpenverseEntityBase`
 
 Create a new `Image` entity instance. Pass `nil` for no initial data.
 
-#### `OAuth2Application(data map[string]any) OpenverseEntity`
+#### `OAuth2Application(data map[string]any) OpenverseEntityBase`
 
 Create a new `OAuth2Application` entity instance. Pass `nil` for no initial data.
 
-#### `OAuth2KeyInfo(data map[string]any) OpenverseEntity`
-
-Create a new `OAuth2KeyInfo` entity instance. Pass `nil` for no initial data.
-
-#### `OAuth2Token(data map[string]any) OpenverseEntity`
+#### `OAuth2Token(data map[string]any) OpenverseEntityBase`
 
 Create a new `OAuth2Token` entity instance. Pass `nil` for no initial data.
 
@@ -149,54 +145,42 @@ fmt.Println(audio.GetName()) // "audio"
 
 #### `List(reqmatch, ctrl map[string]any) (any, error)`
 
-List entities matching the given criteria. Returns an array.
+List entities matching the given criteria. Returns a `[]any` of entities, one per record; `err` is non-nil on failure.
 
 ```go
 results, err := client.Audio(nil).List(nil, nil)
 if err != nil {
     panic(err)
 }
-fmt.Println(results)
+for _, item := range results.([]any) {
+    fmt.Println(item.(sdk.Entity).Data())
+}
 ```
 
 #### `Load(reqmatch, ctrl map[string]any) (any, error)`
 
-Load a single entity matching the given criteria.
+Load a single entity matching the given criteria. Returns the entity, whose record `Data()` reads; `err` is non-nil on failure.
 
 ```go
 result, err := client.Audio(nil).Load(map[string]any{"id": "audio_id"}, nil)
 if err != nil {
     panic(err)
 }
-fmt.Println(result)
+fmt.Println(result.(sdk.Entity).Data())
 ```
 
 #### `Create(reqdata, ctrl map[string]any) (any, error)`
 
-Create a new entity with the given data.
+Create a new entity with the given data. Returns the created entity; `err` is non-nil on failure.
 
 ```go
 result, err := client.Audio(nil).Create(map[string]any{
     "identifier": "example_identifier",
-    "alt_files": []any{},
-    "attribution": "example_attribution",
-    "audio_set": "example_audio_set",
-    "detail_url": "example_detail_url",
-    "fields_matched": []any{},
-    "id": "example_id",
-    "indexed_on": "example_indexed_on",
-    "license": "example_license",
-    "license_url": "example_license_url",
-    "mature": true,
-    "related_url": "example_related_url",
-    "tags": []any{},
-    "thumbnail": "example_thumbnail",
-    "waveform": "example_waveform",
 }, nil)
 if err != nil {
     panic(err)
 }
-fmt.Println(result)
+fmt.Println(result.(sdk.Entity).Data())
 ```
 
 ### Common Methods
@@ -215,6 +199,14 @@ Get or set the entity match criteria. Works the same as `Data()`.
 
 Create a new `AudioEntity` instance with the same client and
 options.
+
+#### `Stream(action string, args map[string]any, callopts map[string]any) <-chan StreamItem`
+
+Run an operation through the pipeline and send its result items on the
+returned channel, which closes when the stream ends. A `StreamItem` holds
+one item in `Item`, or in `Err` the error that ended the stream: the
+error the operation itself would return, sent as the last value. Under
+`throw: false` in `callopts["ctrl"]`, no error is sent.
 
 #### `GetName() string`
 
@@ -263,51 +255,42 @@ fmt.Println(image.GetName()) // "image"
 
 #### `List(reqmatch, ctrl map[string]any) (any, error)`
 
-List entities matching the given criteria. Returns an array.
+List entities matching the given criteria. Returns a `[]any` of entities, one per record; `err` is non-nil on failure.
 
 ```go
 results, err := client.Image(nil).List(nil, nil)
 if err != nil {
     panic(err)
 }
-fmt.Println(results)
+for _, item := range results.([]any) {
+    fmt.Println(item.(sdk.Entity).Data())
+}
 ```
 
 #### `Load(reqmatch, ctrl map[string]any) (any, error)`
 
-Load a single entity matching the given criteria.
+Load a single entity matching the given criteria. Returns the entity, whose record `Data()` reads; `err` is non-nil on failure.
 
 ```go
 result, err := client.Image(nil).Load(map[string]any{"id": "image_id"}, nil)
 if err != nil {
     panic(err)
 }
-fmt.Println(result)
+fmt.Println(result.(sdk.Entity).Data())
 ```
 
 #### `Create(reqdata, ctrl map[string]any) (any, error)`
 
-Create a new entity with the given data.
+Create a new entity with the given data. Returns the created entity; `err` is non-nil on failure.
 
 ```go
 result, err := client.Image(nil).Create(map[string]any{
     "identifier": "example_identifier",
-    "attribution": "example_attribution",
-    "detail_url": "example_detail_url",
-    "fields_matched": []any{},
-    "id": "example_id",
-    "indexed_on": "example_indexed_on",
-    "license": "example_license",
-    "license_url": "example_license_url",
-    "mature": true,
-    "related_url": "example_related_url",
-    "tags": []any{},
-    "thumbnail": "example_thumbnail",
 }, nil)
 if err != nil {
     panic(err)
 }
-fmt.Println(result)
+fmt.Println(result.(sdk.Entity).Data())
 ```
 
 ### Common Methods
@@ -326,6 +309,14 @@ Get or set the entity match criteria. Works the same as `Data()`.
 
 Create a new `ImageEntity` instance with the same client and
 options.
+
+#### `Stream(action string, args map[string]any, callopts map[string]any) <-chan StreamItem`
+
+Run an operation through the pipeline and send its result items on the
+returned channel, which closes when the stream ends. A `StreamItem` holds
+one item in `Item`, or in `Err` the error that ended the stream: the
+error the operation itself would return, sent as the last value. Under
+`throw: false` in `callopts["ctrl"]`, no error is sent.
 
 #### `GetName() string`
 
@@ -353,7 +344,7 @@ fmt.Println(oAuth2Application.GetName()) // "o_auth2_application"
 
 #### `Create(reqdata, ctrl map[string]any) (any, error)`
 
-Create a new entity with the given data.
+Create a new entity with the given data. Returns the created entity; `err` is non-nil on failure.
 
 ```go
 result, err := client.OAuth2Application(nil).Create(map[string]any{
@@ -364,7 +355,7 @@ result, err := client.OAuth2Application(nil).Create(map[string]any{
 if err != nil {
     panic(err)
 }
-fmt.Println(result)
+fmt.Println(result.(sdk.Entity).Data())
 ```
 
 ### Common Methods
@@ -384,59 +375,13 @@ Get or set the entity match criteria. Works the same as `Data()`.
 Create a new `OAuth2ApplicationEntity` instance with the same client and
 options.
 
-#### `GetName() string`
+#### `Stream(action string, args map[string]any, callopts map[string]any) <-chan StreamItem`
 
-Return the entity name.
-
-
----
-
-## OAuth2KeyInfoEntity
-
-```go
-oAuth2KeyInfo := client.OAuth2KeyInfo(nil)
-fmt.Println(oAuth2KeyInfo.GetName()) // "o_auth2_key_info"
-```
-
-### Fields
-
-| Field | Type | Required | Description |
-| --- | --- | --- | --- |
-| `rate_limit_model` | `string` | Yes | The type of rate limit applied to your key. |
-| `requests_this_minute` | `int` | Yes | The number of requests your key has performed in the last minute. |
-| `requests_today` | `int` | Yes | The number of requests your key has performed in the last day. |
-| `verified` | `bool` | Yes | Whether the application has verified the submitted email address. |
-
-### Operations
-
-#### `Load(reqmatch, ctrl map[string]any) (any, error)`
-
-Load a single entity matching the given criteria.
-
-```go
-result, err := client.OAuth2KeyInfo(nil).Load(nil, nil)
-if err != nil {
-    panic(err)
-}
-fmt.Println(result)
-```
-
-### Common Methods
-
-#### `Data(args ...any) any`
-
-Get or set the entity data. When called with data, sets the entity's
-internal data and returns the current data. When called without
-arguments, returns a copy of the current data.
-
-#### `Match(args ...any) any`
-
-Get or set the entity match criteria. Works the same as `Data()`.
-
-#### `Make() Entity`
-
-Create a new `OAuth2KeyInfoEntity` instance with the same client and
-options.
+Run an operation through the pipeline and send its result items on the
+returned channel, which closes when the stream ends. A `StreamItem` holds
+one item in `Item`, or in `Err` the error that ended the stream: the
+error the operation itself would return, sent as the last value. Under
+`throw: false` in `callopts["ctrl"]`, no error is sent.
 
 #### `GetName() string`
 
@@ -457,7 +402,10 @@ fmt.Println(oAuth2Token.GetName()) // "o_auth2_token"
 | Field | Type | Required | Description |
 | --- | --- | --- | --- |
 | `access_token` | `string` | Yes | The access token that can be used to authenticate requests. |
+| `client_id` | `string` | Yes | The unique, public identifier of your application. |
+| `client_secret` | `string` | Yes | The secret key used to authenticate your application. |
 | `expires_in` | `int` | Yes | The number of seconds until the token expires. |
+| `grant_type` | `string` | Yes | * `client_credentials` - client_credentials |
 | `scope` | `string` | Yes | The scope of the token. |
 | `token_type` | `string` | Yes | The type of token. |
 
@@ -465,20 +413,25 @@ fmt.Println(oAuth2Token.GetName()) // "o_auth2_token"
 
 #### `Create(reqdata, ctrl map[string]any) (any, error)`
 
-Create a new entity with the given data.
+Create a new entity with the given data. Returns the created entity; `err` is non-nil on failure.
 
 ```go
 result, err := client.OAuth2Token(nil).Create(map[string]any{
     "access_token": "example_access_token",
+    "client_id": "example_client_id",
+    "client_secret": "example_client_secret",
     "expires_in": 1,
+    "grant_type": "example_grant_type",
     "scope": "example_scope",
     "token_type": "example_token_type",
 }, nil)
 if err != nil {
     panic(err)
 }
-fmt.Println(result)
+fmt.Println(result.(sdk.Entity).Data())
 ```
+
+Declares a `application/x-www-form-urlencoded` body, which this SDK does not encode yet: it sends the data as JSON.
 
 ### Common Methods
 
@@ -496,6 +449,14 @@ Get or set the entity match criteria. Works the same as `Data()`.
 
 Create a new `OAuth2TokenEntity` instance with the same client and
 options.
+
+#### `Stream(action string, args map[string]any, callopts map[string]any) <-chan StreamItem`
+
+Run an operation through the pipeline and send its result items on the
+returned channel, which closes when the stream ends. A `StreamItem` holds
+one item in `Item`, or in `Err` the error that ended the stream: the
+error the operation itself would return, sent as the last value. Under
+`throw: false` in `callopts["ctrl"]`, no error is sent.
 
 #### `GetName() string`
 
@@ -661,6 +622,7 @@ Timeout.
 | Option | Type |
 |---|---|
 | `clearTimer` | function |
+| `now` | function |
 | `setTimer` | function |
 
 These take no default: the feature behaves one way when you supply them and

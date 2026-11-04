@@ -1,12 +1,21 @@
 # Openverse API
 
-Openverse is a search engine for openly-licensed media. The Openverse API is a system that allows programmatic access to public domain digital media. It is our ambition to index and catalog billions of openly-licensed works, including articles, songs, videos, photographs, paintings, and more. Using this API, developers will be able to access the digital commons in their own applications. You can see some examples of [apps built with Openverse](https://docs.openverse.org/api/reference/made_with_ov.html) in our docs.
+> Openverse is a search engine for openly-licensed media. The Openverse
+> API is a system that allows programmatic access to public domain digital
+> media. It is our ambition to index and catalog billions of
+> openly-licensed works, including articles, songs, videos, photographs,
+> paintings, and more.
+>
+> Using this API, developers will be able to access the digital commons in
+> their own applications. You can see some examples of
+> [apps built with Openverse](https://docs.openverse.org/api/reference/made_with_ov.html)
+> in our docs.
 
 ## Start here
 
 This guide introduces the API, the client libraries, and the companion tools in this repository. Start with the API capabilities, choose a client for your application, and use the linked reference when you need exact request and response details.
 
-The selected API surface contains 5 entities and 17 HTTP routes. There are 6 SDK targets and 2 companion tools.
+The selected API surface contains 4 entities and 16 HTTP routes. There are 6 SDK targets and 2 companion tools.
 
 An entity groups related API operations. An operation can have several routes with different inputs or authentication requirements. The SDK exposes the entity and its operations using the conventions of the selected language.
 
@@ -52,19 +61,6 @@ Key fields to recognise:
 - `email`: A valid email that we can reach you at if we have any questions about your use case or data consumption.
 - `name`: The name of your application or project.
 
-### OAuth2KeyInfo
-
-Results: OK.
-
-SDK operations: `load`.
-
-Key fields to recognise:
-
-- `rate_limit_model`: The type of rate limit applied to your key. Can be &#39;standard&#39; or &#39;enhanced&#39;; enhanced users enjoy higher rate limits than their standard key counterparts. Contact Openverse if you need a higher rate limit.
-- `requests_this_minute`: The number of requests your key has performed in the last minute.
-- `requests_today`: The number of requests your key has performed in the last day.
-- `verified`: Whether the application has verified the submitted email address.
-
 ### OAuth2Token
 
 Results: OK.
@@ -74,9 +70,10 @@ SDK operations: `create`.
 Key fields to recognise:
 
 - `access_token`: The access token that can be used to authenticate requests.
+- `client_id`: The unique, public identifier of your application.
+- `client_secret`: The secret key used to authenticate your application.
 - `expires_in`: The number of seconds until the token expires.
-- `scope`: The scope of the token.
-- `token_type`: The type of token. This will always be &#39;Bearer&#39;.
+- `grant_type`: * `client_credentials` - `client_credentials`
 
 ### Route map
 
@@ -85,21 +82,20 @@ Use this map to locate a capability. Consult the entity reference before supplyi
 | Entity | SDK operation | HTTP route | Authentication |
 | --- | --- | --- | --- |
 | Audio | `create` | `POST /v1/audio/{identifier}/report/` | Not required |
-| Audio | `list` | `GET /v1/audio/` | Not required |
 | Audio | `list` | `GET /v1/audio/{identifier}/related/` | Not required |
 | Audio | `list` | `GET /v1/audio/{identifier}/waveform/` | Not required |
+| Audio | `list` | `GET /v1/audio/` | Not required |
 | Audio | `list` | `GET /v1/audio/stats/` | Not required |
+| Audio | `load` | `GET /v1/audio/{identifier}/` | Not required |
 | Audio | `load` | `GET /v1/audio/{identifier}/thumb/` | Not required |
 | Audio | `load` | `GET /v1/images/{identifier}/thumb/` | Not required |
-| Audio | `load` | `GET /v1/audio/{identifier}/` | Not required |
 | Image | `create` | `POST /v1/images/{identifier}/report/` | Not required |
-| Image | `list` | `GET /v1/images/` | Not required |
 | Image | `list` | `GET /v1/images/{identifier}/related/` | Not required |
+| Image | `list` | `GET /v1/images/` | Not required |
 | Image | `list` | `GET /v1/images/stats/` | Not required |
 | Image | `load` | `GET /v1/images/{identifier}/` | Not required |
 | Image | `load` | `GET /v1/images/oembed/` | Not required |
 | OAuth2Application | `create` | `POST /v1/auth_tokens/register/` | Not required |
-| OAuth2KeyInfo | `load` | `GET /v1/rate_limit/` | Required |
 | OAuth2Token | `create` | `POST /v1/auth_tokens/token/` | See reference |
 
 ## Connect to the API
@@ -159,7 +155,7 @@ Use the MCP server to expose supported API operations to an MCP client.
 Repository directory: `go-mcp/`. Not published. Build from the go-mcp directory.
 
 - `openverse_list`: List records for an entity. Supported entities: `audio`, `image`.
-- `openverse_load`: Load one record for an entity. Supported entities: `audio`, `image`, `o_auth2_key_info`.
+- `openverse_load`: Load one record for an entity. Supported entities: `audio`, `image`.
 
 ## Operational features
 

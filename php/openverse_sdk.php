@@ -156,7 +156,13 @@ class OpenverseSDK implements \JsonSerializable
         $path = Struct::getprop($fetchargs, "path") ?? "";
         $path = is_string($path) ? $path : "";
         $method_val = Struct::getprop($fetchargs, "method") ?? "GET";
-        $method_val = is_string($method_val) ? $method_val : "GET";
+        $method_val = strtoupper(is_string($method_val) && '' !== $method_val ? $method_val : "GET");
+        $allow_method = Struct::getpath($opts, "allow.method");
+        if (!OpenversePrepareMethod::allowed($allow_method, $method_val)) {
+            return ($utility->make_error)($ctx, $ctx->make_error("spec_method_allow",
+                "Method \"" . $method_val . "\" not allowed by SDK option allow.method value: \"" .
+                (is_string($allow_method) ? $allow_method : "") . "\""));
+        }
         $params = OpenverseHelpers::to_map(Struct::getprop($fetchargs, "params")) ?? [];
         $query = OpenverseHelpers::to_map(Struct::getprop($fetchargs, "query")) ?? [];
         $headers = ($utility->prepare_headers)($ctx);
@@ -182,6 +188,20 @@ class OpenverseSDK implements \JsonSerializable
             foreach ($uh as $k => $v) {
                 $ctx->spec->headers[$k] = $v;
             }
+        }
+
+        // A raw request has no point to declare its response type, so it asks
+        // for the JSON it reads: an API that negotiates on Accept otherwise
+        // answers in its own default format. A caller's own accept wins.
+        $has_accept = false;
+        foreach (array_keys($ctx->spec->headers) as $k) {
+            if (strtolower((string)$k) === 'accept') {
+                $has_accept = true;
+                break;
+            }
+        }
+        if (!$has_accept) {
+            $ctx->spec->headers['accept'] = 'application/json';
         }
 
         [$_, $err] = ($utility->prepare_auth)($ctx);
@@ -211,8 +231,7 @@ class OpenverseSDK implements \JsonSerializable
     // Is this raw-access op permitted by the SDK's allow.op option?
     private function op_allowed(string $op): bool
     {
-        $allow_op = Struct::getpath($this->options, "allow.op");
-        return is_string($allow_op) && str_contains($allow_op, $op);
+        return OpenversePrepareMethod::allowed(Struct::getpath($this->options, "allow.op"), $op);
     }
 
     private function op_denied(string $op): array
@@ -275,6 +294,7 @@ class OpenverseSDK implements \JsonSerializable
             $no_body = $status === 204 || $status === 304 || (string)$content_length === "0";
 
             $json_data = null;
+            $body_err = null;
             if (!$no_body) {
                 $jf = Struct::getprop($fetched, "json");
                 if (is_callable($jf)) {
@@ -285,14 +305,29 @@ class OpenverseSDK implements \JsonSerializable
                         $json_data = null;
                     }
                 }
+                if (true === Struct::getprop($fetched, "unreadable")) {
+                    $failed = ($status >= 200 && $status < 300) ? null : $ctx->make_error(
+                        "request_status",
+                        "request: {$status}: " . (string)Struct::getprop($fetched, "statusText"));
+                    $sent = $fetchdef["headers"] ?? [];
+                    if (OpenverseFetcher::usesDefault($ctx)) {
+                        $sent = OpenverseFetcher::sentHeaders($sent);
+                    }
+                    $body_err = OpenverseResultBody::unreadable($ctx, $status, $headers,
+                        Struct::getprop($fetched, "body"), $sent, $failed);
+                }
             }
 
-            return [
-                "ok" => $status >= 200 && $status < 300,
+            $out = [
+                "ok" => null === $body_err && $status >= 200 && $status < 300,
                 "status" => $status,
                 "headers" => Struct::getprop($fetched, "headers"),
                 "data" => $json_data,
             ];
+            if (null !== $body_err) {
+                $out["err"] = ($utility->clean)($ctx, $body_err);
+            }
+            return $out;
         }
 
         return [
@@ -405,24 +440,6 @@ class OpenverseSDK implements \JsonSerializable
             return $this->_o_auth2_application;
         }
         return new OAuth2ApplicationEntity($this, $data);
-    }
-
-
-    private $_o_auth2_key_info = null;
-
-    // Canonical facade: $client->OAuth2KeyInfo()->list() / ->load(["id" => ...]).
-    // PHP method names are case-insensitive, so lowercase $client->o_auth2_key_info()
-    // resolves here too.
-    public function OAuth2KeyInfo($data = null)
-    {
-        require_once __DIR__ . '/entity/o_auth2_key_info_entity.php';
-        if ($data === null) {
-            if ($this->_o_auth2_key_info === null) {
-                $this->_o_auth2_key_info = new OAuth2KeyInfoEntity($this, null);
-            }
-            return $this->_o_auth2_key_info;
-        }
-        return new OAuth2KeyInfoEntity($this, $data);
     }
 
 

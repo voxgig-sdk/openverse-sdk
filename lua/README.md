@@ -12,7 +12,7 @@ It exposes the API as capitalised, semantic **Entities** — e.g. `client:Audio(
 
 ## Install
 This package is not yet published to LuaRocks. Install it from the
-GitHub release tag (`lua/vX.Y.Z`, see [Releases](https://github.com/voxgig-sdk/openverse-sdk/releases)),
+GitHub release tag (`lua/vX.Y.Z`, see [Tags](https://github.com/voxgig-sdk/openverse-sdk/tags)),
 or add the source directory to your `LUA_PATH`:
 
 ```bash
@@ -37,31 +37,36 @@ local client = sdk.new({
 
 ### 2. List audio records
 
-Entity operations return `(value, err)`. For `list`, `value` is the
-array of records itself — iterate it directly (there is no wrapper).
+Entity operations return `(value, err)`. For `list`, `value` is an
+array of entities, one per record — iterate it directly (there is no
+wrapper), and read each record with `data_get()`.
 
 ```lua
 local audios, err = client:Audio():list()
 if err then error(err) end
 
 for _, item in ipairs(audios) do
-  print(item["id"])
+  local rec = item:data_get()
+  print(rec["id"])
 end
 ```
 
 ### 3. Load an audio
 
+`load` returns the entity; `data_get()` reads its record.
+
 ```lua
 local audio, err = client:Audio():load({ id = "example_id" })
 if err then error(err) end
-print(audio)
+local rec = audio:data_get()
+print(rec["id"])
 ```
 
 ### 4. Create, update, and remove
 
 ```lua
 -- Create
-local created, err = client:Audio():create({ identifier = "example_identifier", alt_files = {}, attribution = "example_attribution", audio_set = "example_audio_set", detail_url = "example_detail_url", fields_matched = {}, id = "example_id", indexed_on = "example_indexed_on", license = "example_license", license_url = "example_license_url", mature = true, related_url = "example_related_url", tags = {}, thumbnail = "example_thumbnail", waveform = "example_waveform" })
+local created, err = client:Audio():create({ identifier = "example_identifier" })
 if err then error(err) end
 
 ```
@@ -73,7 +78,7 @@ Entity operations return `(value, err)`. Check `err` before using
 the value:
 
 ```lua
-local images, err = client:Image():list()
+local audios, err = client:Audio():list()
 if err then error(err) end
 ```
 
@@ -131,8 +136,8 @@ Create a mock client for unit testing — no server required:
 ```lua
 local client = sdk.test()
 
-local result, err = client:Image():list()
--- result is the returned data; err is set on failure
+local result, err = client:Audio():list()
+-- result is an array of entities, one per mock record; err is set on failure
 ```
 
 ### Use a custom fetch function
@@ -215,7 +220,6 @@ Creates a test-mode client with mock transport. Both arguments may be `nil`.
 | `Audio` | `(data) -> AudioEntity` | Create an Audio entity instance. |
 | `Image` | `(data) -> ImageEntity` | Create an Image entity instance. |
 | `OAuth2Application` | `(data) -> OAuth2ApplicationEntity` | Create an OAuth2Application entity instance. |
-| `OAuth2KeyInfo` | `(data) -> OAuth2KeyInfoEntity` | Create an OAuth2KeyInfo entity instance. |
 | `OAuth2Token` | `(data) -> OAuth2TokenEntity` | Create an OAuth2Token entity instance. |
 
 ### Entity interface
@@ -224,9 +228,9 @@ All entities share the same interface.
 
 | Method | Signature | Description |
 | --- | --- | --- |
-| `load` | `(reqmatch, ctrl) -> any, err` | Load a single entity by match criteria. |
-| `list` | `(reqmatch, ctrl) -> any, err` | List entities matching the criteria. |
-| `create` | `(reqdata, ctrl) -> any, err` | Create a new entity. |
+| `load` | `(reqmatch, ctrl) -> any, err` | Load a single entity by match criteria, and return it. |
+| `list` | `(reqmatch, ctrl) -> any, err` | List entities matching the criteria, one per record. |
+| `create` | `(reqdata, ctrl) -> any, err` | Create a new entity, and return it. |
 | `data_get` | `() -> table` | Get entity data. |
 | `data_set` | `(data)` | Set entity data. |
 | `match_get` | `() -> table` | Get entity match criteria. |
@@ -236,19 +240,19 @@ All entities share the same interface.
 
 ### Result shape
 
-Entity operations return `(value, err)`. The `value` is the operation's
-data **directly** — there is no wrapper:
+Entity operations return `(value, err)`. The `value` is the entity
+itself — there is no wrapper:
 
 | Operation | `value` |
 | --- | --- |
-| `load` / `create` | the entity record (a `table`) |
-| `list` | an array (`table`) of entity records |
+| `load` / `create` | the entity, whose `data_get()` reads its record (a `table`) |
+| `list` | an array (`table`) of entities, one per record |
 
 Check `err` first (it is non-`nil` on failure), then use `value`:
 
     local audio, err = client:Audio():load({ id = "example_id" })
     if err then error(err) end
-    -- audio is the loaded record
+    -- audio is the loaded entity
 
 Only `direct()` returns a response envelope — a `table` with `ok`,
 `status`, `headers`, and `data` keys.
@@ -338,25 +342,15 @@ Operations: Create.
 
 API path: `/v1/auth_tokens/register/`
 
-#### OAuth2KeyInfo
-
-| Field | Description |
-| --- | --- |
-| `rate_limit_model` | The type of rate limit applied to your key. |
-| `requests_this_minute` | The number of requests your key has performed in the last minute. |
-| `requests_today` | The number of requests your key has performed in the last day. |
-| `verified` | Whether the application has verified the submitted email address. |
-
-Operations: Load.
-
-API path: `/v1/rate_limit/`
-
 #### OAuth2Token
 
 | Field | Description |
 | --- | --- |
 | `access_token` | The access token that can be used to authenticate requests. |
+| `client_id` | The unique, public identifier of your application. |
+| `client_secret` | The secret key used to authenticate your application. |
 | `expires_in` | The number of seconds until the token expires. |
+| `grant_type` | * `client_credentials` - client_credentials |
 | `scope` | The scope of the token. |
 | `token_type` | The type of token. |
 
@@ -432,20 +426,6 @@ local audios, err = client:Audio():list()
 ```lua
 local audio, err = client:Audio():create({
   identifier = "example_identifier", -- string
-  alt_files = {}, -- table
-  attribution = "example_attribution", -- string
-  audio_set = "example_audio_set", -- any
-  detail_url = "example_detail_url", -- string
-  fields_matched = {}, -- table
-  id = "example_id", -- string
-  indexed_on = "example_indexed_on", -- string
-  license = "example_license", -- string
-  license_url = "example_license_url", -- string
-  mature = true, -- boolean
-  related_url = "example_related_url", -- string
-  tags = {}, -- table
-  thumbnail = "example_thumbnail", -- string
-  waveform = "example_waveform", -- string
 })
 ```
 
@@ -508,17 +488,6 @@ local images, err = client:Image():list()
 ```lua
 local image, err = client:Image():create({
   identifier = "example_identifier", -- string
-  attribution = "example_attribution", -- string
-  detail_url = "example_detail_url", -- string
-  fields_matched = {}, -- table
-  id = "example_id", -- string
-  indexed_on = "example_indexed_on", -- string
-  license = "example_license", -- string
-  license_url = "example_license_url", -- string
-  mature = true, -- boolean
-  related_url = "example_related_url", -- string
-  tags = {}, -- table
-  thumbnail = "example_thumbnail", -- string
 })
 ```
 
@@ -552,32 +521,6 @@ local o_auth2_application, err = client:OAuth2Application():create({
 ```
 
 
-### OAuth2KeyInfo
-
-Create an instance: `local o_auth2_key_info = client:OAuth2KeyInfo(nil)`
-
-#### Operations
-
-| Method | Description |
-| --- | --- |
-| `load(match)` | Load a single entity by match criteria. |
-
-#### Fields
-
-| Field | Type | Description |
-| --- | --- | --- |
-| `rate_limit_model` | `string` | The type of rate limit applied to your key. |
-| `requests_this_minute` | `number` | The number of requests your key has performed in the last minute. |
-| `requests_today` | `number` | The number of requests your key has performed in the last day. |
-| `verified` | `boolean` | Whether the application has verified the submitted email address. |
-
-#### Example: Load
-
-```lua
-local o_auth2_key_info, err = client:OAuth2KeyInfo():load()
-```
-
-
 ### OAuth2Token
 
 Create an instance: `local o_auth2_token = client:OAuth2Token(nil)`
@@ -593,7 +536,10 @@ Create an instance: `local o_auth2_token = client:OAuth2Token(nil)`
 | Field | Type | Description |
 | --- | --- | --- |
 | `access_token` | `string` | The access token that can be used to authenticate requests. |
+| `client_id` | `string` | The unique, public identifier of your application. |
+| `client_secret` | `string` | The secret key used to authenticate your application. |
 | `expires_in` | `number` | The number of seconds until the token expires. |
+| `grant_type` | `string` | * `client_credentials` - client_credentials |
 | `scope` | `string` | The scope of the token. |
 | `token_type` | `string` | The type of token. |
 
@@ -602,7 +548,10 @@ Create an instance: `local o_auth2_token = client:OAuth2Token(nil)`
 ```lua
 local o_auth2_token, err = client:OAuth2Token():create({
   access_token = "example_access_token", -- string
+  client_id = "example_client_id", -- string
+  client_secret = "example_client_secret", -- string
   expires_in = 1, -- number
+  grant_type = "example_grant_type", -- string
   scope = "example_scope", -- string
   token_type = "example_token_type", -- string
 })
@@ -770,11 +719,11 @@ Entity instances are stateful. After a successful `list`, the entity
 stores the returned data and match criteria internally.
 
 ```lua
-local image = client:Image()
-image:list()
+local audio = client:Audio()
+audio:list()
 
--- image:data_get() now returns the image data from the last list
--- image:match_get() returns the last match criteria
+-- audio:data_get() now returns the audio data from the last list
+-- audio:match_get() returns the last match criteria
 ```
 
 Call `make()` to create a fresh instance with the same configuration

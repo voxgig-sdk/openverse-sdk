@@ -119,12 +119,12 @@
       "version": 2,
       "source": "openapi3"
     },
-    "GET /v1/images/": {
+    "GET /v1/images/{identifier}/related/": {
       "provenance": "operation-contract",
       "version": 2,
       "source": "openapi3"
     },
-    "GET /v1/images/{identifier}/related/": {
+    "GET /v1/images/": {
       "provenance": "operation-contract",
       "version": 2,
       "source": "openapi3"

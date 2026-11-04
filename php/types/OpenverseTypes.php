@@ -84,35 +84,8 @@ class AudioListMatch
 class AudioCreateData
 {
     public string $identifier;
-    public array $alt_files;
-    public string $attribution;
-    public mixed $audio_set;
-    public ?int $bit_rate = null;
-    public ?string $category = null;
-    public ?string $creator = null;
-    public ?string $creator_url = null;
-    public string $detail_url;
-    public ?int $duration = null;
-    public array $fields_matched;
-    public ?int $filesize = null;
-    public ?string $filetype = null;
-    public ?string $foreign_landing_url = null;
-    public ?array $genres = null;
-    public string $id;
-    public string $indexed_on;
-    public string $license;
-    public string $license_url;
-    public ?string $license_version = null;
-    public bool $mature;
-    public ?string $provider = null;
-    public string $related_url;
-    public ?int $sample_rate = null;
-    public ?string $source = null;
-    public array $tags;
-    public string $thumbnail;
-    public ?string $title = null;
-    public ?string $url = null;
-    public string $waveform;
+    public mixed $description = null;
+    public mixed $reason = null;
 }
 
 /** Image entity data model. */
@@ -182,30 +155,8 @@ class ImageListMatch
 class ImageCreateData
 {
     public string $identifier;
-    public string $attribution;
-    public ?string $category = null;
-    public ?string $creator = null;
-    public ?string $creator_url = null;
-    public string $detail_url;
-    public array $fields_matched;
-    public ?int $filesize = null;
-    public ?string $filetype = null;
-    public ?string $foreign_landing_url = null;
-    public ?int $height = null;
-    public string $id;
-    public string $indexed_on;
-    public string $license;
-    public string $license_url;
-    public ?string $license_version = null;
-    public bool $mature;
-    public ?string $provider = null;
-    public string $related_url;
-    public ?string $source = null;
-    public array $tags;
-    public string $thumbnail;
-    public ?string $title = null;
-    public ?string $url = null;
-    public ?int $width = null;
+    public mixed $description = null;
+    public mixed $reason = null;
 }
 
 /** OAuth2Application entity data model. */
@@ -224,29 +175,14 @@ class OAuth2ApplicationCreateData
     public string $name;
 }
 
-/** OAuth2KeyInfo entity data model. */
-class OAuth2KeyInfo
-{
-    public string $rate_limit_model;
-    public int $requests_this_minute;
-    public int $requests_today;
-    public bool $verified;
-}
-
-/** Request payload for OAuth2KeyInfo#load. */
-class OAuth2KeyInfoLoadMatch
-{
-    public ?string $rate_limit_model = null;
-    public ?int $requests_this_minute = null;
-    public ?int $requests_today = null;
-    public ?bool $verified = null;
-}
-
 /** OAuth2Token entity data model. */
 class OAuth2Token
 {
     public string $access_token;
+    public string $client_id;
+    public string $client_secret;
     public int $expires_in;
+    public string $grant_type;
     public string $scope;
     public string $token_type;
 }
@@ -255,7 +191,10 @@ class OAuth2Token
 class OAuth2TokenCreateData
 {
     public string $access_token;
+    public string $client_id;
+    public string $client_secret;
     public int $expires_in;
+    public string $grant_type;
     public string $scope;
     public string $token_type;
 }

@@ -20,7 +20,7 @@ import (
 const prompt = "openverse"
 
 // entitiesHelp is the space-separated entity list shown by /help.
-const entitiesHelp = "audio image o_auth2_application o_auth2_key_info o_auth2_token"
+const entitiesHelp = "audio image o_auth2_application o_auth2_token"
 
 func main() {
 	os.Exit(run(os.Args[1:], os.Stdin, os.Stdout, os.Stderr))

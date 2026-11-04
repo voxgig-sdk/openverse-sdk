@@ -13,7 +13,12 @@ type Context = core.Context
 type Utility = core.Utility
 type Feature = core.Feature
 type Entity = core.Entity
-type OpenverseEntity = core.OpenverseEntity
+type OpenverseEntityBase = core.OpenverseEntityBase
+
+// Deprecated: use OpenverseEntityBase.
+type OpenverseEntity = core.OpenverseEntityBase
+
+type StreamItem = core.StreamItem
 type FetcherFunc = core.FetcherFunc
 type Spec = core.Spec
 type Result = core.Result
@@ -41,19 +46,16 @@ func init() {
 	core.NewTimeoutFeatureFunc = func() core.Feature {
 		return feature.NewTimeoutFeature()
 	}
-	core.NewAudioEntityFunc = func(client *core.OpenverseSDK, entopts map[string]any) core.OpenverseEntity {
+	core.NewAudioEntityFunc = func(client *core.OpenverseSDK, entopts map[string]any) core.OpenverseEntityBase {
 		return entity.NewAudioEntity(client, entopts)
 	}
-	core.NewImageEntityFunc = func(client *core.OpenverseSDK, entopts map[string]any) core.OpenverseEntity {
+	core.NewImageEntityFunc = func(client *core.OpenverseSDK, entopts map[string]any) core.OpenverseEntityBase {
 		return entity.NewImageEntity(client, entopts)
 	}
-	core.NewOAuth2ApplicationEntityFunc = func(client *core.OpenverseSDK, entopts map[string]any) core.OpenverseEntity {
+	core.NewOAuth2ApplicationEntityFunc = func(client *core.OpenverseSDK, entopts map[string]any) core.OpenverseEntityBase {
 		return entity.NewOAuth2ApplicationEntity(client, entopts)
 	}
-	core.NewOAuth2KeyInfoEntityFunc = func(client *core.OpenverseSDK, entopts map[string]any) core.OpenverseEntity {
-		return entity.NewOAuth2KeyInfoEntity(client, entopts)
-	}
-	core.NewOAuth2TokenEntityFunc = func(client *core.OpenverseSDK, entopts map[string]any) core.OpenverseEntity {
+	core.NewOAuth2TokenEntityFunc = func(client *core.OpenverseSDK, entopts map[string]any) core.OpenverseEntityBase {
 		return entity.NewOAuth2TokenEntity(client, entopts)
 	}
 }

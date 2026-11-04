@@ -16,7 +16,7 @@
       }
     },
     "live": {
-      "delayMs": 500
+      "delayMs": 3000
     }
   }
 }

@@ -139,11 +139,6 @@
       "version": 2,
       "source": "openapi3"
     },
-    "GET /v1/audio/": {
-      "provenance": "operation-contract",
-      "version": 2,
-      "source": "openapi3"
-    },
     "GET /v1/audio/{identifier}/related/": {
       "provenance": "operation-contract",
       "version": 2,
@@ -154,7 +149,17 @@
       "version": 2,
       "source": "openapi3"
     },
+    "GET /v1/audio/": {
+      "provenance": "operation-contract",
+      "version": 2,
+      "source": "openapi3"
+    },
     "GET /v1/audio/stats/": {
+      "provenance": "operation-contract",
+      "version": 2,
+      "source": "openapi3"
+    },
+    "GET /v1/audio/{identifier}/": {
       "provenance": "operation-contract",
       "version": 2,
       "source": "openapi3"
@@ -165,11 +170,6 @@
       "source": "openapi3"
     },
     "GET /v1/images/{identifier}/thumb/": {
-      "provenance": "operation-contract",
-      "version": 2,
-      "source": "openapi3"
-    },
-    "GET /v1/audio/{identifier}/": {
       "provenance": "operation-contract",
       "version": 2,
       "source": "openapi3"

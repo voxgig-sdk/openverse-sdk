@@ -15,7 +15,7 @@ predictable and low-friction for both humans and AI agents.
 
 ## Install
 This package is not yet published to npm. Install it from the GitHub
-release tag (`ts/vX.Y.Z`, see [Releases](https://github.com/voxgig-sdk/openverse-sdk/releases)), or from a
+release tag (`ts/vX.Y.Z`, see [Tags](https://github.com/voxgig-sdk/openverse-sdk/tags)), or from a
 clone, which carries the compiled `dist/`:
 
 ```bash
@@ -49,18 +49,18 @@ resolves to entities, not raw records. Iterate them directly, and call
 const audios = await client.Audio().list()
 
 for (const audio of audios) {
-  console.log(audio)
+  console.log(audio.data())
 }
 ```
 
 ### 3. Load an audio
 
-`load()` returns the entity directly and throws on failure:
+`load()` returns the entity and throws on failure; `.data()` reads its record:
 
 ```ts
 try {
   const audio = await client.Audio().load({ id: 'example_id' })
-  console.log(audio)
+  console.log(audio.data())
 } catch (err) {
   console.error('load failed:', err)
 }
@@ -72,20 +72,6 @@ try {
 // Create — returns the created Audio ENTITY (.data() for the record)
 const created = await client.Audio().create({
   identifier: 'example_identifier',
-  alt_files: [],
-  attribution: 'example_attribution',
-  audio_set: 'example_audio_set',
-  detail_url: 'example_detail_url',
-  fields_matched: [],
-  id: 'example_id',
-  indexed_on: 'example_indexed_on',
-  license: 'example_license',
-  license_url: 'example_license_url',
-  mature: true,
-  related_url: 'example_related_url',
-  tags: [],
-  thumbnail: 'example_thumbnail',
-  waveform: 'example_waveform',
 })
 
 ```
@@ -97,15 +83,16 @@ Entity operations reject on failure, so wrap them in `try` / `catch`:
 
 ```ts
 try {
-  const images = await client.Image().list()
-  console.log(images)
+  const audios = await client.Audio().list()
+  console.log(audios.map((item) => item.data()))
 } catch (err) {
   console.error('list failed:', err)
 }
 ```
 
 The low-level `direct()` method does **not** throw — it returns the
-value or an `Error`, so check the result before using it:
+result envelope. Branch on `ok`; on failure `status` holds the HTTP status
+(for error responses) and `err` holds the error:
 
 ```ts
 const result = await client.direct({
@@ -114,8 +101,8 @@ const result = await client.direct({
   params: { id: 'example_id' },
 })
 
-if (result instanceof Error) {
-  throw result
+if (!result.ok) {
+  console.error('request failed:', result.status, result.err)
 }
 ```
 
@@ -133,9 +120,6 @@ const result = await client.direct({
   params: { id: 'example' },
 })
 
-if (result instanceof Error) {
-  throw result
-}
 if (result.ok) {
   console.log(result.status)  // 200
   console.log(result.data)    // response body
@@ -164,10 +148,9 @@ Create a mock client for unit testing — no server required:
 ```ts
 const client = OpenverseSDK.test()
 
-const image = await client.Image().list()
-// image is the entity, populated with mock response data
-// — call image.data() for the record itself
-console.log(image)
+const audios = await client.Audio().list()
+// audios is an array of Audio entities, one per mock record
+console.log(audios.map((audio) => audio.data()))
 ```
 
 You can also use the instance method:
@@ -182,7 +165,7 @@ const testClient = client.tester()
 Entity instances remember their last match and data:
 
 ```ts
-const entity = client.Image()
+const entity = client.Audio()
 
 // First call runs the operation and stores its result
 await entity.list()
@@ -272,7 +255,6 @@ new OpenverseSDK(options?: {
 | `Audio(data?)` | `AudioEntity` | Create an Audio entity instance. |
 | `Image(data?)` | `ImageEntity` | Create an Image entity instance. |
 | `OAuth2Application(data?)` | `OAuth2ApplicationEntity` | Create an OAuth2Application entity instance. |
-| `OAuth2KeyInfo(data?)` | `OAuth2KeyInfoEntity` | Create an OAuth2KeyInfo entity instance. |
 | `OAuth2Token(data?)` | `OAuth2TokenEntity` | Create an OAuth2Token entity instance. |
 | `tester(testopts?, sdkopts?)` | `OpenverseSDK` | Create a test-mode client instance. |
 
@@ -290,9 +272,9 @@ All entities share the same interface.
 
 | Method | Signature | Description |
 | --- | --- | --- |
-| `load` | `load(reqmatch?, ctrl?): Promise<Entity>` | Load a single entity by match criteria. |
-| `list` | `list(reqmatch?, ctrl?): Promise<Entity[]>` | List entities matching the criteria. |
-| `create` | `create(reqdata?, ctrl?): Promise<Entity>` | Create a new entity. |
+| `load` | `load(reqmatch?, ctrl?): Promise<Entity>` | Load a single entity by match criteria, and return it. |
+| `list` | `list(reqmatch?, ctrl?): Promise<Entity[]>` | List entities matching the criteria, one per record. |
+| `create` | `create(reqdata?, ctrl?): Promise<Entity>` | Create a new entity, and return it. |
 | `data` | `data(data?: Partial<Entity>): Entity` | Get or set entity data. |
 | `match` | `match(match?: Partial<Entity>): Partial<Entity>` | Get or set entity match criteria. |
 | `make` | `make(): Entity` | Create a new instance with the same options. |
@@ -301,8 +283,8 @@ All entities share the same interface.
 
 #### Return values
 
-Entity operations resolve to the entity data directly — there is no
-result envelope:
+Entity operations resolve to the entity itself — there is no result
+envelope, and an entity's `data()` reads its record:
 
 - `load` and `create` resolve to a single entity object.
 - `list` resolves to an **array** of entity objects (iterate it directly;
@@ -425,25 +407,15 @@ Operations: create.
 
 API path: `/v1/auth_tokens/register/`
 
-#### OAuth2KeyInfo
-
-| Field | Description |
-| --- | --- |
-| `rate_limit_model` | The type of rate limit applied to your key. |
-| `requests_this_minute` | The number of requests your key has performed in the last minute. |
-| `requests_today` | The number of requests your key has performed in the last day. |
-| `verified` | Whether the application has verified the submitted email address. |
-
-Operations: load.
-
-API path: `/v1/rate_limit/`
-
 #### OAuth2Token
 
 | Field | Description |
 | --- | --- |
 | `access_token` | The access token that can be used to authenticate requests. |
+| `client_id` | The unique, public identifier of your application. |
+| `client_secret` | The secret key used to authenticate your application. |
 | `expires_in` | The number of seconds until the token expires. |
+| `grant_type` | * `client_credentials` - client_credentials |
 | `scope` | The scope of the token. |
 | `token_type` | The type of token. |
 
@@ -519,20 +491,6 @@ const audios = await client.Audio().list()
 ```ts
 const audio = await client.Audio().create({
   identifier: 'example_identifier',
-  alt_files: [],
-  attribution: 'example_attribution',
-  audio_set: 'example_audio_set',
-  detail_url: 'example_detail_url',
-  fields_matched: [],
-  id: 'example_id',
-  indexed_on: 'example_indexed_on',
-  license: 'example_license',
-  license_url: 'example_license_url',
-  mature: true,
-  related_url: 'example_related_url',
-  tags: [],
-  thumbnail: 'example_thumbnail',
-  waveform: 'example_waveform',
 })
 ```
 
@@ -595,17 +553,6 @@ const images = await client.Image().list()
 ```ts
 const image = await client.Image().create({
   identifier: 'example_identifier',
-  attribution: 'example_attribution',
-  detail_url: 'example_detail_url',
-  fields_matched: [],
-  id: 'example_id',
-  indexed_on: 'example_indexed_on',
-  license: 'example_license',
-  license_url: 'example_license_url',
-  mature: true,
-  related_url: 'example_related_url',
-  tags: [],
-  thumbnail: 'example_thumbnail',
 })
 ```
 
@@ -639,32 +586,6 @@ const o_auth2_application = await client.OAuth2Application().create({
 ```
 
 
-### OAuth2KeyInfo
-
-Create an instance: `const o_auth2_key_info = client.OAuth2KeyInfo()`
-
-#### Operations
-
-| Method | Description |
-| --- | --- |
-| `load(match)` | Load a single entity by match criteria. |
-
-#### Fields
-
-| Field | Type | Description |
-| --- | --- | --- |
-| `rate_limit_model` | `string` | The type of rate limit applied to your key. |
-| `requests_this_minute` | `number` | The number of requests your key has performed in the last minute. |
-| `requests_today` | `number` | The number of requests your key has performed in the last day. |
-| `verified` | `boolean` | Whether the application has verified the submitted email address. |
-
-#### Example: Load
-
-```ts
-const o_auth2_key_info = await client.OAuth2KeyInfo().load()
-```
-
-
 ### OAuth2Token
 
 Create an instance: `const o_auth2_token = client.OAuth2Token()`
@@ -680,7 +601,10 @@ Create an instance: `const o_auth2_token = client.OAuth2Token()`
 | Field | Type | Description |
 | --- | --- | --- |
 | `access_token` | `string` | The access token that can be used to authenticate requests. |
+| `client_id` | `string` | The unique, public identifier of your application. |
+| `client_secret` | `string` | The secret key used to authenticate your application. |
 | `expires_in` | `number` | The number of seconds until the token expires. |
+| `grant_type` | `string` | * `client_credentials` - client_credentials |
 | `scope` | `string` | The scope of the token. |
 | `token_type` | `string` | The type of token. |
 
@@ -689,7 +613,10 @@ Create an instance: `const o_auth2_token = client.OAuth2Token()`
 ```ts
 const o_auth2_token = await client.OAuth2Token().create({
   access_token: 'example_access_token',
+  client_id: 'example_client_id',
+  client_secret: 'example_client_secret',
   expires_in: 1,
+  grant_type: 'example_grant_type',
   scope: 'example_scope',
   token_type: 'example_token_type',
 })
@@ -849,11 +776,11 @@ stores the returned data and match criteria internally. Subsequent
 calls on the same instance can rely on this state.
 
 ```ts
-const image = client.Image()
-await image.list()
+const audio = client.Audio()
+await audio.list()
 
-// image.data() now returns the image data from the last `list`
-// image.match() returns the last match criteria
+// audio.data() now returns the audio data from the last `list`
+// audio.match() returns the last match criteria
 ```
 
 Call `make()` to create a fresh instance with the same configuration

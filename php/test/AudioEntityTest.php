@@ -9,8 +9,39 @@ require_once __DIR__ . '/Runner.php';
 use PHPUnit\Framework\TestCase;
 use Voxgig\Struct\Struct as Vs;
 
+class AudioEntityTestFailHook extends OpenverseBaseFeature
+{
+    public int $unexpected = 0;
+
+    public function __construct()
+    {
+        parent::__construct();
+        $this->name = 'failhook';
+    }
+
+    public function init(OpenverseContext $ctx, array $options): void
+    {
+    }
+
+    public function PreSpec(OpenverseContext $ctx): void
+    {
+        throw new \RuntimeException('audio hook failed');
+    }
+
+    public function PreUnexpected(OpenverseContext $ctx): void
+    {
+        $this->unexpected++;
+    }
+}
+
 class AudioEntityTest extends TestCase
 {
+    // main.kit.test.live.strict is true (the default is true): a live
+    // request that fails, or a live test missing an input it needs,
+    // fails the test.
+    // An account with no record for a test to read skips it either way.
+    private const LIVE_STRICT = true;
+
     public function test_create_instance(): void
     {
         $testsdk = OpenverseSDK::test(null, null);
@@ -57,6 +88,107 @@ class AudioEntityTest extends TestCase
         }
     }
 
+    public function test_stream_error(): void
+    {
+        $offline = ["net" => ["offline" => true]];
+        $streamerr = null;
+        try {
+            iterator_to_array(OpenverseSDK::test($offline, null)->Audio(null)
+                ->stream("list", null, null), false);
+        } catch (\Throwable $e) {
+            $streamerr = $e;
+        }
+        $this->assertNotNull($streamerr, 'the stream should raise the transport failure');
+        $this->assertStringContainsString('offline', $streamerr->getMessage());
+
+        iterator_to_array(OpenverseSDK::test($offline, null)->Audio(null)
+            ->stream("list", null, ["ctrl" => ["throw" => false]]), false);
+
+        $cfg = OpenverseConfig::shared_config();
+        if (isset($cfg["feature"]["rbac"])) {
+            $denied = OpenverseSDK::test(null, ["feature" => ["rbac" => ["active" => true, "deny" => true]]]);
+            $denyerr = null;
+            try {
+                iterator_to_array($denied->Audio(null)->stream("list", null, null), false);
+            } catch (\Throwable $e) {
+                $denyerr = $e;
+            }
+            $this->assertSame('rbac_denied', $denyerr->sdk_code ?? null);
+        }
+    }
+
+    public function test_stream_ctrl(): void
+    {
+        $ctrl = ["explain" => []];
+        iterator_to_array(OpenverseSDK::test(null, null)->Audio(null)
+            ->stream("list", null, ["ctrl" => $ctrl]), false);
+        $this->assertSame(["explain"], array_keys($ctrl));
+    }
+
+    public function test_unexpected(): void
+    {
+        $hook = new AudioEntityTestFailHook();
+        $client = new OpenverseSDK(["feature" => ["test" => ["active" => true]], "extend" => [$hook]]);
+
+        $err = null;
+        try {
+            $client->Audio(null)->list(null, null);
+        } catch (\Throwable $e) {
+            $err = $e;
+        }
+        $this->assertNotNull($err, 'the throwing hook should fail the operation');
+        $this->assertStringContainsString('hook failed', $err->getMessage());
+        $this->assertGreaterThan(0, $hook->unexpected, 'PreUnexpected did not fire');
+
+        $fired = $hook->unexpected;
+        $this->assertNull($client->Audio(null)->list(null, ["throw" => false]));
+        $this->assertGreaterThan($fired, $hook->unexpected, 'PreUnexpected did not fire');
+    }
+
+    public function test_cost_commits_a_throwing_transport(): void
+    {
+        $cfg = OpenverseConfig::shared_config();
+        if (!isset($cfg["feature"]["cost"])) {
+            $this->markTestSkipped('feature not present in this SDK: cost');
+        }
+        $client = new OpenverseSDK([
+            "test" => ["active" => true],
+            "feature" => ["cost" => ["active" => true, "unit" => 1]],
+            "utility" => ["fetcher" => function ($ctx, $url, $fetchdef) {
+                throw new \RuntimeException('audio transport failed');
+            }],
+        ]);
+
+        $err = null;
+        try {
+            $client->Audio(null)->list(null, null);
+        } catch (\Throwable $e) {
+            $err = $e;
+        }
+        $this->assertInstanceOf(OpenverseError::class, $err);
+        $this->assertStringContainsString('transport failed', $err->getMessage());
+
+        $client->Audio(null)->list(null, ["throw" => false]);
+        $this->assertSame(2, $client->_cost["total"]["calls"]);
+        $this->assertSame(2, $client->_cost["total"]["attempts"]);
+    }
+
+    public function test_validate(): void
+    {
+        $cfg = OpenverseConfig::shared_config();
+        if (!isset($cfg["feature"]["validate"])) {
+            $this->markTestSkipped('feature not present in this SDK: validate');
+        }
+        $client = OpenverseSDK::test(null, ["feature" => ["validate" => ["active" => true]]]);
+        $err = null;
+        try {
+            $client->Audio(null)->list(["category" => 1], null);
+        } catch (\Throwable $e) {
+            $err = $e;
+        }
+        $this->assertSame('validate_failed', $err->sdk_code ?? null);
+    }
+
     public function test_basic_flow(): void
     {
         $setup = audio_basic_setup(null);
@@ -69,14 +201,62 @@ class AudioEntityTest extends TestCase
                 return;
             }
         }
-        // The basic flow consumes synthetic IDs from the fixture. In live mode
-        // without an *_ENTID env override, those IDs hit the live API and 4xx.
-        if (!empty($setup["synthetic_only"])) {
-            $this->markTestSkipped("live entity test uses synthetic IDs from fixture — set OPENVERSE_TEST_AUDIO_ENTID JSON to run live");
+        if (!empty($setup["live"]) && getenv('VOXGIG_GETONLY_GUARD') === "TRUE") {
+            fwrite(STDOUT, 'LIVE STEP {"id":"audio.create.0","state":"excluded","attempted":false,"reason":"GET-only live run: needs POST /v1/audio/{identifier}/report/"}' . "\n");
+        $client = $setup["client"];
+        if (!empty($setup["live"])) {
+            $_liveId = empty($setup["synthetic_only"]) ? ($setup["idmap"]["audio01"] ?? null) : null;
+            $_liveId = $_liveId ?? '0e2335ff-d7fe-41d2-976b-4f3207392955';
+            Runner::live_pace();
+            Runner::live_existing($setup, self::LIVE_STRICT, "audio",
+                fn() => $client->Audio(null)->list([], null), "id", $_liveId);
+        }
+
+        // Bootstrap entity data from existing test data.
+        $audio_ref01_data_raw = Vs::items(Helpers::to_map(
+            Vs::getpath($setup["data"], "existing.audio")));
+        $audio_ref01_data = null;
+        if (count($audio_ref01_data_raw) > 0) {
+            $audio_ref01_data = Helpers::to_map($audio_ref01_data_raw[0][1]);
+        }
+
+        if (!empty($setup["live"])) {
+            Runner::live_pace();
+        }
+        // LIST
+        $audio_ref01_ent = $client->Audio(null);
+        $audio_ref01_match = [];
+
+        $audio_ref01_list_result = $audio_ref01_ent->list($audio_ref01_match, null);
+        $this->assertIsArray($audio_ref01_list_result);
+
+        if (!empty($setup["live"])) {
+            Runner::live_pace();
+        }
+        // LOAD
+        $audio_ref01_match_dt0 = [
+            "id" => $audio_ref01_data["id"],
+        ];
+        $audio_ref01_data_dt0_loaded = $audio_ref01_ent->load($audio_ref01_match_dt0, null);
+        $audio_ref01_data_dt0_load_result = Helpers::to_map(is_object($audio_ref01_data_dt0_loaded) && method_exists($audio_ref01_data_dt0_loaded, 'data_get') ? $audio_ref01_data_dt0_loaded->data_get() : $audio_ref01_data_dt0_loaded);
+        $this->assertNotNull($audio_ref01_data_dt0_load_result);
+        $this->assertTrue(Runner::live_same_id($audio_ref01_data_dt0_load_result["id"] ?? null, $audio_ref01_data["id"]));
+
             return;
+        }
+
+        if (!empty($setup["live"])) {
+            foreach (["identifier01"] as $_liveKey) {
+                if (!empty($setup["synthetic_only"]) || null === ($setup["idmap"][$_liveKey] ?? null)) {
+                    Runner::live_miss(self::LIVE_STRICT, "Live entity test blocked: needs " . $_liveKey . " via OPENVERSE_TEST_AUDIO_ENTID");
+                }
+            }
         }
         $client = $setup["client"];
 
+        if (!empty($setup["live"])) {
+            Runner::live_pace();
+        }
         // CREATE
         $audio_ref01_ent = $client->Audio(null);
         $audio_ref01_data = Helpers::to_map(Vs::getprop(
@@ -88,6 +268,9 @@ class AudioEntityTest extends TestCase
         $this->assertNotNull($audio_ref01_data);
         $this->assertNotNull($audio_ref01_data["id"]);
 
+        if (!empty($setup["live"])) {
+            Runner::live_pace();
+        }
         // LIST
         $audio_ref01_match = [];
 
@@ -99,6 +282,9 @@ class AudioEntityTest extends TestCase
             ["id" => $audio_ref01_data["id"]]);
         $this->assertNotEmpty($found_item);
 
+        if (!empty($setup["live"])) {
+            Runner::live_pace();
+        }
         // LOAD
         $audio_ref01_match_dt0 = [
             "id" => $audio_ref01_data["id"],
@@ -106,7 +292,7 @@ class AudioEntityTest extends TestCase
         $audio_ref01_data_dt0_loaded = $audio_ref01_ent->load($audio_ref01_match_dt0, null);
         $audio_ref01_data_dt0_load_result = Helpers::to_map(is_object($audio_ref01_data_dt0_loaded) && method_exists($audio_ref01_data_dt0_loaded, 'data_get') ? $audio_ref01_data_dt0_loaded->data_get() : $audio_ref01_data_dt0_loaded);
         $this->assertNotNull($audio_ref01_data_dt0_load_result);
-        $this->assertEquals($audio_ref01_data_dt0_load_result["id"], $audio_ref01_data["id"]);
+        $this->assertTrue(Runner::live_same_id($audio_ref01_data_dt0_load_result["id"] ?? null, $audio_ref01_data["id"]));
 
     }
 }
@@ -130,9 +316,8 @@ function audio_basic_setup($extra)
         $idmap[$k] = strtoupper($k);
     }
 
-    // Detect ENTID env override before envOverride consumes it. When live
-    // mode is on without a real override, the basic test runs against synthetic
-    // IDs from the fixture and 4xx's. Surface this so the test can skip.
+    // Whether *_ENTID supplied the idmap, read before env_override consumes
+    // it: without it, the ids a live flow binds are the fixture's synthetic ones.
     $entid_env_raw = getenv("OPENVERSE_TEST_AUDIO_ENTID");
     $idmap_overridden = $entid_env_raw !== false && str_starts_with(trim($entid_env_raw), "{");
 

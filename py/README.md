@@ -15,7 +15,7 @@ keeps the cognitive load low.
 
 ## Install
 This package is not yet published to PyPI. Install it from the GitHub
-release tag (`py/vX.Y.Z`, see [Releases](https://github.com/voxgig-sdk/openverse-sdk/releases)) or
+release tag (`py/vX.Y.Z`, see [Tags](https://github.com/voxgig-sdk/openverse-sdk/tags)) or
 from a source checkout:
 
 ```bash
@@ -41,14 +41,14 @@ client = OpenverseSDK({
 
 ### 2. List audio records
 
-`list()` returns a `list` of records (each a `dict`) and raises on
-error — iterate it directly.
+`list()` returns a `list` of entities, one per record, and raises on
+error; an entity's `data_get()` reads its record (a `dict`).
 
 ```python
 try:
     audios = client.Audio().list()
     for audio in audios:
-        print(audio)
+        print(audio.data_get())
 except Exception as err:
     print(f"list failed: {err}")
 ```
@@ -60,7 +60,7 @@ except Exception as err:
 ```python
 try:
     audio = client.Audio().load({"id": "example_id"})
-    print(audio)
+    print(audio.data_get())
 except Exception as err:
     print(f"load failed: {err}")
 ```
@@ -69,7 +69,7 @@ except Exception as err:
 
 ```python
 # Create — returns the ENTITY (call data_get() for the record)
-created = client.Audio().create({"identifier": "example_identifier", "alt_files": [], "attribution": "example_attribution", "audio_set": "example_audio_set", "detail_url": "example_detail_url", "fields_matched": [], "id": "example_id", "indexed_on": "example_indexed_on", "license": "example_license", "license_url": "example_license_url", "mature": True, "related_url": "example_related_url", "tags": [], "thumbnail": "example_thumbnail", "waveform": "example_waveform"})
+created = client.Audio().create({"identifier": "example_identifier"})
 
 ```
 
@@ -80,8 +80,8 @@ Entity operations raise on failure, so wrap them in `try` / `except`:
 
 ```python
 try:
-    images = client.Image().list()
-    print(images)
+    audios = client.Audio().list()
+    print([item.data_get() for item in audios])
 except Exception as err:
     print(f"list failed: {err}")
 ```
@@ -147,10 +147,9 @@ Create a mock client for unit testing — no server required:
 ```python
 client = OpenverseSDK.test()
 
-# Entity ops return the ENTITY and raises on error;
-# call data_get() for the record.
-image = client.Image().list()
-# image contains the mock response record
+# Entity ops return the entity, and list one per record; they raise on error.
+audio = client.Audio().list()
+# data_get() on an entity reads its mock response record
 ```
 
 ### Use a custom fetch function
@@ -231,7 +230,6 @@ Creates a test-mode client with mock transport. Both arguments may be `None`.
 | `Audio` | `(data) -> AudioEntity` | Create an Audio entity instance. |
 | `Image` | `(data) -> ImageEntity` | Create an Image entity instance. |
 | `OAuth2Application` | `(data) -> OAuth2ApplicationEntity` | Create an OAuth2Application entity instance. |
-| `OAuth2KeyInfo` | `(data) -> OAuth2KeyInfoEntity` | Create an OAuth2KeyInfo entity instance. |
 | `OAuth2Token` | `(data) -> OAuth2TokenEntity` | Create an OAuth2Token entity instance. |
 
 ### Entity interface
@@ -240,9 +238,9 @@ All entities share the same interface.
 
 | Method | Signature | Description |
 | --- | --- | --- |
-| `load` | `(reqmatch, ctrl) -> any` | Load a single entity by match criteria. Raises on error. |
-| `list` | `(reqmatch, ctrl) -> list` | List entities matching the criteria. Raises on error. |
-| `create` | `(reqdata, ctrl) -> any` | Create a new entity. Raises on error. |
+| `load` | `(reqmatch, ctrl) -> any` | Load a single entity by match criteria, and return it. Raises on error. |
+| `list` | `(reqmatch, ctrl) -> list` | List entities matching the criteria, one per record. Raises on error. |
+| `create` | `(reqdata, ctrl) -> any` | Create a new entity, and return it. Raises on error. |
 | `data_get` | `() -> dict` | Get entity data. |
 | `data_set` | `(data)` | Set entity data. |
 | `match_get` | `() -> dict` | Get entity match criteria. |
@@ -252,9 +250,9 @@ All entities share the same interface.
 
 ### Result shape
 
-Entity operations return the ENTITY (call data_get() for the record) (a `dict` for single-entity
-ops, a `list` for `list`) and raise on error. Wrap calls in
-`try`/`except` to handle failures.
+Entity operations return the entity, and `list` a `list` of entities, one
+per record; an entity's `data_get()` reads its record (a `dict`). They raise
+on error, so wrap calls in `try`/`except` to handle failures.
 
 The `direct()` escape hatch never raises — it returns a result `dict`
 you branch on via `result["ok"]`:
@@ -353,25 +351,15 @@ Operations: Create.
 
 API path: `/v1/auth_tokens/register/`
 
-#### OAuth2KeyInfo
-
-| Field | Description |
-| --- | --- |
-| `rate_limit_model` | The type of rate limit applied to your key. |
-| `requests_this_minute` | The number of requests your key has performed in the last minute. |
-| `requests_today` | The number of requests your key has performed in the last day. |
-| `verified` | Whether the application has verified the submitted email address. |
-
-Operations: Load.
-
-API path: `/v1/rate_limit/`
-
 #### OAuth2Token
 
 | Field | Description |
 | --- | --- |
 | `access_token` | The access token that can be used to authenticate requests. |
+| `client_id` | The unique, public identifier of your application. |
+| `client_secret` | The secret key used to authenticate your application. |
 | `expires_in` | The number of seconds until the token expires. |
+| `grant_type` | * `client_credentials` - client_credentials |
 | `scope` | The scope of the token. |
 | `token_type` | The type of token. |
 
@@ -447,20 +435,6 @@ audios = client.Audio().list()
 ```python
 audio = client.Audio().create({
     "identifier": "example_identifier",  # str
-    "alt_files": [],  # list
-    "attribution": "example_attribution",  # str
-    "audio_set": "example_audio_set",  # Any
-    "detail_url": "example_detail_url",  # str
-    "fields_matched": [],  # list
-    "id": "example_id",  # str
-    "indexed_on": "example_indexed_on",  # str
-    "license": "example_license",  # str
-    "license_url": "example_license_url",  # str
-    "mature": True,  # bool
-    "related_url": "example_related_url",  # str
-    "tags": [],  # list
-    "thumbnail": "example_thumbnail",  # str
-    "waveform": "example_waveform",  # str
 })
 ```
 
@@ -523,17 +497,6 @@ images = client.Image().list()
 ```python
 image = client.Image().create({
     "identifier": "example_identifier",  # str
-    "attribution": "example_attribution",  # str
-    "detail_url": "example_detail_url",  # str
-    "fields_matched": [],  # list
-    "id": "example_id",  # str
-    "indexed_on": "example_indexed_on",  # str
-    "license": "example_license",  # str
-    "license_url": "example_license_url",  # str
-    "mature": True,  # bool
-    "related_url": "example_related_url",  # str
-    "tags": [],  # list
-    "thumbnail": "example_thumbnail",  # str
 })
 ```
 
@@ -567,32 +530,6 @@ o_auth2_application = client.OAuth2Application().create({
 ```
 
 
-### OAuth2KeyInfo
-
-Create an instance: `o_auth2_key_info = client.OAuth2KeyInfo()`
-
-#### Operations
-
-| Method | Description |
-| --- | --- |
-| `load(match)` | Load a single entity by match criteria. |
-
-#### Fields
-
-| Field | Type | Description |
-| --- | --- | --- |
-| `rate_limit_model` | `str` | The type of rate limit applied to your key. |
-| `requests_this_minute` | `int` | The number of requests your key has performed in the last minute. |
-| `requests_today` | `int` | The number of requests your key has performed in the last day. |
-| `verified` | `bool` | Whether the application has verified the submitted email address. |
-
-#### Example: Load
-
-```python
-o_auth2_key_info = client.OAuth2KeyInfo().load()
-```
-
-
 ### OAuth2Token
 
 Create an instance: `o_auth2_token = client.OAuth2Token()`
@@ -608,7 +545,10 @@ Create an instance: `o_auth2_token = client.OAuth2Token()`
 | Field | Type | Description |
 | --- | --- | --- |
 | `access_token` | `str` | The access token that can be used to authenticate requests. |
+| `client_id` | `str` | The unique, public identifier of your application. |
+| `client_secret` | `str` | The secret key used to authenticate your application. |
 | `expires_in` | `int` | The number of seconds until the token expires. |
+| `grant_type` | `str` | * `client_credentials` - client_credentials |
 | `scope` | `str` | The scope of the token. |
 | `token_type` | `str` | The type of token. |
 
@@ -617,7 +557,10 @@ Create an instance: `o_auth2_token = client.OAuth2Token()`
 ```python
 o_auth2_token = client.OAuth2Token().create({
     "access_token": "example_access_token",  # str
+    "client_id": "example_client_id",  # str
+    "client_secret": "example_client_secret",  # str
     "expires_in": 1,  # int
+    "grant_type": "example_grant_type",  # str
     "scope": "example_scope",  # str
     "token_type": "example_token_type",  # str
 })
@@ -784,11 +727,11 @@ Entity instances are stateful. After a successful `list`, the entity
 stores the returned data and match criteria internally.
 
 ```python
-image = client.Image()
-image.list()
+audio = client.Audio()
+audio.list()
 
-# image.data_get() now returns the image data from the last list
-# image.match_get() returns the last match criteria
+# audio.data_get() now returns the audio data from the last list
+# audio.match_get() returns the last match criteria
 ```
 
 Call `make()` to create a fresh instance with the same configuration

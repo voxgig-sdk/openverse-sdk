@@ -81,35 +81,8 @@ export interface AudioListMatch {
 
 export interface AudioCreateData {
   identifier: string
-  alt_files: any[]
-  attribution: string
-  audio_set: any
-  bit_rate?: number
-  category?: string
-  creator?: string
-  creator_url?: string
-  detail_url: string
-  duration?: number
-  fields_matched: any[]
-  filesize?: number
-  filetype?: string
-  foreign_landing_url?: string
-  genres?: any[]
-  id: string
-  indexed_on: string
-  license: string
-  license_url: string
-  license_version?: string
-  mature: boolean
-  provider?: string
-  related_url: string
-  sample_rate?: number
-  source?: string
-  tags: any[]
-  thumbnail: string
-  title?: string
-  url?: string
-  waveform: string
+  description?: any
+  reason?: any
 
   // Selects a custom action instead of the plain create:
   //   'report'
@@ -189,30 +162,8 @@ export interface ImageListMatch {
 
 export interface ImageCreateData {
   identifier: string
-  attribution: string
-  category?: string
-  creator?: string
-  creator_url?: string
-  detail_url: string
-  fields_matched: any[]
-  filesize?: number
-  filetype?: string
-  foreign_landing_url?: string
-  height?: number
-  id: string
-  indexed_on: string
-  license: string
-  license_url: string
-  license_version?: string
-  mature: boolean
-  provider?: string
-  related_url: string
-  source?: string
-  tags: any[]
-  thumbnail: string
-  title?: string
-  url?: string
-  width?: number
+  description?: any
+  reason?: any
 
   // Selects a custom action instead of the plain create:
   //   'report'
@@ -233,30 +184,22 @@ export interface OAuth2ApplicationCreateData {
   name: string
 }
 
-export interface OAuth2KeyInfo {
-  rate_limit_model: string
-  requests_this_minute: number
-  requests_today: number
-  verified: boolean
-}
-
-export interface OAuth2KeyInfoLoadMatch {
-  rate_limit_model?: string
-  requests_this_minute?: number
-  requests_today?: number
-  verified?: boolean
-}
-
 export interface OAuth2Token {
   access_token: string
+  client_id: string
+  client_secret: string
   expires_in: number
+  grant_type: string
   scope: string
   token_type: string
 }
 
 export interface OAuth2TokenCreateData {
   access_token: string
+  client_id: string
+  client_secret: string
   expires_in: number
+  grant_type: string
   scope: string
   token_type: string
 }

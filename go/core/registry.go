@@ -12,13 +12,11 @@ var NewTestFeatureFunc func() Feature
 
 var NewTimeoutFeatureFunc func() Feature
 
-var NewAudioEntityFunc func(client *OpenverseSDK, entopts map[string]any) OpenverseEntity
+var NewAudioEntityFunc func(client *OpenverseSDK, entopts map[string]any) OpenverseEntityBase
 
-var NewImageEntityFunc func(client *OpenverseSDK, entopts map[string]any) OpenverseEntity
+var NewImageEntityFunc func(client *OpenverseSDK, entopts map[string]any) OpenverseEntityBase
 
-var NewOAuth2ApplicationEntityFunc func(client *OpenverseSDK, entopts map[string]any) OpenverseEntity
+var NewOAuth2ApplicationEntityFunc func(client *OpenverseSDK, entopts map[string]any) OpenverseEntityBase
 
-var NewOAuth2KeyInfoEntityFunc func(client *OpenverseSDK, entopts map[string]any) OpenverseEntity
-
-var NewOAuth2TokenEntityFunc func(client *OpenverseSDK, entopts map[string]any) OpenverseEntity
+var NewOAuth2TokenEntityFunc func(client *OpenverseSDK, entopts map[string]any) OpenverseEntityBase
 

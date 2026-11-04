@@ -3,5 +3,29 @@
     "SUMMARY.md"
   ],
   "config": ".sdk/doc/qa/vale.ini",
-  "routes": {}
+  "routes": {},
+  "quoted": {
+    "SUMMARY.md": [
+      "* `client_credentials` - `client_credentials`",
+      "> Openverse is a search engine for openly-licensed media. The Openverse\n> API is a system that allows programmatic access to public domain digital\n> media. It is our ambition to index and catalog billions of\n> openly-licensed works, including articles, songs, videos, photographs,\n> paintings, and more.\n>\n> Using this API, developers will be able to access the digital commons in\n> their own applications. You can see some examples of\n> [apps built with Openverse](https://docs.openverse.org/api/reference/made_with_ov.html)\n> in our docs.",
+      "A description of what you are trying to achieve with your project using the API.",
+      "A direct link to the detail view of this audio file.",
+      "A direct link to the media creator.",
+      "A valid email that we can reach you at if we have any questions about your use case or data consumption.",
+      "Created",
+      "JSON describing alternative files for this audio.",
+      "Legally valid attribution for the media item in plain-text English.",
+      "Number in bits per second, eg. 128000.",
+      "OK",
+      "Reference to set of which this track is a part.",
+      "The access token that can be used to authenticate requests.",
+      "The name of the media creator.",
+      "The name of your application or project.",
+      "The number of seconds until the token expires.",
+      "The secret key used to authenticate your application.",
+      "The top-level classification of this media file.",
+      "The unique, public identifier of your application.",
+      "Thumbnail image"
+    ]
+  }
 }

@@ -121,7 +121,13 @@ class OpenverseSDK
     path = VoxgigStruct.getprop(fetchargs, "path") || ""
     path = "" unless path.is_a?(String)
     method_val = VoxgigStruct.getprop(fetchargs, "method") || "GET"
-    method_val = "GET" unless method_val.is_a?(String)
+    method_val = "GET" unless method_val.is_a?(String) && "" != method_val
+    method_val = method_val.upcase
+    allow_method = VoxgigStruct.getpath(opts, "allow.method")
+    unless OpenverseUtilities.allowed(allow_method, method_val)
+      raise ctx.make_error("spec_method_allow",
+        "Method \"#{method_val}\" not allowed by SDK option allow.method value: \"#{allow_method}\"")
+    end
     params = OpenverseHelpers.to_map(VoxgigStruct.getprop(fetchargs, "params")) || {}
     query = OpenverseHelpers.to_map(VoxgigStruct.getprop(fetchargs, "query")) || {}
     headers = utility.prepare_headers.call(ctx)
@@ -145,6 +151,13 @@ class OpenverseSDK
     uh = VoxgigStruct.getprop(fetchargs, "headers")
     if uh.is_a?(Hash)
       uh.each { |k, v| ctx.spec.headers[k] = v }
+    end
+
+    # A raw request has no point to declare its response type, so it asks
+    # for the JSON it reads: an API that negotiates on Accept otherwise
+    # answers in its own default format. A caller's own accept wins.
+    unless ctx.spec.headers.keys.any? { |k| k.to_s.downcase == "accept" }
+      ctx.spec.headers["accept"] = "application/json"
     end
 
     _, err = utility.prepare_auth.call(ctx)
@@ -171,8 +184,7 @@ class OpenverseSDK
 
   # Is this raw-access op permitted by the SDK's allow.op option?
   def op_allowed?(op)
-    allow_op = VoxgigStruct.getpath(@options, "allow.op")
-    allow_op.is_a?(String) && allow_op.include?(op)
+    OpenverseUtilities.allowed(VoxgigStruct.getpath(@options, "allow.op"), op)
   end
 
   def op_denied(op)
@@ -180,9 +192,9 @@ class OpenverseSDK
     {
       "ok" => false,
       "err" => OpenverseError.new(
-        "#{op}_allow",
         "OpenverseSDK: #{op}: operation not allowed by" \
-        " SDK option allow.op value: \"#{allow_op}\""),
+        " SDK option allow.op value: \"#{allow_op}\"",
+        code: "#{op}_allow"),
     }
   end
 
@@ -232,6 +244,7 @@ class OpenverseSDK
       no_body = status == 204 || status == 304 || content_length.to_s == "0"
 
       json_data = nil
+      body_err = nil
       unless no_body
         jf = VoxgigStruct.getprop(fetched, "json")
         if jf.is_a?(Proc)
@@ -242,14 +255,22 @@ class OpenverseSDK
             json_data = nil
           end
         end
+        if true == VoxgigStruct.getprop(fetched, "unreadable")
+          failed = status >= 200 && status < 300 ? nil : ctx.make_error("request_status",
+            "request: #{status}: #{VoxgigStruct.getprop(fetched, 'statusText')}")
+          body_err = OpenverseUtilities::UnreadableBody.call(ctx, status, headers,
+            VoxgigStruct.getprop(fetched, "body"), fetchdef["headers"], failed)
+        end
       end
 
-      return {
-        "ok" => status >= 200 && status < 300,
+      out = {
+        "ok" => body_err.nil? && status >= 200 && status < 300,
         "status" => status,
         "headers" => headers,
         "data" => json_data,
       }
+      out["err"] = utility.clean.call(ctx, body_err) unless body_err.nil?
+      return out
     end
 
     return {
@@ -292,7 +313,7 @@ class OpenverseSDK
       msg = "graphql error" if msg.nil? || msg.to_s.empty?
       res["ok"] = false
       res["err"] = OpenverseError.new(
-        "graphql_error", "OpenverseSDK: graphql: #{msg}")
+        "OpenverseSDK: graphql: #{msg}", code: "graphql_error")
       res["graphql"] = errors
     end
 
@@ -318,13 +339,6 @@ class OpenverseSDK
   def OAuth2Application(data = nil)
     require_relative 'entity/o_auth2_application_entity'
     OAuth2ApplicationEntity.new(self, data)
-  end
-
-
-  # Canonical facade: client.OAuth2KeyInfo.list / client.OAuth2KeyInfo.load({ "id" => ... })
-  def OAuth2KeyInfo(data = nil)
-    require_relative 'entity/o_auth2_key_info_entity'
-    OAuth2KeyInfoEntity.new(self, data)
   end
 
 

@@ -4,9 +4,9 @@
 #   guide.aontu
 
 guide: {
-  metrics: count: entity: 5
-  metrics: count: path: 17
-  metrics: count: method: 17
+  metrics: count: entity: 4
+  metrics: count: path: 16
+  metrics: count: method: 16
 
   entity: audio: {
     path: "/v1/audio/": {
@@ -71,12 +71,6 @@ guide: {
   entity: o_auth2_application: {
     path: "/v1/auth_tokens/register/": {
       op: create: method: *POST
-    }
-  }
-
-  entity: o_auth2_key_info: {
-    path: "/v1/rate_limit/": {
-      op: load: method: *GET
     }
   }
 

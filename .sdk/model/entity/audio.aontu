@@ -234,6 +234,11 @@ main: kit: entity: audio: {
       name: "create"
       points: [
         {
+          bf: [
+            "description"
+            "identifier"
+            "reason"
+          ]
           co: {
             id: "POST /v1/audio/{identifier}/report/"
             source: "openapi3"
@@ -242,6 +247,7 @@ main: kit: entity: audio: {
           g: {
             params: [
               {
+                ex: "0e2335ff-d7fe-41d2-976b-4f3207392955"
                 k: "param"
                 n: "identifier"
                 or: "identifier"
@@ -257,6 +263,46 @@ main: kit: entity: audio: {
             exist: [
               "identifier"
             ]
+          }
+          rb: {
+            alternatives: [
+              {
+                fields: [
+                  {
+                    name: "description"
+                  }
+                  {
+                    name: "identifier"
+                  }
+                  {
+                    name: "reason"
+                  }
+                ]
+                kind: "multipart"
+                media: "multipart/form-data"
+              }
+              {
+                fields: [
+                  {
+                    name: "description"
+                  }
+                  {
+                    name: "identifier"
+                  }
+                  {
+                    name: "reason"
+                  }
+                ]
+                kind: "form"
+                media: "application/x-www-form-urlencoded"
+              }
+            ]
+            kind: "json"
+            media: "application/json"
+          }
+          rs: {
+            kind: "json"
+            media: "application/json"
           }
           s: [
             {
@@ -282,6 +328,104 @@ main: kit: entity: audio: {
     list: {
       name: "list"
       points: [
+        {
+          co: {
+            id: "GET /v1/audio/{identifier}/related/"
+            source: "openapi3"
+            version: 2
+          }
+          g: {
+            params: [
+              {
+                ex: "0e2335ff-d7fe-41d2-976b-4f3207392955"
+                k: "param"
+                n: "identifier"
+                or: "identifier"
+                r: true
+                t: "`$STRING`"
+              }
+            ]
+          }
+          m: "GET"
+          o: "/v1/audio/{identifier}/related/"
+          q: {
+            "$action": "related"
+            exist: [
+              "identifier"
+            ]
+          }
+          rs: {
+            kind: "json"
+            media: "application/json"
+          }
+          s: [
+            {
+              lit: "v1"
+            }
+            {
+              lit: "audio"
+            }
+            {
+              var: "identifier"
+            }
+            {
+              lit: "related"
+            }
+          ]
+          t: {
+            req: "`reqdata`"
+            res: "`body`"
+          }
+        }
+        {
+          co: {
+            id: "GET /v1/audio/{identifier}/waveform/"
+            source: "openapi3"
+            version: 2
+          }
+          g: {
+            params: [
+              {
+                ex: "0e2335ff-d7fe-41d2-976b-4f3207392955"
+                k: "param"
+                n: "identifier"
+                or: "identifier"
+                r: true
+                t: "`$STRING`"
+              }
+            ]
+          }
+          m: "GET"
+          o: "/v1/audio/{identifier}/waveform/"
+          q: {
+            "$action": "waveform"
+            exist: [
+              "identifier"
+            ]
+          }
+          rs: {
+            kind: "json"
+            media: "application/json"
+          }
+          s: [
+            {
+              lit: "v1"
+            }
+            {
+              lit: "audio"
+            }
+            {
+              var: "identifier"
+            }
+            {
+              lit: "waveform"
+            }
+          ]
+          t: {
+            req: "`reqdata`"
+            res: "`body.points`"
+          }
+        }
         {
           co: {
             id: "GET /v1/audio/"
@@ -465,32 +609,9 @@ main: kit: entity: audio: {
           }
           m: "GET"
           o: "/v1/audio/"
-          q: {
-            exist: [
-              "category"
-              "creator"
-              "excluded_source"
-              "extension"
-              "filter_dead"
-              "length"
-              "license"
-              "license_type"
-              "mature"
-              "page"
-              "page_size"
-              "peak"
-              "q"
-              "source"
-              "tag"
-              "title"
-              "unstable_authority"
-              "unstable_authority_boost"
-              "unstable_collection"
-              "unstable_include_sensitive_result"
-              "unstable_sort_by"
-              "unstable_sort_dir"
-              "unstable_tag"
-            ]
+          rs: {
+            kind: "json"
+            media: "application/json"
           }
           s: [
             {
@@ -503,94 +624,6 @@ main: kit: entity: audio: {
           t: {
             req: "`reqdata`"
             res: "`body`"
-          }
-        }
-        {
-          co: {
-            id: "GET /v1/audio/{identifier}/related/"
-            source: "openapi3"
-            version: 2
-          }
-          g: {
-            params: [
-              {
-                k: "param"
-                n: "identifier"
-                or: "identifier"
-                r: true
-                t: "`$STRING`"
-              }
-            ]
-          }
-          m: "GET"
-          o: "/v1/audio/{identifier}/related/"
-          q: {
-            "$action": "related"
-            exist: [
-              "identifier"
-            ]
-          }
-          s: [
-            {
-              lit: "v1"
-            }
-            {
-              lit: "audio"
-            }
-            {
-              var: "identifier"
-            }
-            {
-              lit: "related"
-            }
-          ]
-          t: {
-            req: "`reqdata`"
-            res: "`body`"
-          }
-        }
-        {
-          co: {
-            id: "GET /v1/audio/{identifier}/waveform/"
-            source: "openapi3"
-            version: 2
-          }
-          g: {
-            params: [
-              {
-                k: "param"
-                n: "identifier"
-                or: "identifier"
-                r: true
-                t: "`$STRING`"
-              }
-            ]
-          }
-          m: "GET"
-          o: "/v1/audio/{identifier}/waveform/"
-          q: {
-            "$action": "waveform"
-            exist: [
-              "identifier"
-            ]
-          }
-          s: [
-            {
-              lit: "v1"
-            }
-            {
-              lit: "audio"
-            }
-            {
-              var: "identifier"
-            }
-            {
-              lit: "waveform"
-            }
-          ]
-          t: {
-            req: "`reqdata`"
-            res: "`body.points`"
           }
         }
         {
@@ -603,6 +636,10 @@ main: kit: entity: audio: {
           o: "/v1/audio/stats/"
           q: {
             "$action": "stat"
+          }
+          rs: {
+            kind: "json"
+            media: "application/json"
           }
           s: [
             {
@@ -627,6 +664,56 @@ main: kit: entity: audio: {
       points: [
         {
           co: {
+            id: "GET /v1/audio/{identifier}/"
+            source: "openapi3"
+            version: 2
+          }
+          g: {
+            params: [
+              {
+                ex: "0e2335ff-d7fe-41d2-976b-4f3207392955"
+                k: "param"
+                n: "id"
+                or: "identifier"
+                r: true
+                t: "`$STRING`"
+              }
+            ]
+          }
+          m: "GET"
+          o: "/v1/audio/{identifier}/"
+          q: {
+            exist: [
+              "id"
+            ]
+          }
+          r: {
+            param: {
+              identifier: "id"
+            }
+          }
+          rs: {
+            kind: "json"
+            media: "application/json"
+          }
+          s: [
+            {
+              lit: "v1"
+            }
+            {
+              lit: "audio"
+            }
+            {
+              var: "id"
+            }
+          ]
+          t: {
+            req: "`reqdata`"
+            res: "`body`"
+          }
+        }
+        {
+          co: {
             id: "GET /v1/audio/{identifier}/thumb/"
             source: "openapi3"
             version: 2
@@ -634,6 +721,7 @@ main: kit: entity: audio: {
           g: {
             params: [
               {
+                ex: "0e2335ff-d7fe-41d2-976b-4f3207392955"
                 k: "param"
                 n: "identifier"
                 or: "identifier"
@@ -664,8 +752,6 @@ main: kit: entity: audio: {
           q: {
             "$action": "thumb"
             exist: [
-              "compressed"
-              "full_size"
               "identifier"
             ]
           }
@@ -697,6 +783,7 @@ main: kit: entity: audio: {
           g: {
             params: [
               {
+                ex: "df2b0e6a-6543-4530-9982-5635b3a9f7da"
                 k: "param"
                 n: "identifier"
                 or: "identifier"
@@ -726,8 +813,6 @@ main: kit: entity: audio: {
           o: "/v1/images/{identifier}/thumb/"
           q: {
             exist: [
-              "compressed"
-              "full_size"
               "identifier"
             ]
           }
@@ -743,51 +828,6 @@ main: kit: entity: audio: {
             }
             {
               lit: "thumb"
-            }
-          ]
-          t: {
-            req: "`reqdata`"
-            res: "`body`"
-          }
-        }
-        {
-          co: {
-            id: "GET /v1/audio/{identifier}/"
-            source: "openapi3"
-            version: 2
-          }
-          g: {
-            params: [
-              {
-                k: "param"
-                n: "id"
-                or: "identifier"
-                r: true
-                t: "`$STRING`"
-              }
-            ]
-          }
-          m: "GET"
-          o: "/v1/audio/{identifier}/"
-          q: {
-            exist: [
-              "id"
-            ]
-          }
-          r: {
-            param: {
-              identifier: "id"
-            }
-          }
-          s: [
-            {
-              lit: "v1"
-            }
-            {
-              lit: "audio"
-            }
-            {
-              var: "id"
             }
           ]
           t: {

@@ -51,35 +51,8 @@ type AudioListMatch struct {
 // AudioCreateData is the typed request payload for Audio.CreateTyped.
 type AudioCreateData struct {
 	Identifier string `json:"identifier"`
-	AltFiles []any `json:"alt_files"`
-	Attribution string `json:"attribution"`
-	AudioSet any `json:"audio_set"`
-	BitRate *int `json:"bit_rate,omitempty"`
-	Category *string `json:"category,omitempty"`
-	Creator *string `json:"creator,omitempty"`
-	CreatorUrl *string `json:"creator_url,omitempty"`
-	DetailUrl string `json:"detail_url"`
-	Duration *int `json:"duration,omitempty"`
-	FieldsMatched []any `json:"fields_matched"`
-	Filesize *int `json:"filesize,omitempty"`
-	Filetype *string `json:"filetype,omitempty"`
-	ForeignLandingUrl *string `json:"foreign_landing_url,omitempty"`
-	Genres *[]any `json:"genres,omitempty"`
-	Id string `json:"id"`
-	IndexedOn string `json:"indexed_on"`
-	License string `json:"license"`
-	LicenseUrl string `json:"license_url"`
-	LicenseVersion *string `json:"license_version,omitempty"`
-	Mature bool `json:"mature"`
-	Provider *string `json:"provider,omitempty"`
-	RelatedUrl string `json:"related_url"`
-	SampleRate *int `json:"sample_rate,omitempty"`
-	Source *string `json:"source,omitempty"`
-	Tags []any `json:"tags"`
-	Thumbnail string `json:"thumbnail"`
-	Title *string `json:"title,omitempty"`
-	Url *string `json:"url,omitempty"`
-	Waveform string `json:"waveform"`
+	Description *any `json:"description,omitempty"`
+	Reason *any `json:"reason,omitempty"`
 }
 
 // Image is the typed data model for the image entity.
@@ -121,30 +94,8 @@ type ImageListMatch struct {
 // ImageCreateData is the typed request payload for Image.CreateTyped.
 type ImageCreateData struct {
 	Identifier string `json:"identifier"`
-	Attribution string `json:"attribution"`
-	Category *string `json:"category,omitempty"`
-	Creator *string `json:"creator,omitempty"`
-	CreatorUrl *string `json:"creator_url,omitempty"`
-	DetailUrl string `json:"detail_url"`
-	FieldsMatched []any `json:"fields_matched"`
-	Filesize *int `json:"filesize,omitempty"`
-	Filetype *string `json:"filetype,omitempty"`
-	ForeignLandingUrl *string `json:"foreign_landing_url,omitempty"`
-	Height *int `json:"height,omitempty"`
-	Id string `json:"id"`
-	IndexedOn string `json:"indexed_on"`
-	License string `json:"license"`
-	LicenseUrl string `json:"license_url"`
-	LicenseVersion *string `json:"license_version,omitempty"`
-	Mature bool `json:"mature"`
-	Provider *string `json:"provider,omitempty"`
-	RelatedUrl string `json:"related_url"`
-	Source *string `json:"source,omitempty"`
-	Tags []any `json:"tags"`
-	Thumbnail string `json:"thumbnail"`
-	Title *string `json:"title,omitempty"`
-	Url *string `json:"url,omitempty"`
-	Width *int `json:"width,omitempty"`
+	Description *any `json:"description,omitempty"`
+	Reason *any `json:"reason,omitempty"`
 }
 
 // OAuth2Application is the typed data model for the o_auth2_application entity.
@@ -158,18 +109,6 @@ type OAuth2ApplicationCreateData struct {
 	Name string `json:"name"`
 }
 
-// OAuth2KeyInfo is the typed data model for the o_auth2_key_info entity.
-type OAuth2KeyInfo struct {
-}
-
-// OAuth2KeyInfoLoadMatch is the typed request payload for OAuth2KeyInfo.LoadTyped.
-type OAuth2KeyInfoLoadMatch struct {
-	RateLimitModel *string `json:"rate_limit_model,omitempty"`
-	RequestsThisMinute *int `json:"requests_this_minute,omitempty"`
-	RequestsToday *int `json:"requests_today,omitempty"`
-	Verified *bool `json:"verified,omitempty"`
-}
-
 // OAuth2Token is the typed data model for the o_auth2_token entity.
 type OAuth2Token struct {
 }
@@ -177,7 +116,10 @@ type OAuth2Token struct {
 // OAuth2TokenCreateData is the typed request payload for OAuth2Token.CreateTyped.
 type OAuth2TokenCreateData struct {
 	AccessToken string `json:"access_token"`
+	ClientId string `json:"client_id"`
+	ClientSecret string `json:"client_secret"`
 	ExpiresIn int `json:"expires_in"`
+	GrantType string `json:"grant_type"`
 	Scope string `json:"scope"`
 	TokenType string `json:"token_type"`
 }

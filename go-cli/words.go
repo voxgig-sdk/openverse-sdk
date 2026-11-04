@@ -75,7 +75,7 @@ func runOp(client *sdk.OpenverseSDK, op string, query *eng.Value, entityAtom eng
 
 // entityFor dispatches on the lowercase entity name. The generator
 // emits one `case "<name>":` per entity defined in the SDK model.
-func entityFor(client *sdk.OpenverseSDK, name string) (sdk.OpenverseEntity, error) {
+func entityFor(client *sdk.OpenverseSDK, name string) (sdk.OpenverseEntityBase, error) {
 	switch strings.ToLower(name) {
 	case "audio":
 		return client.Audio(nil), nil
@@ -83,8 +83,6 @@ func entityFor(client *sdk.OpenverseSDK, name string) (sdk.OpenverseEntity, erro
 		return client.Image(nil), nil
 	case "o_auth2_application":
 		return client.OAuth2Application(nil), nil
-	case "o_auth2_key_info":
-		return client.OAuth2KeyInfo(nil), nil
 	case "o_auth2_token":
 		return client.OAuth2Token(nil), nil
 

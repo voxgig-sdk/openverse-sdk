@@ -6,10 +6,34 @@ require_relative "../Openverse_sdk"
 require_relative "runner"
 
 class AudioEntityTest < Minitest::Test
+  # main.kit.test.live.strict is true (the default is true): a live
+  # request that fails, or a live test missing an input it needs,
+  # fails the test.
+  # An account with no record for a test to read skips it either way.
+  LIVE_STRICT = true
+
   def test_create_instance
     testsdk = OpenverseSDK.test(nil, nil)
     ent = testsdk.Audio(nil)
     assert !ent.nil?
+  end
+
+  def test_list_entities
+    seed = {
+      "entity" => {
+        "audio" => {
+          "l1" => { "id" => "l1" },
+          "l2" => { "id" => "l2" },
+        },
+      },
+    }
+    items = OpenverseSDK.test(seed, nil).Audio(nil).list(nil, nil)
+    # list resolves to one entity per record; data_get reads the record.
+    assert_equal 2, items.length
+    items.each do |item|
+      assert item.respond_to?(:data_get)
+      assert item.data_get.is_a?(Hash)
+    end
   end
 
   # Feature #4: the entity stream(action, ...) method runs the op pipeline and
@@ -48,6 +72,80 @@ class AudioEntityTest < Minitest::Test
     end
   end
 
+  class FailHook < OpenverseBaseFeature
+    attr_reader :unexpected
+
+    def initialize
+      super()
+      @name = "failhook"
+      @unexpected = 0
+    end
+
+    def PreSpec(ctx)
+      raise "audio hook failed"
+    end
+
+    def PreUnexpected(ctx)
+      @unexpected += 1
+    end
+  end
+
+  def test_stream_error
+    offline = { "net" => { "offline" => true } }
+    err = assert_raises(StandardError) do
+      OpenverseSDK.test(offline, nil).Audio(nil).stream("list", nil, nil).to_a
+    end
+    assert_match(/offline/, err.message)
+
+    OpenverseSDK.test(offline, nil).Audio(nil)
+      .stream("list", nil, { "ctrl" => { "throw" => false } }).to_a
+
+    cfg = OpenverseConfig.shared_config
+    if cfg["feature"].is_a?(Hash) && cfg["feature"].key?("rbac")
+      denied = OpenverseSDK.test(nil, { "feature" => { "rbac" => { "active" => true, "deny" => true } } })
+      err = assert_raises(StandardError) do
+        denied.Audio(nil).stream("list", nil, nil).to_a
+      end
+      assert_equal "rbac_denied", err.code
+    end
+  end
+
+  def test_stream_ctrl
+    explain = {}
+    ctrl = { "explain" => explain }
+    OpenverseSDK.test(nil, nil).Audio(nil).stream("list", nil, { "ctrl" => ctrl }).to_a
+    assert_equal ["explain"], ctrl.keys
+    assert_same explain, ctrl["explain"]
+    refute_empty explain
+  end
+
+  def test_unexpected
+    hook = FailHook.new
+    client = OpenverseSDK.new({ "feature" => { "test" => { "active" => true } }, "extend" => [hook] })
+
+    err = assert_raises(StandardError) do
+      client.Audio(nil).list(nil, nil)
+    end
+    assert_match(/hook failed/, err.message)
+    assert_operator hook.unexpected, :>, 0
+
+    fired = hook.unexpected
+    assert_nil client.Audio(nil).list(nil, { "throw" => false })
+    assert_operator hook.unexpected, :>, fired
+  end
+
+  def test_validate
+    cfg = OpenverseConfig.shared_config
+    unless cfg["feature"].is_a?(Hash) && cfg["feature"].key?("validate")
+      skip("feature not present in this SDK: validate")
+    end
+    client = OpenverseSDK.test(nil, { "feature" => { "validate" => { "active" => true } } })
+    err = assert_raises(StandardError) do
+      client.Audio(nil).list({ "category" => 1 }, nil)
+    end
+    assert_equal "validate_failed", err.code
+  end
+
   def test_basic_flow
     setup = audio_basic_setup(nil)
     # Per-op sdk-test-control.json skip.
@@ -59,14 +157,57 @@ class AudioEntityTest < Minitest::Test
         return
       end
     end
-    # The basic flow consumes synthetic IDs from the fixture. In live mode
-    # without an *_ENTID env override, those IDs hit the live API and 4xx.
-    if setup[:synthetic_only]
-      skip "live entity test uses synthetic IDs from fixture — set OPENVERSE_TEST_AUDIO_ENTID JSON to run live"
+    if setup[:live] && ENV["VOXGIG_GETONLY_GUARD"] == "TRUE"
+      puts "LIVE STEP {\"id\":\"audio.create.0\",\"state\":\"excluded\",\"attempted\":false,\"reason\":\"GET-only live run: needs POST /v1/audio/{identifier}/report/\"}"
+    client = setup[:client]
+    if setup[:live]
+      _live_id = setup[:synthetic_only] ? nil : setup[:idmap]["audio01"]
+      _live_id = "0e2335ff-d7fe-41d2-976b-4f3207392955" if _live_id.nil?
+      Runner.live_pace
+      Runner.live_existing(setup, LIVE_STRICT, "audio", "id", _live_id) do
+        client.Audio(nil).list({}, nil)
+      end
+    end
+
+    # Bootstrap entity data from existing test data.
+    audio_ref01_data_raw = Vs.items(Helpers.to_map(
+      Vs.getpath(setup[:data], "existing.audio")))
+    audio_ref01_data = nil
+    if audio_ref01_data_raw.length > 0
+      audio_ref01_data = Helpers.to_map(audio_ref01_data_raw[0][1])
+    end
+
+    Runner.live_pace if setup[:live]
+    # LIST
+    audio_ref01_ent = client.Audio(nil)
+    audio_ref01_match = {}
+
+    audio_ref01_list_result = audio_ref01_ent.list(audio_ref01_match, nil)
+    assert audio_ref01_list_result.is_a?(Array)
+
+    Runner.live_pace if setup[:live]
+    # LOAD
+    audio_ref01_match_dt0 = {
+      "id" => audio_ref01_data["id"],
+    }
+    audio_ref01_data_dt0_loaded = audio_ref01_ent.load(audio_ref01_match_dt0, nil)
+    audio_ref01_data_dt0_load_result = Helpers.to_map(audio_ref01_data_dt0_loaded.respond_to?(:data_get) ? audio_ref01_data_dt0_loaded.data_get : audio_ref01_data_dt0_loaded)
+    assert !audio_ref01_data_dt0_load_result.nil?
+    assert Runner.live_same_id(audio_ref01_data_dt0_load_result["id"], audio_ref01_data["id"])
+
       return
+    end
+
+    if setup[:live]
+      ["identifier01"].each do |_live_key|
+        if setup[:synthetic_only] || setup[:idmap][_live_key].nil?
+          Runner.live_miss(LIVE_STRICT, "Live entity test blocked: needs #{_live_key} via OPENVERSE_TEST_AUDIO_ENTID")
+        end
+      end
     end
     client = setup[:client]
 
+    Runner.live_pace if setup[:live]
     # CREATE
     audio_ref01_ent = client.Audio(nil)
     audio_ref01_data = Helpers.to_map(Vs.getprop(
@@ -78,6 +219,7 @@ class AudioEntityTest < Minitest::Test
     assert !audio_ref01_data.nil?
     assert !audio_ref01_data["id"].nil?
 
+    Runner.live_pace if setup[:live]
     # LIST
     audio_ref01_match = {}
 
@@ -89,6 +231,7 @@ class AudioEntityTest < Minitest::Test
       { "id" => audio_ref01_data["id"] })
     assert !Vs.isempty(found_item)
 
+    Runner.live_pace if setup[:live]
     # LOAD
     audio_ref01_match_dt0 = {
       "id" => audio_ref01_data["id"],
@@ -96,7 +239,7 @@ class AudioEntityTest < Minitest::Test
     audio_ref01_data_dt0_loaded = audio_ref01_ent.load(audio_ref01_match_dt0, nil)
     audio_ref01_data_dt0_load_result = Helpers.to_map(audio_ref01_data_dt0_loaded.respond_to?(:data_get) ? audio_ref01_data_dt0_loaded.data_get : audio_ref01_data_dt0_loaded)
     assert !audio_ref01_data_dt0_load_result.nil?
-    assert_equal audio_ref01_data_dt0_load_result["id"], audio_ref01_data["id"]
+    assert Runner.live_same_id(audio_ref01_data_dt0_load_result["id"], audio_ref01_data["id"])
 
   end
 end
@@ -105,7 +248,7 @@ def audio_basic_setup(extra)
   Runner.load_env_local
 
   entity_data_file = File.join(__dir__, "..", "..", ".sdk", "test", "entity", "audio", "AudioTestData.json")
-  entity_data_source = File.read(entity_data_file)
+  entity_data_source = File.read(entity_data_file, encoding: "UTF-8")
   entity_data = JSON.parse(entity_data_source)
 
   options = {}
@@ -124,9 +267,8 @@ def audio_basic_setup(extra)
     }
   )
 
-  # Detect ENTID env override before envOverride consumes it. When live
-  # mode is on without a real override, the basic test runs against synthetic
-  # IDs from the fixture and 4xx's. Surface this so the test can skip.
+  # Whether *_ENTID supplied the idmap, read before env_override consumes
+  # it: without it, the ids a live flow binds are the fixture's synthetic ones.
   entid_env_raw = ENV["OPENVERSE_TEST_AUDIO_ENTID"]
   idmap_overridden = !entid_env_raw.nil? && entid_env_raw.strip.start_with?("{")
 

@@ -102,6 +102,7 @@ class Config {
       },
       "optspec": {
         "clearTimer": "`$FUNCTION`",
+        "now": "`$FUNCTION`",
         "setTimer": "`$FUNCTION`"
       },
       "strict": false,
@@ -131,9 +132,6 @@ class Config {
         },
   
         o_auth2_application: {
-        },
-  
-        o_auth2_key_info: {
         },
   
         o_auth2_token: {
@@ -394,7 +392,8 @@ class Config {
                     "orig": "identifier",
                     "type": "`$STRING`",
                     "kind": "param",
-                    "reqd": true
+                    "reqd": true,
+                    "example": "0e2335ff-d7fe-41d2-976b-4f3207392955"
                   }
                 ]
               },
@@ -403,6 +402,46 @@ class Config {
                 "exist": [
                   "identifier"
                 ]
+              },
+              "body": {
+                "alternatives": [
+                  {
+                    "fields": [
+                      {
+                        "name": "description"
+                      },
+                      {
+                        "name": "identifier"
+                      },
+                      {
+                        "name": "reason"
+                      }
+                    ],
+                    "kind": "multipart",
+                    "media": "multipart/form-data"
+                  },
+                  {
+                    "fields": [
+                      {
+                        "name": "description"
+                      },
+                      {
+                        "name": "identifier"
+                      },
+                      {
+                        "name": "reason"
+                      }
+                    ],
+                    "kind": "form",
+                    "media": "application/x-www-form-urlencoded"
+                  }
+                ],
+                "kind": "json",
+                "media": "application/json"
+              },
+              "response": {
+                "kind": "json",
+                "media": "application/json"
               }
             }
           ]
@@ -411,6 +450,110 @@ class Config {
           "input": "data",
           "name": "list",
           "points": [
+            {
+              "kind": "http",
+              "method": "GET",
+              "orig": "/v1/audio/{identifier}/related/",
+              "segments": [
+                {
+                  "lit": "v1"
+                },
+                {
+                  "lit": "audio"
+                },
+                {
+                  "var": "identifier"
+                },
+                {
+                  "lit": "related"
+                }
+              ],
+              "parts": [
+                "v1",
+                "audio",
+                "{identifier}",
+                "related"
+              ],
+              "rename": {},
+              "transform": {
+                "req": "`reqdata`",
+                "res": "`body`"
+              },
+              "args": {
+                "params": [
+                  {
+                    "name": "identifier",
+                    "orig": "identifier",
+                    "type": "`$STRING`",
+                    "kind": "param",
+                    "reqd": true,
+                    "example": "0e2335ff-d7fe-41d2-976b-4f3207392955"
+                  }
+                ]
+              },
+              "select": {
+                "$action": "related",
+                "exist": [
+                  "identifier"
+                ]
+              },
+              "response": {
+                "kind": "json",
+                "media": "application/json"
+              }
+            },
+            {
+              "kind": "http",
+              "method": "GET",
+              "orig": "/v1/audio/{identifier}/waveform/",
+              "segments": [
+                {
+                  "lit": "v1"
+                },
+                {
+                  "lit": "audio"
+                },
+                {
+                  "var": "identifier"
+                },
+                {
+                  "lit": "waveform"
+                }
+              ],
+              "parts": [
+                "v1",
+                "audio",
+                "{identifier}",
+                "waveform"
+              ],
+              "rename": {},
+              "transform": {
+                "req": "`reqdata`",
+                "res": "`body.points`"
+              },
+              "args": {
+                "params": [
+                  {
+                    "name": "identifier",
+                    "orig": "identifier",
+                    "type": "`$STRING`",
+                    "kind": "param",
+                    "reqd": true,
+                    "example": "0e2335ff-d7fe-41d2-976b-4f3207392955"
+                  }
+                ]
+              },
+              "select": {
+                "$action": "waveform",
+                "exist": [
+                  "identifier"
+                ]
+              },
+              "response": {
+                "kind": "json",
+                "media": "application/json"
+              }
+            },
             {
               "kind": "http",
               "method": "GET",
@@ -438,13 +581,15 @@ class Config {
                     "name": "category",
                     "orig": "category",
                     "type": "`$STRING`",
-                    "kind": "query"
+                    "kind": "query",
+                    "field": true
                   },
                   {
                     "name": "creator",
                     "orig": "creator",
                     "type": "`$STRING`",
-                    "kind": "query"
+                    "kind": "query",
+                    "field": true
                   },
                   {
                     "name": "excluded_source",
@@ -475,7 +620,8 @@ class Config {
                     "name": "license",
                     "orig": "license",
                     "type": "`$STRING`",
-                    "kind": "query"
+                    "kind": "query",
+                    "field": true
                   },
                   {
                     "name": "license_type",
@@ -488,7 +634,8 @@ class Config {
                     "orig": "mature",
                     "type": "`$BOOLEAN`",
                     "kind": "query",
-                    "example": false
+                    "example": false,
+                    "field": true
                   },
                   {
                     "name": "page",
@@ -521,7 +668,8 @@ class Config {
                     "name": "source",
                     "orig": "source",
                     "type": "`$STRING`",
-                    "kind": "query"
+                    "kind": "query",
+                    "field": true
                   },
                   {
                     "name": "tag",
@@ -533,7 +681,8 @@ class Config {
                     "name": "title",
                     "orig": "title",
                     "type": "`$STRING`",
-                    "kind": "query"
+                    "kind": "query",
+                    "field": true
                   },
                   {
                     "name": "unstable_authority",
@@ -584,126 +733,10 @@ class Config {
                   }
                 ]
               },
-              "select": {
-                "exist": [
-                  "category",
-                  "creator",
-                  "excluded_source",
-                  "extension",
-                  "filter_dead",
-                  "length",
-                  "license",
-                  "license_type",
-                  "mature",
-                  "page",
-                  "page_size",
-                  "peak",
-                  "q",
-                  "source",
-                  "tag",
-                  "title",
-                  "unstable_authority",
-                  "unstable_authority_boost",
-                  "unstable_collection",
-                  "unstable_include_sensitive_result",
-                  "unstable_sort_by",
-                  "unstable_sort_dir",
-                  "unstable_tag"
-                ]
-              }
-            },
-            {
-              "kind": "http",
-              "method": "GET",
-              "orig": "/v1/audio/{identifier}/related/",
-              "segments": [
-                {
-                  "lit": "v1"
-                },
-                {
-                  "lit": "audio"
-                },
-                {
-                  "var": "identifier"
-                },
-                {
-                  "lit": "related"
-                }
-              ],
-              "parts": [
-                "v1",
-                "audio",
-                "{identifier}",
-                "related"
-              ],
-              "rename": {},
-              "transform": {
-                "req": "`reqdata`",
-                "res": "`body`"
-              },
-              "args": {
-                "params": [
-                  {
-                    "name": "identifier",
-                    "orig": "identifier",
-                    "type": "`$STRING`",
-                    "kind": "param",
-                    "reqd": true
-                  }
-                ]
-              },
-              "select": {
-                "$action": "related",
-                "exist": [
-                  "identifier"
-                ]
-              }
-            },
-            {
-              "kind": "http",
-              "method": "GET",
-              "orig": "/v1/audio/{identifier}/waveform/",
-              "segments": [
-                {
-                  "lit": "v1"
-                },
-                {
-                  "lit": "audio"
-                },
-                {
-                  "var": "identifier"
-                },
-                {
-                  "lit": "waveform"
-                }
-              ],
-              "parts": [
-                "v1",
-                "audio",
-                "{identifier}",
-                "waveform"
-              ],
-              "rename": {},
-              "transform": {
-                "req": "`reqdata`",
-                "res": "`body.points`"
-              },
-              "args": {
-                "params": [
-                  {
-                    "name": "identifier",
-                    "orig": "identifier",
-                    "type": "`$STRING`",
-                    "kind": "param",
-                    "reqd": true
-                  }
-                ]
-              },
-              "select": {
-                "$action": "waveform",
-                "exist": [
-                  "identifier"
-                ]
+              "select": {},
+              "response": {
+                "kind": "json",
+                "media": "application/json"
               }
             },
             {
@@ -734,6 +767,10 @@ class Config {
               "args": {},
               "select": {
                 "$action": "stat"
+              },
+              "response": {
+                "kind": "json",
+                "media": "application/json"
               }
             }
           ]
@@ -742,6 +779,57 @@ class Config {
           "input": "data",
           "name": "load",
           "points": [
+            {
+              "kind": "http",
+              "method": "GET",
+              "orig": "/v1/audio/{identifier}/",
+              "segments": [
+                {
+                  "lit": "v1"
+                },
+                {
+                  "lit": "audio"
+                },
+                {
+                  "var": "id"
+                }
+              ],
+              "parts": [
+                "v1",
+                "audio",
+                "{id}"
+              ],
+              "rename": {
+                "param": {
+                  "identifier": "id"
+                }
+              },
+              "transform": {
+                "req": "`reqdata`",
+                "res": "`body`"
+              },
+              "args": {
+                "params": [
+                  {
+                    "name": "id",
+                    "orig": "identifier",
+                    "type": "`$STRING`",
+                    "kind": "param",
+                    "reqd": true,
+                    "example": "0e2335ff-d7fe-41d2-976b-4f3207392955"
+                  }
+                ]
+              },
+              "select": {
+                "exist": [
+                  "id"
+                ]
+              },
+              "response": {
+                "kind": "json",
+                "media": "application/json"
+              }
+            },
             {
               "kind": "http",
               "method": "GET",
@@ -778,7 +866,8 @@ class Config {
                     "orig": "identifier",
                     "type": "`$STRING`",
                     "kind": "param",
-                    "reqd": true
+                    "reqd": true,
+                    "example": "0e2335ff-d7fe-41d2-976b-4f3207392955"
                   }
                 ],
                 "query": [
@@ -800,8 +889,6 @@ class Config {
               "select": {
                 "$action": "thumb",
                 "exist": [
-                  "compressed",
-                  "full_size",
                   "identifier"
                 ]
               }
@@ -842,7 +929,8 @@ class Config {
                     "orig": "identifier",
                     "type": "`$STRING`",
                     "kind": "param",
-                    "reqd": true
+                    "reqd": true,
+                    "example": "df2b0e6a-6543-4530-9982-5635b3a9f7da"
                   }
                 ],
                 "query": [
@@ -863,55 +951,7 @@ class Config {
               },
               "select": {
                 "exist": [
-                  "compressed",
-                  "full_size",
                   "identifier"
-                ]
-              }
-            },
-            {
-              "kind": "http",
-              "method": "GET",
-              "orig": "/v1/audio/{identifier}/",
-              "segments": [
-                {
-                  "lit": "v1"
-                },
-                {
-                  "lit": "audio"
-                },
-                {
-                  "var": "id"
-                }
-              ],
-              "parts": [
-                "v1",
-                "audio",
-                "{id}"
-              ],
-              "rename": {
-                "param": {
-                  "identifier": "id"
-                }
-              },
-              "transform": {
-                "req": "`reqdata`",
-                "res": "`body`"
-              },
-              "args": {
-                "params": [
-                  {
-                    "name": "id",
-                    "orig": "identifier",
-                    "type": "`$STRING`",
-                    "kind": "param",
-                    "reqd": true
-                  }
-                ]
-              },
-              "select": {
-                "exist": [
-                  "id"
                 ]
               }
             }
@@ -1139,7 +1179,8 @@ class Config {
                     "orig": "identifier",
                     "type": "`$STRING`",
                     "kind": "param",
-                    "reqd": true
+                    "reqd": true,
+                    "example": "df2b0e6a-6543-4530-9982-5635b3a9f7da"
                   }
                 ]
               },
@@ -1148,6 +1189,46 @@ class Config {
                 "exist": [
                   "identifier"
                 ]
+              },
+              "body": {
+                "alternatives": [
+                  {
+                    "fields": [
+                      {
+                        "name": "description"
+                      },
+                      {
+                        "name": "identifier"
+                      },
+                      {
+                        "name": "reason"
+                      }
+                    ],
+                    "kind": "multipart",
+                    "media": "multipart/form-data"
+                  },
+                  {
+                    "fields": [
+                      {
+                        "name": "description"
+                      },
+                      {
+                        "name": "identifier"
+                      },
+                      {
+                        "name": "reason"
+                      }
+                    ],
+                    "kind": "form",
+                    "media": "application/x-www-form-urlencoded"
+                  }
+                ],
+                "kind": "json",
+                "media": "application/json"
+              },
+              "response": {
+                "kind": "json",
+                "media": "application/json"
               }
             }
           ]
@@ -1156,6 +1237,58 @@ class Config {
           "input": "data",
           "name": "list",
           "points": [
+            {
+              "kind": "http",
+              "method": "GET",
+              "orig": "/v1/images/{identifier}/related/",
+              "segments": [
+                {
+                  "lit": "v1"
+                },
+                {
+                  "lit": "images"
+                },
+                {
+                  "var": "identifier"
+                },
+                {
+                  "lit": "related"
+                }
+              ],
+              "parts": [
+                "v1",
+                "images",
+                "{identifier}",
+                "related"
+              ],
+              "rename": {},
+              "transform": {
+                "req": "`reqdata`",
+                "res": "`body`"
+              },
+              "args": {
+                "params": [
+                  {
+                    "name": "identifier",
+                    "orig": "identifier",
+                    "type": "`$STRING`",
+                    "kind": "param",
+                    "reqd": true,
+                    "example": "df2b0e6a-6543-4530-9982-5635b3a9f7da"
+                  }
+                ]
+              },
+              "select": {
+                "$action": "related",
+                "exist": [
+                  "identifier"
+                ]
+              },
+              "response": {
+                "kind": "json",
+                "media": "application/json"
+              }
+            },
             {
               "kind": "http",
               "method": "GET",
@@ -1189,13 +1322,15 @@ class Config {
                     "name": "category",
                     "orig": "category",
                     "type": "`$STRING`",
-                    "kind": "query"
+                    "kind": "query",
+                    "field": true
                   },
                   {
                     "name": "creator",
                     "orig": "creator",
                     "type": "`$STRING`",
-                    "kind": "query"
+                    "kind": "query",
+                    "field": true
                   },
                   {
                     "name": "excluded_source",
@@ -1220,7 +1355,8 @@ class Config {
                     "name": "license",
                     "orig": "license",
                     "type": "`$STRING`",
-                    "kind": "query"
+                    "kind": "query",
+                    "field": true
                   },
                   {
                     "name": "license_type",
@@ -1233,7 +1369,8 @@ class Config {
                     "orig": "mature",
                     "type": "`$BOOLEAN`",
                     "kind": "query",
-                    "example": false
+                    "example": false,
+                    "field": true
                   },
                   {
                     "name": "page",
@@ -1265,7 +1402,8 @@ class Config {
                     "name": "source",
                     "orig": "source",
                     "type": "`$STRING`",
-                    "kind": "query"
+                    "kind": "query",
+                    "field": true
                   },
                   {
                     "name": "tag",
@@ -1277,7 +1415,8 @@ class Config {
                     "name": "title",
                     "orig": "title",
                     "type": "`$STRING`",
-                    "kind": "query"
+                    "kind": "query",
+                    "field": true
                   },
                   {
                     "name": "unstable_authority",
@@ -1328,79 +1467,10 @@ class Config {
                   }
                 ]
               },
-              "select": {
-                "exist": [
-                  "aspect_ratio",
-                  "category",
-                  "creator",
-                  "excluded_source",
-                  "extension",
-                  "filter_dead",
-                  "license",
-                  "license_type",
-                  "mature",
-                  "page",
-                  "page_size",
-                  "q",
-                  "size",
-                  "source",
-                  "tag",
-                  "title",
-                  "unstable_authority",
-                  "unstable_authority_boost",
-                  "unstable_collection",
-                  "unstable_include_sensitive_result",
-                  "unstable_sort_by",
-                  "unstable_sort_dir",
-                  "unstable_tag"
-                ]
-              }
-            },
-            {
-              "kind": "http",
-              "method": "GET",
-              "orig": "/v1/images/{identifier}/related/",
-              "segments": [
-                {
-                  "lit": "v1"
-                },
-                {
-                  "lit": "images"
-                },
-                {
-                  "var": "identifier"
-                },
-                {
-                  "lit": "related"
-                }
-              ],
-              "parts": [
-                "v1",
-                "images",
-                "{identifier}",
-                "related"
-              ],
-              "rename": {},
-              "transform": {
-                "req": "`reqdata`",
-                "res": "`body`"
-              },
-              "args": {
-                "params": [
-                  {
-                    "name": "identifier",
-                    "orig": "identifier",
-                    "type": "`$STRING`",
-                    "kind": "param",
-                    "reqd": true
-                  }
-                ]
-              },
-              "select": {
-                "$action": "related",
-                "exist": [
-                  "identifier"
-                ]
+              "select": {},
+              "response": {
+                "kind": "json",
+                "media": "application/json"
               }
             },
             {
@@ -1431,6 +1501,10 @@ class Config {
               "args": {},
               "select": {
                 "$action": "stat"
+              },
+              "response": {
+                "kind": "json",
+                "media": "application/json"
               }
             }
           ]
@@ -1475,7 +1549,8 @@ class Config {
                     "orig": "identifier",
                     "type": "`$STRING`",
                     "kind": "param",
-                    "reqd": true
+                    "reqd": true,
+                    "example": "df2b0e6a-6543-4530-9982-5635b3a9f7da"
                   }
                 ]
               },
@@ -1483,6 +1558,10 @@ class Config {
                 "exist": [
                   "id"
                 ]
+              },
+              "response": {
+                "kind": "json",
+                "media": "application/json"
               }
             },
             {
@@ -1517,7 +1596,8 @@ class Config {
                     "orig": "url",
                     "type": "`$STRING`",
                     "kind": "query",
-                    "reqd": true
+                    "reqd": true,
+                    "field": true
                   }
                 ]
               },
@@ -1526,6 +1606,10 @@ class Config {
                 "exist": [
                   "url"
                 ]
+              },
+              "response": {
+                "kind": "json",
+                "media": "application/json"
               }
             }
           ]
@@ -1592,75 +1676,47 @@ class Config {
                 "res": "`body`"
               },
               "args": {},
-              "select": {}
-            }
-          ]
-        }
-      },
-      "relations": {
-        "ancestors": []
-      }
-    },
-    "o_auth2_key_info": {
-      "fields": [
-        {
-          "name": "rate_limit_model",
-          "title": "Rate Limit Model",
-          "type": "`$STRING`",
-          "req": true,
-          "short": "The type of rate limit applied to your key."
-        },
-        {
-          "name": "requests_this_minute",
-          "title": "Requests This Minute",
-          "type": "`$INTEGER`",
-          "req": true,
-          "short": "The number of requests your key has performed in the last minute."
-        },
-        {
-          "name": "requests_today",
-          "title": "Requests Today",
-          "type": "`$INTEGER`",
-          "req": true,
-          "short": "The number of requests your key has performed in the last day."
-        },
-        {
-          "name": "verified",
-          "title": "Verified",
-          "type": "`$BOOLEAN`",
-          "req": true,
-          "short": "Whether the application has verified the submitted email address."
-        }
-      ],
-      "name": "o_auth2_key_info",
-      "op": {
-        "load": {
-          "input": "data",
-          "name": "load",
-          "points": [
-            {
-              "kind": "http",
-              "method": "GET",
-              "orig": "/v1/rate_limit/",
-              "segments": [
-                {
-                  "lit": "v1"
-                },
-                {
-                  "lit": "rate_limit"
-                }
-              ],
-              "parts": [
-                "v1",
-                "rate_limit"
-              ],
-              "rename": {},
-              "transform": {
-                "req": "`reqdata`",
-                "res": "`body`"
+              "select": {},
+              "body": {
+                "alternatives": [
+                  {
+                    "fields": [
+                      {
+                        "name": "description"
+                      },
+                      {
+                        "name": "email"
+                      },
+                      {
+                        "name": "name"
+                      }
+                    ],
+                    "kind": "multipart",
+                    "media": "multipart/form-data"
+                  },
+                  {
+                    "fields": [
+                      {
+                        "name": "description"
+                      },
+                      {
+                        "name": "email"
+                      },
+                      {
+                        "name": "name"
+                      }
+                    ],
+                    "kind": "form",
+                    "media": "application/x-www-form-urlencoded"
+                  }
+                ],
+                "kind": "json",
+                "media": "application/json"
               },
-              "args": {},
-              "select": {}
+              "response": {
+                "kind": "json",
+                "media": "application/json"
+              }
             }
           ]
         }
@@ -1679,11 +1735,32 @@ class Config {
           "short": "The access token that can be used to authenticate requests."
         },
         {
+          "name": "client_id",
+          "title": "Client Id",
+          "type": "`$STRING`",
+          "req": true,
+          "short": "The unique, public identifier of your application."
+        },
+        {
+          "name": "client_secret",
+          "title": "Client Secret",
+          "type": "`$STRING`",
+          "req": true,
+          "short": "The secret key used to authenticate your application."
+        },
+        {
           "name": "expires_in",
           "title": "Expires In",
           "type": "`$INTEGER`",
           "req": true,
           "short": "The number of seconds until the token expires."
+        },
+        {
+          "name": "grant_type",
+          "title": "Grant Type",
+          "type": "`$STRING`",
+          "req": true,
+          "short": "* `client_credentials` - client_credentials"
         },
         {
           "name": "scope",
@@ -1732,7 +1809,26 @@ class Config {
                 "res": "`body`"
               },
               "args": {},
-              "select": {}
+              "select": {},
+              "body": {
+                "fields": [
+                  {
+                    "name": "client_id"
+                  },
+                  {
+                    "name": "client_secret"
+                  },
+                  {
+                    "name": "grant_type"
+                  }
+                ],
+                "kind": "form",
+                "media": "application/x-www-form-urlencoded"
+              },
+              "response": {
+                "kind": "json",
+                "media": "application/json"
+              }
             }
           ]
         }

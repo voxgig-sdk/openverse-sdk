@@ -35,6 +35,11 @@ main: kit: entity: o_auth2_application: {
       name: "create"
       points: [
         {
+          bf: [
+            "description"
+            "email"
+            "name"
+          ]
           co: {
             id: "POST /v1/auth_tokens/register/"
             source: "openapi3"
@@ -42,6 +47,46 @@ main: kit: entity: o_auth2_application: {
           }
           m: "POST"
           o: "/v1/auth_tokens/register/"
+          rb: {
+            alternatives: [
+              {
+                fields: [
+                  {
+                    name: "description"
+                  }
+                  {
+                    name: "email"
+                  }
+                  {
+                    name: "name"
+                  }
+                ]
+                kind: "multipart"
+                media: "multipart/form-data"
+              }
+              {
+                fields: [
+                  {
+                    name: "description"
+                  }
+                  {
+                    name: "email"
+                  }
+                  {
+                    name: "name"
+                  }
+                ]
+                kind: "form"
+                media: "application/x-www-form-urlencoded"
+              }
+            ]
+            kind: "json"
+            media: "application/json"
+          }
+          rs: {
+            kind: "json"
+            media: "application/json"
+          }
           s: [
             {
               lit: "v1"

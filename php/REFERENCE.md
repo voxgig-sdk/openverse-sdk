@@ -54,10 +54,6 @@ Create a new `ImageEntity` instance. Pass `null` for no initial data.
 
 Create a new `OAuth2ApplicationEntity` instance. Pass `null` for no initial data.
 
-#### `OAuth2KeyInfo($data = null)`
-
-Create a new `OAuth2KeyInfoEntity` instance. Pass `null` for no initial data.
-
 #### `OAuth2Token($data = null)`
 
 Create a new `OAuth2TokenEntity` instance. Pass `null` for no initial data.
@@ -143,31 +139,17 @@ $audio = $client->Audio();
 
 #### `create(array $reqdata, ?array $ctrl = null): mixed`
 
-Create a new entity with the given data. Throws on error.
+Create a new entity with the given data. Returns the created entity and throws on error.
 
 ```php
 $result = $client->Audio()->create([
   "identifier" => null, // string
-  "alt_files" => null, // array
-  "attribution" => null, // string
-  "audio_set" => null, // mixed
-  "detail_url" => null, // string
-  "fields_matched" => null, // array
-  "id" => null, // string
-  "indexed_on" => null, // string
-  "license" => null, // string
-  "license_url" => null, // string
-  "mature" => null, // bool
-  "related_url" => null, // string
-  "tags" => null, // array
-  "thumbnail" => null, // string
-  "waveform" => null, // string
 ]);
 ```
 
 #### `list(?array $reqmatch = null, ?array $ctrl = null): mixed`
 
-List entities matching the given criteria (call with no argument to list all). Returns an array. Throws on error.
+List entities matching the given criteria (call with no argument to list all). Returns an array of entities, one per record, and throws on error.
 
 ```php
 $results = $client->Audio()->list();
@@ -175,7 +157,7 @@ $results = $client->Audio()->list();
 
 #### `load(array $reqmatch, ?array $ctrl = null): mixed`
 
-Load a single entity matching the given criteria. Throws on error.
+Load a single entity matching the given criteria. Returns the entity, whose record `data_get()` reads, and throws on error.
 
 ```php
 $result = $client->Audio()->load(["id" => "audio_id"]);
@@ -250,28 +232,17 @@ $image = $client->Image();
 
 #### `create(array $reqdata, ?array $ctrl = null): mixed`
 
-Create a new entity with the given data. Throws on error.
+Create a new entity with the given data. Returns the created entity and throws on error.
 
 ```php
 $result = $client->Image()->create([
   "identifier" => null, // string
-  "attribution" => null, // string
-  "detail_url" => null, // string
-  "fields_matched" => null, // array
-  "id" => null, // string
-  "indexed_on" => null, // string
-  "license" => null, // string
-  "license_url" => null, // string
-  "mature" => null, // bool
-  "related_url" => null, // string
-  "tags" => null, // array
-  "thumbnail" => null, // string
 ]);
 ```
 
 #### `list(?array $reqmatch = null, ?array $ctrl = null): mixed`
 
-List entities matching the given criteria (call with no argument to list all). Returns an array. Throws on error.
+List entities matching the given criteria (call with no argument to list all). Returns an array of entities, one per record, and throws on error.
 
 ```php
 $results = $client->Image()->list();
@@ -279,7 +250,7 @@ $results = $client->Image()->list();
 
 #### `load(array $reqmatch, ?array $ctrl = null): mixed`
 
-Load a single entity matching the given criteria. Throws on error.
+Load a single entity matching the given criteria. Returns the entity, whose record `data_get()` reads, and throws on error.
 
 ```php
 $result = $client->Image()->load(["id" => "image_id"]);
@@ -333,7 +304,7 @@ $o_auth2_application = $client->OAuth2Application();
 
 #### `create(array $reqdata, ?array $ctrl = null): mixed`
 
-Create a new entity with the given data. Throws on error.
+Create a new entity with the given data. Returns the created entity and throws on error.
 
 ```php
 $result = $client->OAuth2Application()->create([
@@ -373,61 +344,6 @@ Return the entity name.
 
 ---
 
-## OAuth2KeyInfoEntity
-
-```php
-$o_auth2_key_info = $client->OAuth2KeyInfo();
-```
-
-### Fields
-
-| Field | Type | Required | Description |
-| --- | --- | --- | --- |
-| `rate_limit_model` | `string` | Yes | The type of rate limit applied to your key. |
-| `requests_this_minute` | `int` | Yes | The number of requests your key has performed in the last minute. |
-| `requests_today` | `int` | Yes | The number of requests your key has performed in the last day. |
-| `verified` | `bool` | Yes | Whether the application has verified the submitted email address. |
-
-### Operations
-
-#### `load(array $reqmatch, ?array $ctrl = null): mixed`
-
-Load a single entity matching the given criteria. Throws on error.
-
-```php
-$result = $client->OAuth2KeyInfo()->load();
-```
-
-### Common Methods
-
-#### `data_get(): array`
-
-Get the entity data. Returns a copy of the current data.
-
-#### `data_set($data): void`
-
-Set the entity data.
-
-#### `match_get(): array`
-
-Get the entity match criteria.
-
-#### `match_set($match): void`
-
-Set the entity match criteria.
-
-#### `make(): OAuth2KeyInfoEntity`
-
-Create a new `OAuth2KeyInfoEntity` instance with the same client and
-options.
-
-#### `get_name(): string`
-
-Return the entity name.
-
-
----
-
 ## OAuth2TokenEntity
 
 ```php
@@ -439,7 +355,10 @@ $o_auth2_token = $client->OAuth2Token();
 | Field | Type | Required | Description |
 | --- | --- | --- | --- |
 | `access_token` | `string` | Yes | The access token that can be used to authenticate requests. |
+| `client_id` | `string` | Yes | The unique, public identifier of your application. |
+| `client_secret` | `string` | Yes | The secret key used to authenticate your application. |
 | `expires_in` | `int` | Yes | The number of seconds until the token expires. |
+| `grant_type` | `string` | Yes | * `client_credentials` - client_credentials |
 | `scope` | `string` | Yes | The scope of the token. |
 | `token_type` | `string` | Yes | The type of token. |
 
@@ -447,16 +366,21 @@ $o_auth2_token = $client->OAuth2Token();
 
 #### `create(array $reqdata, ?array $ctrl = null): mixed`
 
-Create a new entity with the given data. Throws on error.
+Create a new entity with the given data. Returns the created entity and throws on error.
 
 ```php
 $result = $client->OAuth2Token()->create([
   "access_token" => null, // string
+  "client_id" => null, // string
+  "client_secret" => null, // string
   "expires_in" => null, // int
+  "grant_type" => null, // string
   "scope" => null, // string
   "token_type" => null, // string
 ]);
 ```
+
+Declares a `application/x-www-form-urlencoded` body, which this SDK does not encode yet: it sends the data as JSON.
 
 ### Common Methods
 
@@ -645,6 +569,7 @@ Timeout.
 | Option | Type |
 |---|---|
 | `clearTimer` | function |
+| `now` | function |
 | `setTimer` | function |
 
 These take no default: the feature behaves one way when you supply them and

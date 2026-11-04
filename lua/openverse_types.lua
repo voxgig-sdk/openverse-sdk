@@ -67,35 +67,8 @@
 
 ---@class AudioCreateData
 ---@field identifier string
----@field alt_files table
----@field attribution string
----@field audio_set any
----@field bit_rate? number
----@field category? string
----@field creator? string
----@field creator_url? string
----@field detail_url string
----@field duration? number
----@field fields_matched table
----@field filesize? number
----@field filetype? string
----@field foreign_landing_url? string
----@field genres? table
----@field id string
----@field indexed_on string
----@field license string
----@field license_url string
----@field license_version? string
----@field mature boolean
----@field provider? string
----@field related_url string
----@field sample_rate? number
----@field source? string
----@field tags table
----@field thumbnail string
----@field title? string
----@field url? string
----@field waveform string
+---@field description? any
+---@field reason? any
 
 ---@class Image
 ---@field attribution string
@@ -153,30 +126,8 @@
 
 ---@class ImageCreateData
 ---@field identifier string
----@field attribution string
----@field category? string
----@field creator? string
----@field creator_url? string
----@field detail_url string
----@field fields_matched table
----@field filesize? number
----@field filetype? string
----@field foreign_landing_url? string
----@field height? number
----@field id string
----@field indexed_on string
----@field license string
----@field license_url string
----@field license_version? string
----@field mature boolean
----@field provider? string
----@field related_url string
----@field source? string
----@field tags table
----@field thumbnail string
----@field title? string
----@field url? string
----@field width? number
+---@field description? any
+---@field reason? any
 
 ---@class OAuth2Application
 ---@field description string
@@ -188,27 +139,21 @@
 ---@field email string
 ---@field name string
 
----@class OAuth2KeyInfo
----@field rate_limit_model string
----@field requests_this_minute number
----@field requests_today number
----@field verified boolean
-
----@class OAuth2KeyInfoLoadMatch
----@field rate_limit_model? string
----@field requests_this_minute? number
----@field requests_today? number
----@field verified? boolean
-
 ---@class OAuth2Token
 ---@field access_token string
+---@field client_id string
+---@field client_secret string
 ---@field expires_in number
+---@field grant_type string
 ---@field scope string
 ---@field token_type string
 
 ---@class OAuth2TokenCreateData
 ---@field access_token string
+---@field client_id string
+---@field client_secret string
 ---@field expires_in number
+---@field grant_type string
 ---@field scope string
 ---@field token_type string
 

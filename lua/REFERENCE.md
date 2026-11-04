@@ -53,10 +53,6 @@ Create a new `Image` entity instance. Pass `nil` for no initial data.
 
 Create a new `OAuth2Application` entity instance. Pass `nil` for no initial data.
 
-#### `OAuth2KeyInfo(data)`
-
-Create a new `OAuth2KeyInfo` entity instance. Pass `nil` for no initial data.
-
 #### `OAuth2Token(data)`
 
 Create a new `OAuth2Token` entity instance. Pass `nil` for no initial data.
@@ -141,31 +137,17 @@ local audio = client:Audio(nil)
 
 #### `create(reqdata, ctrl) -> any, err`
 
-Create a new entity with the given data.
+Create a new entity with the given data. Returns the created entity, or `nil` and an error on failure.
 
 ```lua
 local result, err = client:Audio():create({
   identifier = --[[ string ]],
-  alt_files = --[[ table ]],
-  attribution = --[[ string ]],
-  audio_set = --[[ any ]],
-  detail_url = --[[ string ]],
-  fields_matched = --[[ table ]],
-  id = --[[ string ]],
-  indexed_on = --[[ string ]],
-  license = --[[ string ]],
-  license_url = --[[ string ]],
-  mature = --[[ boolean ]],
-  related_url = --[[ string ]],
-  tags = --[[ table ]],
-  thumbnail = --[[ string ]],
-  waveform = --[[ string ]],
 })
 ```
 
 #### `list(reqmatch, ctrl) -> any, err`
 
-List entities matching the given criteria. Returns an array.
+List entities matching the given criteria. Returns an array of entities, one per record, or `nil` and an error on failure.
 
 ```lua
 local results, err = client:Audio():list()
@@ -173,7 +155,7 @@ local results, err = client:Audio():list()
 
 #### `load(reqmatch, ctrl) -> any, err`
 
-Load a single entity matching the given criteria.
+Load a single entity matching the given criteria. Returns the entity, whose record `data_get()` reads, or `nil` and an error on failure.
 
 ```lua
 local result, err = client:Audio():load({ id = "audio_id" })
@@ -248,28 +230,17 @@ local image = client:Image(nil)
 
 #### `create(reqdata, ctrl) -> any, err`
 
-Create a new entity with the given data.
+Create a new entity with the given data. Returns the created entity, or `nil` and an error on failure.
 
 ```lua
 local result, err = client:Image():create({
   identifier = --[[ string ]],
-  attribution = --[[ string ]],
-  detail_url = --[[ string ]],
-  fields_matched = --[[ table ]],
-  id = --[[ string ]],
-  indexed_on = --[[ string ]],
-  license = --[[ string ]],
-  license_url = --[[ string ]],
-  mature = --[[ boolean ]],
-  related_url = --[[ string ]],
-  tags = --[[ table ]],
-  thumbnail = --[[ string ]],
 })
 ```
 
 #### `list(reqmatch, ctrl) -> any, err`
 
-List entities matching the given criteria. Returns an array.
+List entities matching the given criteria. Returns an array of entities, one per record, or `nil` and an error on failure.
 
 ```lua
 local results, err = client:Image():list()
@@ -277,7 +248,7 @@ local results, err = client:Image():list()
 
 #### `load(reqmatch, ctrl) -> any, err`
 
-Load a single entity matching the given criteria.
+Load a single entity matching the given criteria. Returns the entity, whose record `data_get()` reads, or `nil` and an error on failure.
 
 ```lua
 local result, err = client:Image():load({ id = "image_id" })
@@ -331,7 +302,7 @@ local o_auth2_application = client:OAuth2Application(nil)
 
 #### `create(reqdata, ctrl) -> any, err`
 
-Create a new entity with the given data.
+Create a new entity with the given data. Returns the created entity, or `nil` and an error on failure.
 
 ```lua
 local result, err = client:OAuth2Application():create({
@@ -371,61 +342,6 @@ Return the entity name.
 
 ---
 
-## OAuth2KeyInfoEntity
-
-```lua
-local o_auth2_key_info = client:OAuth2KeyInfo(nil)
-```
-
-### Fields
-
-| Field | Type | Required | Description |
-| --- | --- | --- | --- |
-| `rate_limit_model` | `string` | Yes | The type of rate limit applied to your key. |
-| `requests_this_minute` | `number` | Yes | The number of requests your key has performed in the last minute. |
-| `requests_today` | `number` | Yes | The number of requests your key has performed in the last day. |
-| `verified` | `boolean` | Yes | Whether the application has verified the submitted email address. |
-
-### Operations
-
-#### `load(reqmatch, ctrl) -> any, err`
-
-Load a single entity matching the given criteria.
-
-```lua
-local result, err = client:OAuth2KeyInfo():load()
-```
-
-### Common Methods
-
-#### `data_get() -> table`
-
-Get the entity data. Returns a copy of the current data.
-
-#### `data_set(data)`
-
-Set the entity data.
-
-#### `match_get() -> table`
-
-Get the entity match criteria.
-
-#### `match_set(match)`
-
-Set the entity match criteria.
-
-#### `make() -> Entity`
-
-Create a new `OAuth2KeyInfoEntity` instance with the same client and
-options.
-
-#### `get_name() -> string`
-
-Return the entity name.
-
-
----
-
 ## OAuth2TokenEntity
 
 ```lua
@@ -437,7 +353,10 @@ local o_auth2_token = client:OAuth2Token(nil)
 | Field | Type | Required | Description |
 | --- | --- | --- | --- |
 | `access_token` | `string` | Yes | The access token that can be used to authenticate requests. |
+| `client_id` | `string` | Yes | The unique, public identifier of your application. |
+| `client_secret` | `string` | Yes | The secret key used to authenticate your application. |
 | `expires_in` | `number` | Yes | The number of seconds until the token expires. |
+| `grant_type` | `string` | Yes | * `client_credentials` - client_credentials |
 | `scope` | `string` | Yes | The scope of the token. |
 | `token_type` | `string` | Yes | The type of token. |
 
@@ -445,16 +364,21 @@ local o_auth2_token = client:OAuth2Token(nil)
 
 #### `create(reqdata, ctrl) -> any, err`
 
-Create a new entity with the given data.
+Create a new entity with the given data. Returns the created entity, or `nil` and an error on failure.
 
 ```lua
 local result, err = client:OAuth2Token():create({
   access_token = --[[ string ]],
+  client_id = --[[ string ]],
+  client_secret = --[[ string ]],
   expires_in = --[[ number ]],
+  grant_type = --[[ string ]],
   scope = --[[ string ]],
   token_type = --[[ string ]],
 })
 ```
+
+Declares a `application/x-www-form-urlencoded` body, which this SDK does not encode yet: it sends the data as JSON.
 
 ### Common Methods
 
@@ -643,6 +567,7 @@ Timeout.
 | Option | Type |
 |---|---|
 | `clearTimer` | function |
+| `now` | function |
 | `setTimer` | function |
 
 These take no default: the feature behaves one way when you supply them and

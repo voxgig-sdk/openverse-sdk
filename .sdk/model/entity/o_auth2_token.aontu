@@ -12,12 +12,33 @@ main: kit: entity: o_auth2_token: {
       sh: "The access token that can be used to authenticate requests."
       t: "`$STRING`"
     }
+    client_id: {
+      h: "Client Id"
+      n: "client_id"
+      r: true
+      sh: "The unique, public identifier of your application."
+      t: "`$STRING`"
+    }
+    client_secret: {
+      h: "Client Secret"
+      n: "client_secret"
+      r: true
+      sh: "The secret key used to authenticate your application."
+      t: "`$STRING`"
+    }
     expires_in: {
       h: "Expires In"
       n: "expires_in"
       r: true
       sh: "The number of seconds until the token expires."
       t: "`$INTEGER`"
+    }
+    grant_type: {
+      h: "Grant Type"
+      n: "grant_type"
+      r: true
+      sh: "* `client_credentials` - client_credentials"
+      t: "`$STRING`"
     }
     scope: {
       h: "Scope"
@@ -48,6 +69,25 @@ main: kit: entity: o_auth2_token: {
           }
           m: "POST"
           o: "/v1/auth_tokens/token/"
+          rb: {
+            fields: [
+              {
+                name: "client_id"
+              }
+              {
+                name: "client_secret"
+              }
+              {
+                name: "grant_type"
+              }
+            ]
+            kind: "form"
+            media: "application/x-www-form-urlencoded"
+          }
+          rs: {
+            kind: "json"
+            media: "application/json"
+          }
           s: [
             {
               lit: "v1"

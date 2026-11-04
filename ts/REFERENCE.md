@@ -85,18 +85,6 @@ Create a new `OAuth2Application` entity instance.
 
 **Returns:** `OAuth2ApplicationEntity` instance.
 
-#### `OAuth2KeyInfo(data?: object)`
-
-Create a new `OAuth2KeyInfo` entity instance.
-
-**Parameters:**
-
-| Name | Type | Description |
-| --- | --- | --- |
-| `data` | `object` | Initial entity data. |
-
-**Returns:** `OAuth2KeyInfoEntity` instance.
-
 #### `OAuth2Token(data?: object)`
 
 Create a new `OAuth2Token` entity instance.
@@ -136,8 +124,10 @@ Make a direct HTTP request to any API endpoint.
 | `fetchargs.headers` | `object` | Request headers (merged with defaults). |
 | `fetchargs.body` | `any` | Request body (objects are JSON-serialized). |
 | `fetchargs.ctrl` | `object` | Control options (e.g. `{ explain: true }`). |
+| `fetchargs.ctrl.signal` | `AbortSignal` | Aborts the request in flight: `ok` is then `false` and `err.code` is `request_aborted`. |
 
-**Returns:** `Promise<{ ok, status, headers, data } | Error>`
+**Returns:** `Promise<{ ok, status, headers, data }>`. On a failure
+`ok` is `false` and `err` holds the error.
 
 #### `prepare(fetchargs?: object)`
 
@@ -151,6 +141,15 @@ same parameters as `direct()`.
 Alias for `OpenverseSDK.test()`.
 
 **Returns:** `OpenverseSDK` instance in test mode.
+
+#### Cancelling a call
+
+Every entity operation takes an optional `ctrl` object after its match or
+data, and an `AbortSignal` in `ctrl.signal` cancels the request in flight.
+The operation then rejects with an error whose `code` is
+`request_aborted` and whose `cause` is the signal's reason. A request
+whose signal has already aborted is not sent. `stream()` takes the signal
+as `callopts.signal`, and ends when it aborts.
 
 
 ---
@@ -223,31 +222,17 @@ const result = await client.Audio().create({
 
 #### `create(data: object, ctrl?: object)`
 
-Create a new entity with the given data.
+Create a new entity with the given data. Resolves to the created entity.
 
 ```ts
 const result = await client.Audio().create({
   identifier: 'example_identifier',
-  alt_files: [],
-  attribution: 'example_attribution',
-  audio_set: 'example_audio_set',
-  detail_url: 'example_detail_url',
-  fields_matched: [],
-  id: 'example_id',
-  indexed_on: 'example_indexed_on',
-  license: 'example_license',
-  license_url: 'example_license_url',
-  mature: true,
-  related_url: 'example_related_url',
-  tags: [],
-  thumbnail: 'example_thumbnail',
-  waveform: 'example_waveform',
 })
 ```
 
 #### `list(match: object, ctrl?: object)`
 
-List entities matching the given criteria. Returns an array.
+List entities matching the given criteria. Resolves to an array of entities, one per record.
 
 ```ts
 const results = await client.Audio().list()
@@ -255,7 +240,7 @@ const results = await client.Audio().list()
 
 #### `load(match: object, ctrl?: object)`
 
-Load a single entity matching the given criteria.
+Load a single entity matching the given criteria. Resolves to the entity, whose record `data()` reads.
 
 ```ts
 const result = await client.Audio().load({ id: 'audio_id' })
@@ -351,28 +336,17 @@ const result = await client.Image().create({
 
 #### `create(data: object, ctrl?: object)`
 
-Create a new entity with the given data.
+Create a new entity with the given data. Resolves to the created entity.
 
 ```ts
 const result = await client.Image().create({
   identifier: 'example_identifier',
-  attribution: 'example_attribution',
-  detail_url: 'example_detail_url',
-  fields_matched: [],
-  id: 'example_id',
-  indexed_on: 'example_indexed_on',
-  license: 'example_license',
-  license_url: 'example_license_url',
-  mature: true,
-  related_url: 'example_related_url',
-  tags: [],
-  thumbnail: 'example_thumbnail',
 })
 ```
 
 #### `list(match: object, ctrl?: object)`
 
-List entities matching the given criteria. Returns an array.
+List entities matching the given criteria. Resolves to an array of entities, one per record.
 
 ```ts
 const results = await client.Image().list()
@@ -380,7 +354,7 @@ const results = await client.Image().list()
 
 #### `load(match: object, ctrl?: object)`
 
-Load a single entity matching the given criteria.
+Load a single entity matching the given criteria. Resolves to the entity, whose record `data()` reads.
 
 ```ts
 const result = await client.Image().load({ id: 'image_id' })
@@ -432,7 +406,7 @@ const o_auth2_application = client.OAuth2Application()
 
 #### `create(data: object, ctrl?: object)`
 
-Create a new entity with the given data.
+Create a new entity with the given data. Resolves to the created entity.
 
 ```ts
 const result = await client.OAuth2Application().create({
@@ -470,59 +444,6 @@ Return a copy of the entity options.
 
 ---
 
-## OAuth2KeyInfoEntity
-
-```ts
-const o_auth2_key_info = client.OAuth2KeyInfo()
-```
-
-### Fields
-
-| Field | Type | Required | Description |
-| --- | --- | --- | --- |
-| `rate_limit_model` | `string` | Yes | The type of rate limit applied to your key. |
-| `requests_this_minute` | `number` | Yes | The number of requests your key has performed in the last minute. |
-| `requests_today` | `number` | Yes | The number of requests your key has performed in the last day. |
-| `verified` | `boolean` | Yes | Whether the application has verified the submitted email address. |
-
-### Operations
-
-#### `load(match: object, ctrl?: object)`
-
-Load a single entity matching the given criteria.
-
-```ts
-const result = await client.OAuth2KeyInfo().load()
-```
-
-### Common Methods
-
-#### `data(data?: object)`
-
-Get or set the entity data. When called with data, sets the entity's
-internal data and returns the current data. When called without
-arguments, returns a copy of the current data.
-
-#### `match(match?: object)`
-
-Get or set the entity match criteria. Works the same as `data()`.
-
-#### `make()`
-
-Create a new `OAuth2KeyInfoEntity` instance with the same client and
-options.
-
-#### `client()`
-
-Return the parent `OpenverseSDK` instance.
-
-#### `entopts()`
-
-Return a copy of the entity options.
-
-
----
-
 ## OAuth2TokenEntity
 
 ```ts
@@ -534,7 +455,10 @@ const o_auth2_token = client.OAuth2Token()
 | Field | Type | Required | Description |
 | --- | --- | --- | --- |
 | `access_token` | `string` | Yes | The access token that can be used to authenticate requests. |
+| `client_id` | `string` | Yes | The unique, public identifier of your application. |
+| `client_secret` | `string` | Yes | The secret key used to authenticate your application. |
 | `expires_in` | `number` | Yes | The number of seconds until the token expires. |
+| `grant_type` | `string` | Yes | * `client_credentials` - client_credentials |
 | `scope` | `string` | Yes | The scope of the token. |
 | `token_type` | `string` | Yes | The type of token. |
 
@@ -542,16 +466,21 @@ const o_auth2_token = client.OAuth2Token()
 
 #### `create(data: object, ctrl?: object)`
 
-Create a new entity with the given data.
+Create a new entity with the given data. Resolves to the created entity.
 
 ```ts
 const result = await client.OAuth2Token().create({
   access_token: 'example_access_token',
+  client_id: 'example_client_id',
+  client_secret: 'example_client_secret',
   expires_in: 1,
+  grant_type: 'example_grant_type',
   scope: 'example_scope',
   token_type: 'example_token_type',
 })
 ```
+
+Declares a `application/x-www-form-urlencoded` body, which this SDK does not encode yet: it sends the data as JSON.
 
 ### Common Methods
 
@@ -738,6 +667,7 @@ Timeout.
 | Option | Type |
 |---|---|
 | `clearTimer` | function |
+| `now` | function |
 | `setTimer` | function |
 
 These take no default: the feature behaves one way when you supply them and

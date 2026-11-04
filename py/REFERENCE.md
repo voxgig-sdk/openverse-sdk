@@ -54,10 +54,6 @@ Create a new `ImageEntity` instance. Pass `None` for no initial data.
 
 Create a new `OAuth2ApplicationEntity` instance. Pass `None` for no initial data.
 
-#### `OAuth2KeyInfo(data=None)`
-
-Create a new `OAuth2KeyInfoEntity` instance. Pass `None` for no initial data.
-
 #### `OAuth2Token(data=None)`
 
 Create a new `OAuth2TokenEntity` instance. Pass `None` for no initial data.
@@ -136,43 +132,29 @@ audio = client.Audio()
 
 ### Operations
 
-#### `create(reqdata, ctrl=None) -> dict`
+#### `create(reqdata, ctrl=None) -> AudioEntity`
 
-Create a new entity with the given data. Returns the created entity data and raises on error.
+Create a new entity with the given data. Returns the created entity and raises on error.
 
 ```python
 result = client.Audio().create({
     "identifier": "example_identifier",  # str
-    "alt_files": [],  # list
-    "attribution": "example_attribution",  # str
-    "audio_set": "example_audio_set",  # Any
-    "detail_url": "example_detail_url",  # str
-    "fields_matched": [],  # list
-    "id": "example_id",  # str
-    "indexed_on": "example_indexed_on",  # str
-    "license": "example_license",  # str
-    "license_url": "example_license_url",  # str
-    "mature": True,  # bool
-    "related_url": "example_related_url",  # str
-    "tags": [],  # list
-    "thumbnail": "example_thumbnail",  # str
-    "waveform": "example_waveform",  # str
 })
 ```
 
-#### `list(reqmatch=None, ctrl=None) -> list`
+#### `list(reqmatch=None, ctrl=None) -> list[AudioEntity]`
 
-List entities matching the given criteria. The match is optional — call `list()` with no argument to list all records. Returns a list and raises on error.
+List entities matching the given criteria. The match is optional — call `list()` with no argument to list all records. Returns a list of entities, one per record, and raises on error.
 
 ```python
 results = client.Audio().list()
 for audio in results:
-    print(audio)
+    print(audio.data_get())
 ```
 
-#### `load(reqmatch, ctrl=None) -> dict`
+#### `load(reqmatch, ctrl=None) -> AudioEntity`
 
-Load a single entity matching the given criteria. Returns the entity data and raises on error.
+Load a single entity matching the given criteria. Returns the entity, whose record `data_get()` reads, and raises on error.
 
 ```python
 result = client.Audio().load({"id": "audio_id"})
@@ -244,40 +226,29 @@ image = client.Image()
 
 ### Operations
 
-#### `create(reqdata, ctrl=None) -> dict`
+#### `create(reqdata, ctrl=None) -> ImageEntity`
 
-Create a new entity with the given data. Returns the created entity data and raises on error.
+Create a new entity with the given data. Returns the created entity and raises on error.
 
 ```python
 result = client.Image().create({
     "identifier": "example_identifier",  # str
-    "attribution": "example_attribution",  # str
-    "detail_url": "example_detail_url",  # str
-    "fields_matched": [],  # list
-    "id": "example_id",  # str
-    "indexed_on": "example_indexed_on",  # str
-    "license": "example_license",  # str
-    "license_url": "example_license_url",  # str
-    "mature": True,  # bool
-    "related_url": "example_related_url",  # str
-    "tags": [],  # list
-    "thumbnail": "example_thumbnail",  # str
 })
 ```
 
-#### `list(reqmatch=None, ctrl=None) -> list`
+#### `list(reqmatch=None, ctrl=None) -> list[ImageEntity]`
 
-List entities matching the given criteria. The match is optional — call `list()` with no argument to list all records. Returns a list and raises on error.
+List entities matching the given criteria. The match is optional — call `list()` with no argument to list all records. Returns a list of entities, one per record, and raises on error.
 
 ```python
 results = client.Image().list()
 for image in results:
-    print(image)
+    print(image.data_get())
 ```
 
-#### `load(reqmatch, ctrl=None) -> dict`
+#### `load(reqmatch, ctrl=None) -> ImageEntity`
 
-Load a single entity matching the given criteria. Returns the entity data and raises on error.
+Load a single entity matching the given criteria. Returns the entity, whose record `data_get()` reads, and raises on error.
 
 ```python
 result = client.Image().load({"id": "image_id"})
@@ -328,9 +299,9 @@ o_auth2_application = client.OAuth2Application()
 
 ### Operations
 
-#### `create(reqdata, ctrl=None) -> dict`
+#### `create(reqdata, ctrl=None) -> OAuth2ApplicationEntity`
 
-Create a new entity with the given data. Returns the created entity data and raises on error.
+Create a new entity with the given data. Returns the created entity and raises on error.
 
 ```python
 result = client.OAuth2Application().create({
@@ -369,60 +340,6 @@ Return the entity name.
 
 ---
 
-## OAuth2KeyInfoEntity
-
-```python
-o_auth2_key_info = client.OAuth2KeyInfo()
-```
-
-### Fields
-
-| Field | Type | Required | Description |
-| --- | --- | --- | --- |
-| `rate_limit_model` | `str` | Yes | The type of rate limit applied to your key. |
-| `requests_this_minute` | `int` | Yes | The number of requests your key has performed in the last minute. |
-| `requests_today` | `int` | Yes | The number of requests your key has performed in the last day. |
-| `verified` | `bool` | Yes | Whether the application has verified the submitted email address. |
-
-### Operations
-
-#### `load(reqmatch, ctrl=None) -> dict`
-
-Load a single entity matching the given criteria. Returns the entity data and raises on error.
-
-```python
-result = client.OAuth2KeyInfo().load()
-```
-
-### Common Methods
-
-#### `data_get() -> dict`
-
-Get the entity data.
-
-#### `data_set(data)`
-
-Set the entity data.
-
-#### `match_get() -> dict`
-
-Get the entity match criteria.
-
-#### `match_set(match)`
-
-Set the entity match criteria.
-
-#### `make() -> Entity`
-
-Create a new `OAuth2KeyInfoEntity` instance with the same options.
-
-#### `get_name() -> str`
-
-Return the entity name.
-
-
----
-
 ## OAuth2TokenEntity
 
 ```python
@@ -434,24 +351,32 @@ o_auth2_token = client.OAuth2Token()
 | Field | Type | Required | Description |
 | --- | --- | --- | --- |
 | `access_token` | `str` | Yes | The access token that can be used to authenticate requests. |
+| `client_id` | `str` | Yes | The unique, public identifier of your application. |
+| `client_secret` | `str` | Yes | The secret key used to authenticate your application. |
 | `expires_in` | `int` | Yes | The number of seconds until the token expires. |
+| `grant_type` | `str` | Yes | * `client_credentials` - client_credentials |
 | `scope` | `str` | Yes | The scope of the token. |
 | `token_type` | `str` | Yes | The type of token. |
 
 ### Operations
 
-#### `create(reqdata, ctrl=None) -> dict`
+#### `create(reqdata, ctrl=None) -> OAuth2TokenEntity`
 
-Create a new entity with the given data. Returns the created entity data and raises on error.
+Create a new entity with the given data. Returns the created entity and raises on error.
 
 ```python
 result = client.OAuth2Token().create({
     "access_token": "example_access_token",  # str
+    "client_id": "example_client_id",  # str
+    "client_secret": "example_client_secret",  # str
     "expires_in": 1,  # int
+    "grant_type": "example_grant_type",  # str
     "scope": "example_scope",  # str
     "token_type": "example_token_type",  # str
 })
 ```
+
+Declares a `application/x-www-form-urlencoded` body, which this SDK does not encode yet: it sends the data as JSON.
 
 ### Common Methods
 
@@ -639,6 +564,7 @@ Timeout.
 | Option | Type |
 |---|---|
 | `clearTimer` | function |
+| `now` | function |
 | `setTimer` | function |
 
 These take no default: the feature behaves one way when you supply them and

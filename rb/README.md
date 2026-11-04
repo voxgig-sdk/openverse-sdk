@@ -12,7 +12,7 @@ The SDK exposes the API as capitalised, semantic **Entities** — for example `c
 
 ## Install
 This package is not yet published to RubyGems. Install it from the
-GitHub release tag (`rb/vX.Y.Z`, see [Releases](https://github.com/voxgig-sdk/openverse-sdk/releases)), or
+GitHub release tag (`rb/vX.Y.Z`, see [Tags](https://github.com/voxgig-sdk/openverse-sdk/tags)), or
 from a clone:
 
 ```bash
@@ -45,10 +45,11 @@ client = OpenverseSDK.new({
 
 ```ruby
 begin
-  # list returns an Array of Audio records — iterate directly.
+  # list returns an Array of Audio entities, one per record; data_get reads the record.
   audios = client.Audio.list
   audios.each do |item|
-    puts "#{item["id"]} #{item["alt_files"]}"
+    record = item.data_get
+    puts "#{record["id"]} #{record["alt_files"]}"
   end
 rescue => err
   warn "list failed: #{err}"
@@ -61,7 +62,7 @@ end
 begin
   # load returns the ENTITY — call data_get for the Audio record (raises on error).
   audio = client.Audio.load({ "id" => "example_id" })
-  puts audio
+  puts audio.data_get
 rescue => err
   warn "load failed: #{err}"
 end
@@ -71,7 +72,7 @@ end
 
 ```ruby
 # create returns the ENTITY — call data_get for the created Audio record.
-created = client.Audio.create({ "identifier" => "example_identifier", "alt_files" => [], "attribution" => "example_attribution", "audio_set" => "example_audio_set", "detail_url" => "example_detail_url", "fields_matched" => [], "id" => "example_id", "indexed_on" => "example_indexed_on", "license" => "example_license", "license_url" => "example_license_url", "mature" => true, "related_url" => "example_related_url", "tags" => [], "thumbnail" => "example_thumbnail", "waveform" => "example_waveform" })
+created = client.Audio.create({ "identifier" => "example_identifier" })
 
 ```
 
@@ -82,7 +83,7 @@ Entity operations raise on failure, so rescue them:
 
 ```ruby
 begin
-  images = client.Image.list()
+  audios = client.Audio.list()
 rescue => err
   warn "list failed: #{err}"
 end
@@ -150,13 +151,13 @@ data via the `entity` option so offline calls resolve without a live server:
 
 ```ruby
 client = OpenverseSDK.test({
-  "entity" => { "image" => { "test01" => { "id" => "test01" } } },
+  "entity" => { "audio" => { "test01" => { "id" => "test01" } } },
 })
 
-# Entity ops return the ENTITY (raises on error);
-# call data_get for the mock record.
-image = client.Image.list()
-puts image
+# list returns an Array of Audio entities, one per mock record (raises on
+# error); data_get reads each record.
+audios = client.Audio.list()
+audios.each { |item| puts item.data_get }
 ```
 
 ### Use a custom fetch function
@@ -237,7 +238,6 @@ Creates a test-mode client with mock transport. Both arguments may be `nil`.
 | `Audio` | `(data) -> AudioEntity` | Create an Audio entity instance. |
 | `Image` | `(data) -> ImageEntity` | Create an Image entity instance. |
 | `OAuth2Application` | `(data) -> OAuth2ApplicationEntity` | Create an OAuth2Application entity instance. |
-| `OAuth2KeyInfo` | `(data) -> OAuth2KeyInfoEntity` | Create an OAuth2KeyInfo entity instance. |
 | `OAuth2Token` | `(data) -> OAuth2TokenEntity` | Create an OAuth2Token entity instance. |
 
 ### Entity interface
@@ -246,9 +246,9 @@ All entities share the same interface.
 
 | Method | Signature | Description |
 | --- | --- | --- |
-| `load` | `(reqmatch, ctrl) -> any` | Load a single entity by match criteria. Raises on error. |
-| `list` | `(reqmatch = nil, ctrl) -> Array` | List entities matching the criteria (call with no argument to list all). Raises on error. |
-| `create` | `(reqdata, ctrl) -> any` | Create a new entity. Raises on error. |
+| `load` | `(reqmatch, ctrl) -> any` | Load a single entity by match criteria, and return it. Raises on error. |
+| `list` | `(reqmatch = nil, ctrl) -> Array` | List entities matching the criteria (call with no argument to list all), one per record. Raises on error. |
+| `create` | `(reqdata, ctrl) -> any` | Create a new entity, and return it. Raises on error. |
 | `data_get` | `() -> Hash` | Get entity data. |
 | `data_set` | `(data)` | Set entity data. |
 | `match_get` | `() -> Hash` | Get entity match criteria. |
@@ -258,9 +258,10 @@ All entities share the same interface.
 
 ### Result shape
 
-Entity operations return the result data directly. On failure they
-raise a `OpenverseError` (a `StandardError` subclass), so wrap
-calls in `begin`/`rescue` where you need to handle errors.
+Entity operations return the entity, and `list` an `Array` of entities, one
+per record; an entity's `data_get` reads its record. On failure they raise a
+`OpenverseError` (a `StandardError` subclass), so wrap calls in
+`begin`/`rescue` where you need to handle errors.
 
 The `direct` escape hatch is the exception: it never raises and instead
 returns a result `Hash` with these keys:
@@ -358,25 +359,15 @@ Operations: Create.
 
 API path: `/v1/auth_tokens/register/`
 
-#### OAuth2KeyInfo
-
-| Field | Description |
-| --- | --- |
-| `rate_limit_model` | The type of rate limit applied to your key. |
-| `requests_this_minute` | The number of requests your key has performed in the last minute. |
-| `requests_today` | The number of requests your key has performed in the last day. |
-| `verified` | Whether the application has verified the submitted email address. |
-
-Operations: Load.
-
-API path: `/v1/rate_limit/`
-
 #### OAuth2Token
 
 | Field | Description |
 | --- | --- |
 | `access_token` | The access token that can be used to authenticate requests. |
+| `client_id` | The unique, public identifier of your application. |
+| `client_secret` | The secret key used to authenticate your application. |
 | `expires_in` | The number of seconds until the token expires. |
+| `grant_type` | * `client_credentials` - client_credentials |
 | `scope` | The scope of the token. |
 | `token_type` | The type of token. |
 
@@ -445,8 +436,9 @@ audio = client.Audio.load({ "id" => "audio_id" })
 #### Example: List
 
 ```ruby
-# list returns an Array of Audio records (raises on error).
+# list returns an Array of Audio entities, one per record (raises on error).
 audios = client.Audio.list
+audios.each { |item| puts item.data_get }
 ```
 
 #### Example: Create
@@ -454,20 +446,6 @@ audios = client.Audio.list
 ```ruby
 audio = client.Audio.create({
   "identifier" => "example_identifier", # String
-  "alt_files" => [], # Array
-  "attribution" => "example_attribution", # String
-  "audio_set" => "example_audio_set", # Object
-  "detail_url" => "example_detail_url", # String
-  "fields_matched" => [], # Array
-  "id" => "example_id", # String
-  "indexed_on" => "example_indexed_on", # String
-  "license" => "example_license", # String
-  "license_url" => "example_license_url", # String
-  "mature" => true, # Boolean
-  "related_url" => "example_related_url", # String
-  "tags" => [], # Array
-  "thumbnail" => "example_thumbnail", # String
-  "waveform" => "example_waveform", # String
 })
 ```
 
@@ -523,8 +501,9 @@ image = client.Image.load({ "id" => "image_id" })
 #### Example: List
 
 ```ruby
-# list returns an Array of Image records (raises on error).
+# list returns an Array of Image entities, one per record (raises on error).
 images = client.Image.list
+images.each { |item| puts item.data_get }
 ```
 
 #### Example: Create
@@ -532,17 +511,6 @@ images = client.Image.list
 ```ruby
 image = client.Image.create({
   "identifier" => "example_identifier", # String
-  "attribution" => "example_attribution", # String
-  "detail_url" => "example_detail_url", # String
-  "fields_matched" => [], # Array
-  "id" => "example_id", # String
-  "indexed_on" => "example_indexed_on", # String
-  "license" => "example_license", # String
-  "license_url" => "example_license_url", # String
-  "mature" => true, # Boolean
-  "related_url" => "example_related_url", # String
-  "tags" => [], # Array
-  "thumbnail" => "example_thumbnail", # String
 })
 ```
 
@@ -576,33 +544,6 @@ o_auth2_application = client.OAuth2Application.create({
 ```
 
 
-### OAuth2KeyInfo
-
-Create an instance: `o_auth2_key_info = client.OAuth2KeyInfo`
-
-#### Operations
-
-| Method | Description |
-| --- | --- |
-| `load(match)` | Load a single entity by match criteria. |
-
-#### Fields
-
-| Field | Type | Description |
-| --- | --- | --- |
-| `rate_limit_model` | `String` | The type of rate limit applied to your key. |
-| `requests_this_minute` | `Integer` | The number of requests your key has performed in the last minute. |
-| `requests_today` | `Integer` | The number of requests your key has performed in the last day. |
-| `verified` | `Boolean` | Whether the application has verified the submitted email address. |
-
-#### Example: Load
-
-```ruby
-# load returns the ENTITY — call data_get for the OAuth2KeyInfo record (raises on error).
-o_auth2_key_info = client.OAuth2KeyInfo.load()
-```
-
-
 ### OAuth2Token
 
 Create an instance: `o_auth2_token = client.OAuth2Token`
@@ -618,7 +559,10 @@ Create an instance: `o_auth2_token = client.OAuth2Token`
 | Field | Type | Description |
 | --- | --- | --- |
 | `access_token` | `String` | The access token that can be used to authenticate requests. |
+| `client_id` | `String` | The unique, public identifier of your application. |
+| `client_secret` | `String` | The secret key used to authenticate your application. |
 | `expires_in` | `Integer` | The number of seconds until the token expires. |
+| `grant_type` | `String` | * `client_credentials` - client_credentials |
 | `scope` | `String` | The scope of the token. |
 | `token_type` | `String` | The type of token. |
 
@@ -627,7 +571,10 @@ Create an instance: `o_auth2_token = client.OAuth2Token`
 ```ruby
 o_auth2_token = client.OAuth2Token.create({
   "access_token" => "example_access_token", # String
+  "client_id" => "example_client_id", # String
+  "client_secret" => "example_client_secret", # String
   "expires_in" => 1, # Integer
+  "grant_type" => "example_grant_type", # String
   "scope" => "example_scope", # String
   "token_type" => "example_token_type", # String
 })
@@ -795,11 +742,11 @@ Entity instances are stateful. After a successful `list`, the entity
 stores the returned data and match criteria internally.
 
 ```ruby
-image = client.Image
-image.list()
+audio = client.Audio
+audio.list()
 
-# image.data_get now returns the image data from the last list
-# image.match_get returns the last match criteria
+# audio.data_get now returns the audio data from the last list
+# audio.match_get returns the last match criteria
 ```
 
 Call `make` to create a fresh instance with the same configuration

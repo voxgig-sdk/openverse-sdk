@@ -71,6 +71,7 @@ func MakeConfig() map[string]any {
 				},
 				"optspec": map[string]any{
 					"clearTimer": "`$FUNCTION`",
+					"now": "`$FUNCTION`",
 					"setTimer": "`$FUNCTION`",
 				},
 				"strict": false,
@@ -89,7 +90,6 @@ func MakeConfig() map[string]any {
 				"audio": map[string]any{},
 				"image": map[string]any{},
 				"o_auth2_application": map[string]any{},
-				"o_auth2_key_info": map[string]any{},
 				"o_auth2_token": map[string]any{},
 			},
 		},
@@ -345,6 +345,7 @@ func MakeConfig() map[string]any {
 											"type": "`$STRING`",
 											"kind": "param",
 											"reqd": true,
+											"example": "0e2335ff-d7fe-41d2-976b-4f3207392955",
 										},
 									},
 								},
@@ -354,6 +355,46 @@ func MakeConfig() map[string]any {
 										"identifier",
 									},
 								},
+								"body": map[string]any{
+									"alternatives": []any{
+										map[string]any{
+											"fields": []any{
+												map[string]any{
+													"name": "description",
+												},
+												map[string]any{
+													"name": "identifier",
+												},
+												map[string]any{
+													"name": "reason",
+												},
+											},
+											"kind": "multipart",
+											"media": "multipart/form-data",
+										},
+										map[string]any{
+											"fields": []any{
+												map[string]any{
+													"name": "description",
+												},
+												map[string]any{
+													"name": "identifier",
+												},
+												map[string]any{
+													"name": "reason",
+												},
+											},
+											"kind": "form",
+											"media": "application/x-www-form-urlencoded",
+										},
+									},
+									"kind": "json",
+									"media": "application/json",
+								},
+								"response": map[string]any{
+									"kind": "json",
+									"media": "application/json",
+								},
 							},
 						},
 					},
@@ -361,6 +402,110 @@ func MakeConfig() map[string]any {
 						"input": "data",
 						"name": "list",
 						"points": []any{
+							map[string]any{
+								"kind": "http",
+								"method": "GET",
+								"orig": "/v1/audio/{identifier}/related/",
+								"segments": []any{
+									map[string]any{
+										"lit": "v1",
+									},
+									map[string]any{
+										"lit": "audio",
+									},
+									map[string]any{
+										"var": "identifier",
+									},
+									map[string]any{
+										"lit": "related",
+									},
+								},
+								"parts": []any{
+									"v1",
+									"audio",
+									"{identifier}",
+									"related",
+								},
+								"rename": map[string]any{},
+								"transform": map[string]any{
+									"req": "`reqdata`",
+									"res": "`body`",
+								},
+								"args": map[string]any{
+									"params": []any{
+										map[string]any{
+											"name": "identifier",
+											"orig": "identifier",
+											"type": "`$STRING`",
+											"kind": "param",
+											"reqd": true,
+											"example": "0e2335ff-d7fe-41d2-976b-4f3207392955",
+										},
+									},
+								},
+								"select": map[string]any{
+									"$action": "related",
+									"exist": []any{
+										"identifier",
+									},
+								},
+								"response": map[string]any{
+									"kind": "json",
+									"media": "application/json",
+								},
+							},
+							map[string]any{
+								"kind": "http",
+								"method": "GET",
+								"orig": "/v1/audio/{identifier}/waveform/",
+								"segments": []any{
+									map[string]any{
+										"lit": "v1",
+									},
+									map[string]any{
+										"lit": "audio",
+									},
+									map[string]any{
+										"var": "identifier",
+									},
+									map[string]any{
+										"lit": "waveform",
+									},
+								},
+								"parts": []any{
+									"v1",
+									"audio",
+									"{identifier}",
+									"waveform",
+								},
+								"rename": map[string]any{},
+								"transform": map[string]any{
+									"req": "`reqdata`",
+									"res": "`body.points`",
+								},
+								"args": map[string]any{
+									"params": []any{
+										map[string]any{
+											"name": "identifier",
+											"orig": "identifier",
+											"type": "`$STRING`",
+											"kind": "param",
+											"reqd": true,
+											"example": "0e2335ff-d7fe-41d2-976b-4f3207392955",
+										},
+									},
+								},
+								"select": map[string]any{
+									"$action": "waveform",
+									"exist": []any{
+										"identifier",
+									},
+								},
+								"response": map[string]any{
+									"kind": "json",
+									"media": "application/json",
+								},
+							},
 							map[string]any{
 								"kind": "http",
 								"method": "GET",
@@ -389,12 +534,14 @@ func MakeConfig() map[string]any {
 											"orig": "category",
 											"type": "`$STRING`",
 											"kind": "query",
+											"field": true,
 										},
 										map[string]any{
 											"name": "creator",
 											"orig": "creator",
 											"type": "`$STRING`",
 											"kind": "query",
+											"field": true,
 										},
 										map[string]any{
 											"name": "excluded_source",
@@ -426,6 +573,7 @@ func MakeConfig() map[string]any {
 											"orig": "license",
 											"type": "`$STRING`",
 											"kind": "query",
+											"field": true,
 										},
 										map[string]any{
 											"name": "license_type",
@@ -439,6 +587,7 @@ func MakeConfig() map[string]any {
 											"type": "`$BOOLEAN`",
 											"kind": "query",
 											"example": false,
+											"field": true,
 										},
 										map[string]any{
 											"name": "page",
@@ -472,6 +621,7 @@ func MakeConfig() map[string]any {
 											"orig": "source",
 											"type": "`$STRING`",
 											"kind": "query",
+											"field": true,
 										},
 										map[string]any{
 											"name": "tag",
@@ -484,6 +634,7 @@ func MakeConfig() map[string]any {
 											"orig": "title",
 											"type": "`$STRING`",
 											"kind": "query",
+											"field": true,
 										},
 										map[string]any{
 											"name": "unstable_authority",
@@ -534,126 +685,10 @@ func MakeConfig() map[string]any {
 										},
 									},
 								},
-								"select": map[string]any{
-									"exist": []any{
-										"category",
-										"creator",
-										"excluded_source",
-										"extension",
-										"filter_dead",
-										"length",
-										"license",
-										"license_type",
-										"mature",
-										"page",
-										"page_size",
-										"peak",
-										"q",
-										"source",
-										"tag",
-										"title",
-										"unstable_authority",
-										"unstable_authority_boost",
-										"unstable_collection",
-										"unstable_include_sensitive_result",
-										"unstable_sort_by",
-										"unstable_sort_dir",
-										"unstable_tag",
-									},
-								},
-							},
-							map[string]any{
-								"kind": "http",
-								"method": "GET",
-								"orig": "/v1/audio/{identifier}/related/",
-								"segments": []any{
-									map[string]any{
-										"lit": "v1",
-									},
-									map[string]any{
-										"lit": "audio",
-									},
-									map[string]any{
-										"var": "identifier",
-									},
-									map[string]any{
-										"lit": "related",
-									},
-								},
-								"parts": []any{
-									"v1",
-									"audio",
-									"{identifier}",
-									"related",
-								},
-								"rename": map[string]any{},
-								"transform": map[string]any{
-									"req": "`reqdata`",
-									"res": "`body`",
-								},
-								"args": map[string]any{
-									"params": []any{
-										map[string]any{
-											"name": "identifier",
-											"orig": "identifier",
-											"type": "`$STRING`",
-											"kind": "param",
-											"reqd": true,
-										},
-									},
-								},
-								"select": map[string]any{
-									"$action": "related",
-									"exist": []any{
-										"identifier",
-									},
-								},
-							},
-							map[string]any{
-								"kind": "http",
-								"method": "GET",
-								"orig": "/v1/audio/{identifier}/waveform/",
-								"segments": []any{
-									map[string]any{
-										"lit": "v1",
-									},
-									map[string]any{
-										"lit": "audio",
-									},
-									map[string]any{
-										"var": "identifier",
-									},
-									map[string]any{
-										"lit": "waveform",
-									},
-								},
-								"parts": []any{
-									"v1",
-									"audio",
-									"{identifier}",
-									"waveform",
-								},
-								"rename": map[string]any{},
-								"transform": map[string]any{
-									"req": "`reqdata`",
-									"res": "`body.points`",
-								},
-								"args": map[string]any{
-									"params": []any{
-										map[string]any{
-											"name": "identifier",
-											"orig": "identifier",
-											"type": "`$STRING`",
-											"kind": "param",
-											"reqd": true,
-										},
-									},
-								},
-								"select": map[string]any{
-									"$action": "waveform",
-									"exist": []any{
-										"identifier",
-									},
+								"select": map[string]any{},
+								"response": map[string]any{
+									"kind": "json",
+									"media": "application/json",
 								},
 							},
 							map[string]any{
@@ -685,6 +720,10 @@ func MakeConfig() map[string]any {
 								"select": map[string]any{
 									"$action": "stat",
 								},
+								"response": map[string]any{
+									"kind": "json",
+									"media": "application/json",
+								},
 							},
 						},
 					},
@@ -692,6 +731,57 @@ func MakeConfig() map[string]any {
 						"input": "data",
 						"name": "load",
 						"points": []any{
+							map[string]any{
+								"kind": "http",
+								"method": "GET",
+								"orig": "/v1/audio/{identifier}/",
+								"segments": []any{
+									map[string]any{
+										"lit": "v1",
+									},
+									map[string]any{
+										"lit": "audio",
+									},
+									map[string]any{
+										"var": "id",
+									},
+								},
+								"parts": []any{
+									"v1",
+									"audio",
+									"{id}",
+								},
+								"rename": map[string]any{
+									"param": map[string]any{
+										"identifier": "id",
+									},
+								},
+								"transform": map[string]any{
+									"req": "`reqdata`",
+									"res": "`body`",
+								},
+								"args": map[string]any{
+									"params": []any{
+										map[string]any{
+											"name": "id",
+											"orig": "identifier",
+											"type": "`$STRING`",
+											"kind": "param",
+											"reqd": true,
+											"example": "0e2335ff-d7fe-41d2-976b-4f3207392955",
+										},
+									},
+								},
+								"select": map[string]any{
+									"exist": []any{
+										"id",
+									},
+								},
+								"response": map[string]any{
+									"kind": "json",
+									"media": "application/json",
+								},
+							},
 							map[string]any{
 								"kind": "http",
 								"method": "GET",
@@ -729,6 +819,7 @@ func MakeConfig() map[string]any {
 											"type": "`$STRING`",
 											"kind": "param",
 											"reqd": true,
+											"example": "0e2335ff-d7fe-41d2-976b-4f3207392955",
 										},
 									},
 									"query": []any{
@@ -750,8 +841,6 @@ func MakeConfig() map[string]any {
 								"select": map[string]any{
 									"$action": "thumb",
 									"exist": []any{
-										"compressed",
-										"full_size",
 										"identifier",
 									},
 								},
@@ -793,6 +882,7 @@ func MakeConfig() map[string]any {
 											"type": "`$STRING`",
 											"kind": "param",
 											"reqd": true,
+											"example": "df2b0e6a-6543-4530-9982-5635b3a9f7da",
 										},
 									},
 									"query": []any{
@@ -813,55 +903,7 @@ func MakeConfig() map[string]any {
 								},
 								"select": map[string]any{
 									"exist": []any{
-										"compressed",
-										"full_size",
 										"identifier",
-									},
-								},
-							},
-							map[string]any{
-								"kind": "http",
-								"method": "GET",
-								"orig": "/v1/audio/{identifier}/",
-								"segments": []any{
-									map[string]any{
-										"lit": "v1",
-									},
-									map[string]any{
-										"lit": "audio",
-									},
-									map[string]any{
-										"var": "id",
-									},
-								},
-								"parts": []any{
-									"v1",
-									"audio",
-									"{id}",
-								},
-								"rename": map[string]any{
-									"param": map[string]any{
-										"identifier": "id",
-									},
-								},
-								"transform": map[string]any{
-									"req": "`reqdata`",
-									"res": "`body`",
-								},
-								"args": map[string]any{
-									"params": []any{
-										map[string]any{
-											"name": "id",
-											"orig": "identifier",
-											"type": "`$STRING`",
-											"kind": "param",
-											"reqd": true,
-										},
-									},
-								},
-								"select": map[string]any{
-									"exist": []any{
-										"id",
 									},
 								},
 							},
@@ -1090,6 +1132,7 @@ func MakeConfig() map[string]any {
 											"type": "`$STRING`",
 											"kind": "param",
 											"reqd": true,
+											"example": "df2b0e6a-6543-4530-9982-5635b3a9f7da",
 										},
 									},
 								},
@@ -1099,6 +1142,46 @@ func MakeConfig() map[string]any {
 										"identifier",
 									},
 								},
+								"body": map[string]any{
+									"alternatives": []any{
+										map[string]any{
+											"fields": []any{
+												map[string]any{
+													"name": "description",
+												},
+												map[string]any{
+													"name": "identifier",
+												},
+												map[string]any{
+													"name": "reason",
+												},
+											},
+											"kind": "multipart",
+											"media": "multipart/form-data",
+										},
+										map[string]any{
+											"fields": []any{
+												map[string]any{
+													"name": "description",
+												},
+												map[string]any{
+													"name": "identifier",
+												},
+												map[string]any{
+													"name": "reason",
+												},
+											},
+											"kind": "form",
+											"media": "application/x-www-form-urlencoded",
+										},
+									},
+									"kind": "json",
+									"media": "application/json",
+								},
+								"response": map[string]any{
+									"kind": "json",
+									"media": "application/json",
+								},
 							},
 						},
 					},
@@ -1106,6 +1189,58 @@ func MakeConfig() map[string]any {
 						"input": "data",
 						"name": "list",
 						"points": []any{
+							map[string]any{
+								"kind": "http",
+								"method": "GET",
+								"orig": "/v1/images/{identifier}/related/",
+								"segments": []any{
+									map[string]any{
+										"lit": "v1",
+									},
+									map[string]any{
+										"lit": "images",
+									},
+									map[string]any{
+										"var": "identifier",
+									},
+									map[string]any{
+										"lit": "related",
+									},
+								},
+								"parts": []any{
+									"v1",
+									"images",
+									"{identifier}",
+									"related",
+								},
+								"rename": map[string]any{},
+								"transform": map[string]any{
+									"req": "`reqdata`",
+									"res": "`body`",
+								},
+								"args": map[string]any{
+									"params": []any{
+										map[string]any{
+											"name": "identifier",
+											"orig": "identifier",
+											"type": "`$STRING`",
+											"kind": "param",
+											"reqd": true,
+											"example": "df2b0e6a-6543-4530-9982-5635b3a9f7da",
+										},
+									},
+								},
+								"select": map[string]any{
+									"$action": "related",
+									"exist": []any{
+										"identifier",
+									},
+								},
+								"response": map[string]any{
+									"kind": "json",
+									"media": "application/json",
+								},
+							},
 							map[string]any{
 								"kind": "http",
 								"method": "GET",
@@ -1140,12 +1275,14 @@ func MakeConfig() map[string]any {
 											"orig": "category",
 											"type": "`$STRING`",
 											"kind": "query",
+											"field": true,
 										},
 										map[string]any{
 											"name": "creator",
 											"orig": "creator",
 											"type": "`$STRING`",
 											"kind": "query",
+											"field": true,
 										},
 										map[string]any{
 											"name": "excluded_source",
@@ -1171,6 +1308,7 @@ func MakeConfig() map[string]any {
 											"orig": "license",
 											"type": "`$STRING`",
 											"kind": "query",
+											"field": true,
 										},
 										map[string]any{
 											"name": "license_type",
@@ -1184,6 +1322,7 @@ func MakeConfig() map[string]any {
 											"type": "`$BOOLEAN`",
 											"kind": "query",
 											"example": false,
+											"field": true,
 										},
 										map[string]any{
 											"name": "page",
@@ -1216,6 +1355,7 @@ func MakeConfig() map[string]any {
 											"orig": "source",
 											"type": "`$STRING`",
 											"kind": "query",
+											"field": true,
 										},
 										map[string]any{
 											"name": "tag",
@@ -1228,6 +1368,7 @@ func MakeConfig() map[string]any {
 											"orig": "title",
 											"type": "`$STRING`",
 											"kind": "query",
+											"field": true,
 										},
 										map[string]any{
 											"name": "unstable_authority",
@@ -1278,79 +1419,10 @@ func MakeConfig() map[string]any {
 										},
 									},
 								},
-								"select": map[string]any{
-									"exist": []any{
-										"aspect_ratio",
-										"category",
-										"creator",
-										"excluded_source",
-										"extension",
-										"filter_dead",
-										"license",
-										"license_type",
-										"mature",
-										"page",
-										"page_size",
-										"q",
-										"size",
-										"source",
-										"tag",
-										"title",
-										"unstable_authority",
-										"unstable_authority_boost",
-										"unstable_collection",
-										"unstable_include_sensitive_result",
-										"unstable_sort_by",
-										"unstable_sort_dir",
-										"unstable_tag",
-									},
-								},
-							},
-							map[string]any{
-								"kind": "http",
-								"method": "GET",
-								"orig": "/v1/images/{identifier}/related/",
-								"segments": []any{
-									map[string]any{
-										"lit": "v1",
-									},
-									map[string]any{
-										"lit": "images",
-									},
-									map[string]any{
-										"var": "identifier",
-									},
-									map[string]any{
-										"lit": "related",
-									},
-								},
-								"parts": []any{
-									"v1",
-									"images",
-									"{identifier}",
-									"related",
-								},
-								"rename": map[string]any{},
-								"transform": map[string]any{
-									"req": "`reqdata`",
-									"res": "`body`",
-								},
-								"args": map[string]any{
-									"params": []any{
-										map[string]any{
-											"name": "identifier",
-											"orig": "identifier",
-											"type": "`$STRING`",
-											"kind": "param",
-											"reqd": true,
-										},
-									},
-								},
-								"select": map[string]any{
-									"$action": "related",
-									"exist": []any{
-										"identifier",
-									},
+								"select": map[string]any{},
+								"response": map[string]any{
+									"kind": "json",
+									"media": "application/json",
 								},
 							},
 							map[string]any{
@@ -1381,6 +1453,10 @@ func MakeConfig() map[string]any {
 								"args": map[string]any{},
 								"select": map[string]any{
 									"$action": "stat",
+								},
+								"response": map[string]any{
+									"kind": "json",
+									"media": "application/json",
 								},
 							},
 						},
@@ -1426,6 +1502,7 @@ func MakeConfig() map[string]any {
 											"type": "`$STRING`",
 											"kind": "param",
 											"reqd": true,
+											"example": "df2b0e6a-6543-4530-9982-5635b3a9f7da",
 										},
 									},
 								},
@@ -1433,6 +1510,10 @@ func MakeConfig() map[string]any {
 									"exist": []any{
 										"id",
 									},
+								},
+								"response": map[string]any{
+									"kind": "json",
+									"media": "application/json",
 								},
 							},
 							map[string]any{
@@ -1468,6 +1549,7 @@ func MakeConfig() map[string]any {
 											"type": "`$STRING`",
 											"kind": "query",
 											"reqd": true,
+											"field": true,
 										},
 									},
 								},
@@ -1476,6 +1558,10 @@ func MakeConfig() map[string]any {
 									"exist": []any{
 										"url",
 									},
+								},
+								"response": map[string]any{
+									"kind": "json",
+									"media": "application/json",
 								},
 							},
 						},
@@ -1543,74 +1629,46 @@ func MakeConfig() map[string]any {
 								},
 								"args": map[string]any{},
 								"select": map[string]any{},
-							},
-						},
-					},
-				},
-				"relations": map[string]any{
-					"ancestors": []any{},
-				},
-			},
-			"o_auth2_key_info": map[string]any{
-				"fields": []any{
-					map[string]any{
-						"name": "rate_limit_model",
-						"title": "Rate Limit Model",
-						"type": "`$STRING`",
-						"req": true,
-						"short": "The type of rate limit applied to your key.",
-					},
-					map[string]any{
-						"name": "requests_this_minute",
-						"title": "Requests This Minute",
-						"type": "`$INTEGER`",
-						"req": true,
-						"short": "The number of requests your key has performed in the last minute.",
-					},
-					map[string]any{
-						"name": "requests_today",
-						"title": "Requests Today",
-						"type": "`$INTEGER`",
-						"req": true,
-						"short": "The number of requests your key has performed in the last day.",
-					},
-					map[string]any{
-						"name": "verified",
-						"title": "Verified",
-						"type": "`$BOOLEAN`",
-						"req": true,
-						"short": "Whether the application has verified the submitted email address.",
-					},
-				},
-				"name": "o_auth2_key_info",
-				"op": map[string]any{
-					"load": map[string]any{
-						"input": "data",
-						"name": "load",
-						"points": []any{
-							map[string]any{
-								"kind": "http",
-								"method": "GET",
-								"orig": "/v1/rate_limit/",
-								"segments": []any{
-									map[string]any{
-										"lit": "v1",
+								"body": map[string]any{
+									"alternatives": []any{
+										map[string]any{
+											"fields": []any{
+												map[string]any{
+													"name": "description",
+												},
+												map[string]any{
+													"name": "email",
+												},
+												map[string]any{
+													"name": "name",
+												},
+											},
+											"kind": "multipart",
+											"media": "multipart/form-data",
+										},
+										map[string]any{
+											"fields": []any{
+												map[string]any{
+													"name": "description",
+												},
+												map[string]any{
+													"name": "email",
+												},
+												map[string]any{
+													"name": "name",
+												},
+											},
+											"kind": "form",
+											"media": "application/x-www-form-urlencoded",
+										},
 									},
-									map[string]any{
-										"lit": "rate_limit",
-									},
+									"kind": "json",
+									"media": "application/json",
 								},
-								"parts": []any{
-									"v1",
-									"rate_limit",
+								"response": map[string]any{
+									"kind": "json",
+									"media": "application/json",
 								},
-								"rename": map[string]any{},
-								"transform": map[string]any{
-									"req": "`reqdata`",
-									"res": "`body`",
-								},
-								"args": map[string]any{},
-								"select": map[string]any{},
 							},
 						},
 					},
@@ -1629,11 +1687,32 @@ func MakeConfig() map[string]any {
 						"short": "The access token that can be used to authenticate requests.",
 					},
 					map[string]any{
+						"name": "client_id",
+						"title": "Client Id",
+						"type": "`$STRING`",
+						"req": true,
+						"short": "The unique, public identifier of your application.",
+					},
+					map[string]any{
+						"name": "client_secret",
+						"title": "Client Secret",
+						"type": "`$STRING`",
+						"req": true,
+						"short": "The secret key used to authenticate your application.",
+					},
+					map[string]any{
 						"name": "expires_in",
 						"title": "Expires In",
 						"type": "`$INTEGER`",
 						"req": true,
 						"short": "The number of seconds until the token expires.",
+					},
+					map[string]any{
+						"name": "grant_type",
+						"title": "Grant Type",
+						"type": "`$STRING`",
+						"req": true,
+						"short": "* `client_credentials` - client_credentials",
 					},
 					map[string]any{
 						"name": "scope",
@@ -1683,6 +1762,25 @@ func MakeConfig() map[string]any {
 								},
 								"args": map[string]any{},
 								"select": map[string]any{},
+								"body": map[string]any{
+									"fields": []any{
+										map[string]any{
+											"name": "client_id",
+										},
+										map[string]any{
+											"name": "client_secret",
+										},
+										map[string]any{
+											"name": "grant_type",
+										},
+									},
+									"kind": "form",
+									"media": "application/x-www-form-urlencoded",
+								},
+								"response": map[string]any{
+									"kind": "json",
+									"media": "application/json",
+								},
 							},
 						},
 					},

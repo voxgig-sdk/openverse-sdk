@@ -2,24 +2,33 @@
   "existing": {
     "o_auth2_token": {
       "O_AUTH2_TOKEN00": {
-        "access_token": "s28",
-        "expires_in": 41,
-        "scope": "s2a",
-        "token_type": "s2b",
+        "access_token": "s46",
+        "client_id": "CLIENT01",
+        "client_secret": "s48",
+        "expires_in": 73,
+        "grant_type": "s4a",
+        "scope": "s4b",
+        "token_type": "s4c",
         "id": "O_AUTH2_TOKEN00"
       },
       "O_AUTH2_TOKEN01": {
-        "access_token": "s50",
-        "expires_in": 81,
-        "scope": "s52",
-        "token_type": "s53",
+        "access_token": "s8c",
+        "client_id": "CLIENT01",
+        "client_secret": "s8e",
+        "expires_in": 143,
+        "grant_type": "s90",
+        "scope": "s91",
+        "token_type": "s92",
         "id": "O_AUTH2_TOKEN01"
       },
       "O_AUTH2_TOKEN02": {
-        "access_token": "s78",
-        "expires_in": 121,
-        "scope": "s7a",
-        "token_type": "s7b",
+        "access_token": "sd2",
+        "client_id": "CLIENT01",
+        "client_secret": "sd4",
+        "expires_in": 213,
+        "grant_type": "sd6",
+        "scope": "sd7",
+        "token_type": "sd8",
         "id": "O_AUTH2_TOKEN02"
       }
     }
@@ -27,10 +36,13 @@
   "new": {
     "o_auth2_token": {
       "o_auth2_token_ref01": {
-        "access_token": "sa0",
-        "expires_in": 161,
-        "scope": "sa2",
-        "token_type": "sa3"
+        "access_token": "s118",
+        "client_id": "CLIENT01",
+        "client_secret": "s11a",
+        "expires_in": 283,
+        "grant_type": "s11c",
+        "scope": "s11d",
+        "token_type": "s11e"
       }
     }
   },

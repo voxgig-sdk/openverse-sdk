@@ -54,10 +54,6 @@ Create a new `Image` entity instance. Pass `nil` for no initial data.
 
 Create a new `OAuth2Application` entity instance. Pass `nil` for no initial data.
 
-#### `OAuth2KeyInfo(data = nil)`
-
-Create a new `OAuth2KeyInfo` entity instance. Pass `nil` for no initial data.
-
 #### `OAuth2Token(data = nil)`
 
 Create a new `OAuth2Token` entity instance. Pass `nil` for no initial data.
@@ -144,39 +140,26 @@ audio = client.Audio
 
 #### `create(reqdata, ctrl = nil) -> result`
 
-Create a new entity with the given data. Raises on error.
+Create a new entity with the given data. Returns the created entity and raises on error.
 
 ```ruby
 result = client.Audio.create({
   "identifier" => "example_identifier", # String
-  "alt_files" => [], # Array
-  "attribution" => "example_attribution", # String
-  "audio_set" => "example_audio_set", # Object
-  "detail_url" => "example_detail_url", # String
-  "fields_matched" => [], # Array
-  "id" => "example_id", # String
-  "indexed_on" => "example_indexed_on", # String
-  "license" => "example_license", # String
-  "license_url" => "example_license_url", # String
-  "mature" => true, # Boolean
-  "related_url" => "example_related_url", # String
-  "tags" => [], # Array
-  "thumbnail" => "example_thumbnail", # String
-  "waveform" => "example_waveform", # String
 })
 ```
 
 #### `list(reqmatch = nil, ctrl = nil) -> Array`
 
-List entities matching the given criteria (call with no argument to list all). Returns an array. Raises on error.
+List entities matching the given criteria (call with no argument to list all). Returns an array of entities, one per record; `data_get` reads each record. Raises on error.
 
 ```ruby
 results = client.Audio.list
+results.each { |item| puts item.data_get }
 ```
 
 #### `load(reqmatch, ctrl = nil) -> result`
 
-Load a single entity matching the given criteria. Raises on error.
+Load a single entity matching the given criteria. Returns the entity, whose record `data_get` reads, and raises on error.
 
 ```ruby
 result = client.Audio.load({ "id" => "audio_id" })
@@ -251,36 +234,26 @@ image = client.Image
 
 #### `create(reqdata, ctrl = nil) -> result`
 
-Create a new entity with the given data. Raises on error.
+Create a new entity with the given data. Returns the created entity and raises on error.
 
 ```ruby
 result = client.Image.create({
   "identifier" => "example_identifier", # String
-  "attribution" => "example_attribution", # String
-  "detail_url" => "example_detail_url", # String
-  "fields_matched" => [], # Array
-  "id" => "example_id", # String
-  "indexed_on" => "example_indexed_on", # String
-  "license" => "example_license", # String
-  "license_url" => "example_license_url", # String
-  "mature" => true, # Boolean
-  "related_url" => "example_related_url", # String
-  "tags" => [], # Array
-  "thumbnail" => "example_thumbnail", # String
 })
 ```
 
 #### `list(reqmatch = nil, ctrl = nil) -> Array`
 
-List entities matching the given criteria (call with no argument to list all). Returns an array. Raises on error.
+List entities matching the given criteria (call with no argument to list all). Returns an array of entities, one per record; `data_get` reads each record. Raises on error.
 
 ```ruby
 results = client.Image.list
+results.each { |item| puts item.data_get }
 ```
 
 #### `load(reqmatch, ctrl = nil) -> result`
 
-Load a single entity matching the given criteria. Raises on error.
+Load a single entity matching the given criteria. Returns the entity, whose record `data_get` reads, and raises on error.
 
 ```ruby
 result = client.Image.load({ "id" => "image_id" })
@@ -334,7 +307,7 @@ o_auth2_application = client.OAuth2Application
 
 #### `create(reqdata, ctrl = nil) -> result`
 
-Create a new entity with the given data. Raises on error.
+Create a new entity with the given data. Returns the created entity and raises on error.
 
 ```ruby
 result = client.OAuth2Application.create({
@@ -374,61 +347,6 @@ Return the entity name.
 
 ---
 
-## OAuth2KeyInfoEntity
-
-```ruby
-o_auth2_key_info = client.OAuth2KeyInfo
-```
-
-### Fields
-
-| Field | Type | Required | Description |
-| --- | --- | --- | --- |
-| `rate_limit_model` | `String` | Yes | The type of rate limit applied to your key. |
-| `requests_this_minute` | `Integer` | Yes | The number of requests your key has performed in the last minute. |
-| `requests_today` | `Integer` | Yes | The number of requests your key has performed in the last day. |
-| `verified` | `Boolean` | Yes | Whether the application has verified the submitted email address. |
-
-### Operations
-
-#### `load(reqmatch, ctrl = nil) -> result`
-
-Load a single entity matching the given criteria. Raises on error.
-
-```ruby
-result = client.OAuth2KeyInfo.load()
-```
-
-### Common Methods
-
-#### `data_get -> Hash`
-
-Get the entity data. Returns a copy of the current data.
-
-#### `data_set(data)`
-
-Set the entity data.
-
-#### `match_get -> Hash`
-
-Get the entity match criteria.
-
-#### `match_set(match)`
-
-Set the entity match criteria.
-
-#### `make -> Entity`
-
-Create a new `OAuth2KeyInfoEntity` instance with the same client and
-options.
-
-#### `get_name -> String`
-
-Return the entity name.
-
-
----
-
 ## OAuth2TokenEntity
 
 ```ruby
@@ -440,7 +358,10 @@ o_auth2_token = client.OAuth2Token
 | Field | Type | Required | Description |
 | --- | --- | --- | --- |
 | `access_token` | `String` | Yes | The access token that can be used to authenticate requests. |
+| `client_id` | `String` | Yes | The unique, public identifier of your application. |
+| `client_secret` | `String` | Yes | The secret key used to authenticate your application. |
 | `expires_in` | `Integer` | Yes | The number of seconds until the token expires. |
+| `grant_type` | `String` | Yes | * `client_credentials` - client_credentials |
 | `scope` | `String` | Yes | The scope of the token. |
 | `token_type` | `String` | Yes | The type of token. |
 
@@ -448,16 +369,21 @@ o_auth2_token = client.OAuth2Token
 
 #### `create(reqdata, ctrl = nil) -> result`
 
-Create a new entity with the given data. Raises on error.
+Create a new entity with the given data. Returns the created entity and raises on error.
 
 ```ruby
 result = client.OAuth2Token.create({
   "access_token" => "example_access_token", # String
+  "client_id" => "example_client_id", # String
+  "client_secret" => "example_client_secret", # String
   "expires_in" => 1, # Integer
+  "grant_type" => "example_grant_type", # String
   "scope" => "example_scope", # String
   "token_type" => "example_token_type", # String
 })
 ```
+
+Declares a `application/x-www-form-urlencoded` body, which this SDK does not encode yet: it sends the data as JSON.
 
 ### Common Methods
 
@@ -646,6 +572,7 @@ Timeout.
 | Option | Type |
 |---|---|
 | `clearTimer` | function |
+| `now` | function |
 | `setTimer` | function |
 
 These take no default: the feature behaves one way when you supply them and

@@ -93,6 +93,7 @@ class OpenverseConfig
           ],
           'optspec' => [
             'clearTimer' => '`$FUNCTION`',
+            'now' => '`$FUNCTION`',
             'setTimer' => '`$FUNCTION`',
           ],
           'strict' => false,
@@ -111,7 +112,6 @@ class OpenverseConfig
                     "audio" => [],
                     "image" => [],
                     "o_auth2_application" => [],
-                    "o_auth2_key_info" => [],
                     "o_auth2_token" => [],
                 ],
             ],
@@ -367,6 +367,7 @@ class OpenverseConfig
                         'type' => '`$STRING`',
                         'kind' => 'param',
                         'reqd' => true,
+                        'example' => '0e2335ff-d7fe-41d2-976b-4f3207392955',
                       ],
                     ],
                   ],
@@ -376,6 +377,46 @@ class OpenverseConfig
                       'identifier',
                     ],
                   ],
+                  'body' => [
+                    'alternatives' => [
+                      [
+                        'fields' => [
+                          [
+                            'name' => 'description',
+                          ],
+                          [
+                            'name' => 'identifier',
+                          ],
+                          [
+                            'name' => 'reason',
+                          ],
+                        ],
+                        'kind' => 'multipart',
+                        'media' => 'multipart/form-data',
+                      ],
+                      [
+                        'fields' => [
+                          [
+                            'name' => 'description',
+                          ],
+                          [
+                            'name' => 'identifier',
+                          ],
+                          [
+                            'name' => 'reason',
+                          ],
+                        ],
+                        'kind' => 'form',
+                        'media' => 'application/x-www-form-urlencoded',
+                      ],
+                    ],
+                    'kind' => 'json',
+                    'media' => 'application/json',
+                  ],
+                  'response' => [
+                    'kind' => 'json',
+                    'media' => 'application/json',
+                  ],
                 ],
               ],
             ],
@@ -383,6 +424,110 @@ class OpenverseConfig
               'input' => 'data',
               'name' => 'list',
               'points' => [
+                [
+                  'kind' => 'http',
+                  'method' => 'GET',
+                  'orig' => '/v1/audio/{identifier}/related/',
+                  'segments' => [
+                    [
+                      'lit' => 'v1',
+                    ],
+                    [
+                      'lit' => 'audio',
+                    ],
+                    [
+                      'var' => 'identifier',
+                    ],
+                    [
+                      'lit' => 'related',
+                    ],
+                  ],
+                  'parts' => [
+                    'v1',
+                    'audio',
+                    '{identifier}',
+                    'related',
+                  ],
+                  'rename' => [],
+                  'transform' => [
+                    'req' => '`reqdata`',
+                    'res' => '`body`',
+                  ],
+                  'args' => [
+                    'params' => [
+                      [
+                        'name' => 'identifier',
+                        'orig' => 'identifier',
+                        'type' => '`$STRING`',
+                        'kind' => 'param',
+                        'reqd' => true,
+                        'example' => '0e2335ff-d7fe-41d2-976b-4f3207392955',
+                      ],
+                    ],
+                  ],
+                  'select' => [
+                    '$action' => 'related',
+                    'exist' => [
+                      'identifier',
+                    ],
+                  ],
+                  'response' => [
+                    'kind' => 'json',
+                    'media' => 'application/json',
+                  ],
+                ],
+                [
+                  'kind' => 'http',
+                  'method' => 'GET',
+                  'orig' => '/v1/audio/{identifier}/waveform/',
+                  'segments' => [
+                    [
+                      'lit' => 'v1',
+                    ],
+                    [
+                      'lit' => 'audio',
+                    ],
+                    [
+                      'var' => 'identifier',
+                    ],
+                    [
+                      'lit' => 'waveform',
+                    ],
+                  ],
+                  'parts' => [
+                    'v1',
+                    'audio',
+                    '{identifier}',
+                    'waveform',
+                  ],
+                  'rename' => [],
+                  'transform' => [
+                    'req' => '`reqdata`',
+                    'res' => '`body.points`',
+                  ],
+                  'args' => [
+                    'params' => [
+                      [
+                        'name' => 'identifier',
+                        'orig' => 'identifier',
+                        'type' => '`$STRING`',
+                        'kind' => 'param',
+                        'reqd' => true,
+                        'example' => '0e2335ff-d7fe-41d2-976b-4f3207392955',
+                      ],
+                    ],
+                  ],
+                  'select' => [
+                    '$action' => 'waveform',
+                    'exist' => [
+                      'identifier',
+                    ],
+                  ],
+                  'response' => [
+                    'kind' => 'json',
+                    'media' => 'application/json',
+                  ],
+                ],
                 [
                   'kind' => 'http',
                   'method' => 'GET',
@@ -411,12 +556,14 @@ class OpenverseConfig
                         'orig' => 'category',
                         'type' => '`$STRING`',
                         'kind' => 'query',
+                        'field' => true,
                       ],
                       [
                         'name' => 'creator',
                         'orig' => 'creator',
                         'type' => '`$STRING`',
                         'kind' => 'query',
+                        'field' => true,
                       ],
                       [
                         'name' => 'excluded_source',
@@ -448,6 +595,7 @@ class OpenverseConfig
                         'orig' => 'license',
                         'type' => '`$STRING`',
                         'kind' => 'query',
+                        'field' => true,
                       ],
                       [
                         'name' => 'license_type',
@@ -461,6 +609,7 @@ class OpenverseConfig
                         'type' => '`$BOOLEAN`',
                         'kind' => 'query',
                         'example' => false,
+                        'field' => true,
                       ],
                       [
                         'name' => 'page',
@@ -494,6 +643,7 @@ class OpenverseConfig
                         'orig' => 'source',
                         'type' => '`$STRING`',
                         'kind' => 'query',
+                        'field' => true,
                       ],
                       [
                         'name' => 'tag',
@@ -506,6 +656,7 @@ class OpenverseConfig
                         'orig' => 'title',
                         'type' => '`$STRING`',
                         'kind' => 'query',
+                        'field' => true,
                       ],
                       [
                         'name' => 'unstable_authority',
@@ -556,126 +707,10 @@ class OpenverseConfig
                       ],
                     ],
                   ],
-                  'select' => [
-                    'exist' => [
-                      'category',
-                      'creator',
-                      'excluded_source',
-                      'extension',
-                      'filter_dead',
-                      'length',
-                      'license',
-                      'license_type',
-                      'mature',
-                      'page',
-                      'page_size',
-                      'peak',
-                      'q',
-                      'source',
-                      'tag',
-                      'title',
-                      'unstable_authority',
-                      'unstable_authority_boost',
-                      'unstable_collection',
-                      'unstable_include_sensitive_result',
-                      'unstable_sort_by',
-                      'unstable_sort_dir',
-                      'unstable_tag',
-                    ],
-                  ],
-                ],
-                [
-                  'kind' => 'http',
-                  'method' => 'GET',
-                  'orig' => '/v1/audio/{identifier}/related/',
-                  'segments' => [
-                    [
-                      'lit' => 'v1',
-                    ],
-                    [
-                      'lit' => 'audio',
-                    ],
-                    [
-                      'var' => 'identifier',
-                    ],
-                    [
-                      'lit' => 'related',
-                    ],
-                  ],
-                  'parts' => [
-                    'v1',
-                    'audio',
-                    '{identifier}',
-                    'related',
-                  ],
-                  'rename' => [],
-                  'transform' => [
-                    'req' => '`reqdata`',
-                    'res' => '`body`',
-                  ],
-                  'args' => [
-                    'params' => [
-                      [
-                        'name' => 'identifier',
-                        'orig' => 'identifier',
-                        'type' => '`$STRING`',
-                        'kind' => 'param',
-                        'reqd' => true,
-                      ],
-                    ],
-                  ],
-                  'select' => [
-                    '$action' => 'related',
-                    'exist' => [
-                      'identifier',
-                    ],
-                  ],
-                ],
-                [
-                  'kind' => 'http',
-                  'method' => 'GET',
-                  'orig' => '/v1/audio/{identifier}/waveform/',
-                  'segments' => [
-                    [
-                      'lit' => 'v1',
-                    ],
-                    [
-                      'lit' => 'audio',
-                    ],
-                    [
-                      'var' => 'identifier',
-                    ],
-                    [
-                      'lit' => 'waveform',
-                    ],
-                  ],
-                  'parts' => [
-                    'v1',
-                    'audio',
-                    '{identifier}',
-                    'waveform',
-                  ],
-                  'rename' => [],
-                  'transform' => [
-                    'req' => '`reqdata`',
-                    'res' => '`body.points`',
-                  ],
-                  'args' => [
-                    'params' => [
-                      [
-                        'name' => 'identifier',
-                        'orig' => 'identifier',
-                        'type' => '`$STRING`',
-                        'kind' => 'param',
-                        'reqd' => true,
-                      ],
-                    ],
-                  ],
-                  'select' => [
-                    '$action' => 'waveform',
-                    'exist' => [
-                      'identifier',
-                    ],
+                  'select' => [],
+                  'response' => [
+                    'kind' => 'json',
+                    'media' => 'application/json',
                   ],
                 ],
                 [
@@ -707,6 +742,10 @@ class OpenverseConfig
                   'select' => [
                     '$action' => 'stat',
                   ],
+                  'response' => [
+                    'kind' => 'json',
+                    'media' => 'application/json',
+                  ],
                 ],
               ],
             ],
@@ -714,6 +753,57 @@ class OpenverseConfig
               'input' => 'data',
               'name' => 'load',
               'points' => [
+                [
+                  'kind' => 'http',
+                  'method' => 'GET',
+                  'orig' => '/v1/audio/{identifier}/',
+                  'segments' => [
+                    [
+                      'lit' => 'v1',
+                    ],
+                    [
+                      'lit' => 'audio',
+                    ],
+                    [
+                      'var' => 'id',
+                    ],
+                  ],
+                  'parts' => [
+                    'v1',
+                    'audio',
+                    '{id}',
+                  ],
+                  'rename' => [
+                    'param' => [
+                      'identifier' => 'id',
+                    ],
+                  ],
+                  'transform' => [
+                    'req' => '`reqdata`',
+                    'res' => '`body`',
+                  ],
+                  'args' => [
+                    'params' => [
+                      [
+                        'name' => 'id',
+                        'orig' => 'identifier',
+                        'type' => '`$STRING`',
+                        'kind' => 'param',
+                        'reqd' => true,
+                        'example' => '0e2335ff-d7fe-41d2-976b-4f3207392955',
+                      ],
+                    ],
+                  ],
+                  'select' => [
+                    'exist' => [
+                      'id',
+                    ],
+                  ],
+                  'response' => [
+                    'kind' => 'json',
+                    'media' => 'application/json',
+                  ],
+                ],
                 [
                   'kind' => 'http',
                   'method' => 'GET',
@@ -751,6 +841,7 @@ class OpenverseConfig
                         'type' => '`$STRING`',
                         'kind' => 'param',
                         'reqd' => true,
+                        'example' => '0e2335ff-d7fe-41d2-976b-4f3207392955',
                       ],
                     ],
                     'query' => [
@@ -772,8 +863,6 @@ class OpenverseConfig
                   'select' => [
                     '$action' => 'thumb',
                     'exist' => [
-                      'compressed',
-                      'full_size',
                       'identifier',
                     ],
                   ],
@@ -815,6 +904,7 @@ class OpenverseConfig
                         'type' => '`$STRING`',
                         'kind' => 'param',
                         'reqd' => true,
+                        'example' => 'df2b0e6a-6543-4530-9982-5635b3a9f7da',
                       ],
                     ],
                     'query' => [
@@ -835,55 +925,7 @@ class OpenverseConfig
                   ],
                   'select' => [
                     'exist' => [
-                      'compressed',
-                      'full_size',
                       'identifier',
-                    ],
-                  ],
-                ],
-                [
-                  'kind' => 'http',
-                  'method' => 'GET',
-                  'orig' => '/v1/audio/{identifier}/',
-                  'segments' => [
-                    [
-                      'lit' => 'v1',
-                    ],
-                    [
-                      'lit' => 'audio',
-                    ],
-                    [
-                      'var' => 'id',
-                    ],
-                  ],
-                  'parts' => [
-                    'v1',
-                    'audio',
-                    '{id}',
-                  ],
-                  'rename' => [
-                    'param' => [
-                      'identifier' => 'id',
-                    ],
-                  ],
-                  'transform' => [
-                    'req' => '`reqdata`',
-                    'res' => '`body`',
-                  ],
-                  'args' => [
-                    'params' => [
-                      [
-                        'name' => 'id',
-                        'orig' => 'identifier',
-                        'type' => '`$STRING`',
-                        'kind' => 'param',
-                        'reqd' => true,
-                      ],
-                    ],
-                  ],
-                  'select' => [
-                    'exist' => [
-                      'id',
                     ],
                   ],
                 ],
@@ -1112,6 +1154,7 @@ class OpenverseConfig
                         'type' => '`$STRING`',
                         'kind' => 'param',
                         'reqd' => true,
+                        'example' => 'df2b0e6a-6543-4530-9982-5635b3a9f7da',
                       ],
                     ],
                   ],
@@ -1121,6 +1164,46 @@ class OpenverseConfig
                       'identifier',
                     ],
                   ],
+                  'body' => [
+                    'alternatives' => [
+                      [
+                        'fields' => [
+                          [
+                            'name' => 'description',
+                          ],
+                          [
+                            'name' => 'identifier',
+                          ],
+                          [
+                            'name' => 'reason',
+                          ],
+                        ],
+                        'kind' => 'multipart',
+                        'media' => 'multipart/form-data',
+                      ],
+                      [
+                        'fields' => [
+                          [
+                            'name' => 'description',
+                          ],
+                          [
+                            'name' => 'identifier',
+                          ],
+                          [
+                            'name' => 'reason',
+                          ],
+                        ],
+                        'kind' => 'form',
+                        'media' => 'application/x-www-form-urlencoded',
+                      ],
+                    ],
+                    'kind' => 'json',
+                    'media' => 'application/json',
+                  ],
+                  'response' => [
+                    'kind' => 'json',
+                    'media' => 'application/json',
+                  ],
                 ],
               ],
             ],
@@ -1128,6 +1211,58 @@ class OpenverseConfig
               'input' => 'data',
               'name' => 'list',
               'points' => [
+                [
+                  'kind' => 'http',
+                  'method' => 'GET',
+                  'orig' => '/v1/images/{identifier}/related/',
+                  'segments' => [
+                    [
+                      'lit' => 'v1',
+                    ],
+                    [
+                      'lit' => 'images',
+                    ],
+                    [
+                      'var' => 'identifier',
+                    ],
+                    [
+                      'lit' => 'related',
+                    ],
+                  ],
+                  'parts' => [
+                    'v1',
+                    'images',
+                    '{identifier}',
+                    'related',
+                  ],
+                  'rename' => [],
+                  'transform' => [
+                    'req' => '`reqdata`',
+                    'res' => '`body`',
+                  ],
+                  'args' => [
+                    'params' => [
+                      [
+                        'name' => 'identifier',
+                        'orig' => 'identifier',
+                        'type' => '`$STRING`',
+                        'kind' => 'param',
+                        'reqd' => true,
+                        'example' => 'df2b0e6a-6543-4530-9982-5635b3a9f7da',
+                      ],
+                    ],
+                  ],
+                  'select' => [
+                    '$action' => 'related',
+                    'exist' => [
+                      'identifier',
+                    ],
+                  ],
+                  'response' => [
+                    'kind' => 'json',
+                    'media' => 'application/json',
+                  ],
+                ],
                 [
                   'kind' => 'http',
                   'method' => 'GET',
@@ -1162,12 +1297,14 @@ class OpenverseConfig
                         'orig' => 'category',
                         'type' => '`$STRING`',
                         'kind' => 'query',
+                        'field' => true,
                       ],
                       [
                         'name' => 'creator',
                         'orig' => 'creator',
                         'type' => '`$STRING`',
                         'kind' => 'query',
+                        'field' => true,
                       ],
                       [
                         'name' => 'excluded_source',
@@ -1193,6 +1330,7 @@ class OpenverseConfig
                         'orig' => 'license',
                         'type' => '`$STRING`',
                         'kind' => 'query',
+                        'field' => true,
                       ],
                       [
                         'name' => 'license_type',
@@ -1206,6 +1344,7 @@ class OpenverseConfig
                         'type' => '`$BOOLEAN`',
                         'kind' => 'query',
                         'example' => false,
+                        'field' => true,
                       ],
                       [
                         'name' => 'page',
@@ -1238,6 +1377,7 @@ class OpenverseConfig
                         'orig' => 'source',
                         'type' => '`$STRING`',
                         'kind' => 'query',
+                        'field' => true,
                       ],
                       [
                         'name' => 'tag',
@@ -1250,6 +1390,7 @@ class OpenverseConfig
                         'orig' => 'title',
                         'type' => '`$STRING`',
                         'kind' => 'query',
+                        'field' => true,
                       ],
                       [
                         'name' => 'unstable_authority',
@@ -1300,79 +1441,10 @@ class OpenverseConfig
                       ],
                     ],
                   ],
-                  'select' => [
-                    'exist' => [
-                      'aspect_ratio',
-                      'category',
-                      'creator',
-                      'excluded_source',
-                      'extension',
-                      'filter_dead',
-                      'license',
-                      'license_type',
-                      'mature',
-                      'page',
-                      'page_size',
-                      'q',
-                      'size',
-                      'source',
-                      'tag',
-                      'title',
-                      'unstable_authority',
-                      'unstable_authority_boost',
-                      'unstable_collection',
-                      'unstable_include_sensitive_result',
-                      'unstable_sort_by',
-                      'unstable_sort_dir',
-                      'unstable_tag',
-                    ],
-                  ],
-                ],
-                [
-                  'kind' => 'http',
-                  'method' => 'GET',
-                  'orig' => '/v1/images/{identifier}/related/',
-                  'segments' => [
-                    [
-                      'lit' => 'v1',
-                    ],
-                    [
-                      'lit' => 'images',
-                    ],
-                    [
-                      'var' => 'identifier',
-                    ],
-                    [
-                      'lit' => 'related',
-                    ],
-                  ],
-                  'parts' => [
-                    'v1',
-                    'images',
-                    '{identifier}',
-                    'related',
-                  ],
-                  'rename' => [],
-                  'transform' => [
-                    'req' => '`reqdata`',
-                    'res' => '`body`',
-                  ],
-                  'args' => [
-                    'params' => [
-                      [
-                        'name' => 'identifier',
-                        'orig' => 'identifier',
-                        'type' => '`$STRING`',
-                        'kind' => 'param',
-                        'reqd' => true,
-                      ],
-                    ],
-                  ],
-                  'select' => [
-                    '$action' => 'related',
-                    'exist' => [
-                      'identifier',
-                    ],
+                  'select' => [],
+                  'response' => [
+                    'kind' => 'json',
+                    'media' => 'application/json',
                   ],
                 ],
                 [
@@ -1403,6 +1475,10 @@ class OpenverseConfig
                   'args' => [],
                   'select' => [
                     '$action' => 'stat',
+                  ],
+                  'response' => [
+                    'kind' => 'json',
+                    'media' => 'application/json',
                   ],
                 ],
               ],
@@ -1448,6 +1524,7 @@ class OpenverseConfig
                         'type' => '`$STRING`',
                         'kind' => 'param',
                         'reqd' => true,
+                        'example' => 'df2b0e6a-6543-4530-9982-5635b3a9f7da',
                       ],
                     ],
                   ],
@@ -1455,6 +1532,10 @@ class OpenverseConfig
                     'exist' => [
                       'id',
                     ],
+                  ],
+                  'response' => [
+                    'kind' => 'json',
+                    'media' => 'application/json',
                   ],
                 ],
                 [
@@ -1490,6 +1571,7 @@ class OpenverseConfig
                         'type' => '`$STRING`',
                         'kind' => 'query',
                         'reqd' => true,
+                        'field' => true,
                       ],
                     ],
                   ],
@@ -1498,6 +1580,10 @@ class OpenverseConfig
                     'exist' => [
                       'url',
                     ],
+                  ],
+                  'response' => [
+                    'kind' => 'json',
+                    'media' => 'application/json',
                   ],
                 ],
               ],
@@ -1565,74 +1651,46 @@ class OpenverseConfig
                   ],
                   'args' => [],
                   'select' => [],
-                ],
-              ],
-            ],
-          ],
-          'relations' => [
-            'ancestors' => [],
-          ],
-        ],
-        'o_auth2_key_info' => [
-          'fields' => [
-            [
-              'name' => 'rate_limit_model',
-              'title' => 'Rate Limit Model',
-              'type' => '`$STRING`',
-              'req' => true,
-              'short' => 'The type of rate limit applied to your key.',
-            ],
-            [
-              'name' => 'requests_this_minute',
-              'title' => 'Requests This Minute',
-              'type' => '`$INTEGER`',
-              'req' => true,
-              'short' => 'The number of requests your key has performed in the last minute.',
-            ],
-            [
-              'name' => 'requests_today',
-              'title' => 'Requests Today',
-              'type' => '`$INTEGER`',
-              'req' => true,
-              'short' => 'The number of requests your key has performed in the last day.',
-            ],
-            [
-              'name' => 'verified',
-              'title' => 'Verified',
-              'type' => '`$BOOLEAN`',
-              'req' => true,
-              'short' => 'Whether the application has verified the submitted email address.',
-            ],
-          ],
-          'name' => 'o_auth2_key_info',
-          'op' => [
-            'load' => [
-              'input' => 'data',
-              'name' => 'load',
-              'points' => [
-                [
-                  'kind' => 'http',
-                  'method' => 'GET',
-                  'orig' => '/v1/rate_limit/',
-                  'segments' => [
-                    [
-                      'lit' => 'v1',
+                  'body' => [
+                    'alternatives' => [
+                      [
+                        'fields' => [
+                          [
+                            'name' => 'description',
+                          ],
+                          [
+                            'name' => 'email',
+                          ],
+                          [
+                            'name' => 'name',
+                          ],
+                        ],
+                        'kind' => 'multipart',
+                        'media' => 'multipart/form-data',
+                      ],
+                      [
+                        'fields' => [
+                          [
+                            'name' => 'description',
+                          ],
+                          [
+                            'name' => 'email',
+                          ],
+                          [
+                            'name' => 'name',
+                          ],
+                        ],
+                        'kind' => 'form',
+                        'media' => 'application/x-www-form-urlencoded',
+                      ],
                     ],
-                    [
-                      'lit' => 'rate_limit',
-                    ],
+                    'kind' => 'json',
+                    'media' => 'application/json',
                   ],
-                  'parts' => [
-                    'v1',
-                    'rate_limit',
+                  'response' => [
+                    'kind' => 'json',
+                    'media' => 'application/json',
                   ],
-                  'rename' => [],
-                  'transform' => [
-                    'req' => '`reqdata`',
-                    'res' => '`body`',
-                  ],
-                  'args' => [],
-                  'select' => [],
                 ],
               ],
             ],
@@ -1651,11 +1709,32 @@ class OpenverseConfig
               'short' => 'The access token that can be used to authenticate requests.',
             ],
             [
+              'name' => 'client_id',
+              'title' => 'Client Id',
+              'type' => '`$STRING`',
+              'req' => true,
+              'short' => 'The unique, public identifier of your application.',
+            ],
+            [
+              'name' => 'client_secret',
+              'title' => 'Client Secret',
+              'type' => '`$STRING`',
+              'req' => true,
+              'short' => 'The secret key used to authenticate your application.',
+            ],
+            [
               'name' => 'expires_in',
               'title' => 'Expires In',
               'type' => '`$INTEGER`',
               'req' => true,
               'short' => 'The number of seconds until the token expires.',
+            ],
+            [
+              'name' => 'grant_type',
+              'title' => 'Grant Type',
+              'type' => '`$STRING`',
+              'req' => true,
+              'short' => '* `client_credentials` - client_credentials',
             ],
             [
               'name' => 'scope',
@@ -1705,6 +1784,25 @@ class OpenverseConfig
                   ],
                   'args' => [],
                   'select' => [],
+                  'body' => [
+                    'fields' => [
+                      [
+                        'name' => 'client_id',
+                      ],
+                      [
+                        'name' => 'client_secret',
+                      ],
+                      [
+                        'name' => 'grant_type',
+                      ],
+                    ],
+                    'kind' => 'form',
+                    'media' => 'application/x-www-form-urlencoded',
+                  ],
+                  'response' => [
+                    'kind' => 'json',
+                    'media' => 'application/json',
+                  ],
                 ],
               ],
             ],

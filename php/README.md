@@ -12,7 +12,7 @@ The SDK exposes the API as capitalised, semantic **Entities** — for example `$
 
 ## Install
 This package is not yet published to Packagist. Install it from the
-GitHub release tag (`php/vX.Y.Z`, see [Releases](https://github.com/voxgig-sdk/openverse-sdk/releases)), or
+GitHub release tag (`php/vX.Y.Z`, see [Tags](https://github.com/voxgig-sdk/openverse-sdk/tags)), or
 from a clone as a Composer path repository:
 
 ```bash
@@ -69,7 +69,7 @@ try {
 
 ```php
 // create() returns the ENTITY — call data_get() for the created Audio record.
-$created = $client->Audio()->create(["identifier" => "example_identifier", "alt_files" => [], "attribution" => "example_attribution", "audio_set" => "example_audio_set", "detail_url" => "example_detail_url", "fields_matched" => [], "id" => "example_id", "indexed_on" => "example_indexed_on", "license" => "example_license", "license_url" => "example_license_url", "mature" => true, "related_url" => "example_related_url", "tags" => [], "thumbnail" => "example_thumbnail", "waveform" => "example_waveform"]);
+$created = $client->Audio()->create(["identifier" => "example_identifier"]);
 
 ```
 
@@ -81,7 +81,7 @@ Entity operations throw a `\Throwable` on failure, so wrap them in
 
 ```php
 try {
-    $images = $client->Image()->list();
+    $audios = $client->Audio()->list();
 } catch (\Throwable $err) {
     echo "Error: " . $err->getMessage();
 }
@@ -243,7 +243,6 @@ Creates a test-mode client with mock transport. Both arguments may be `null`.
 | `Audio` | `($data): AudioEntity` | Create an Audio entity instance. |
 | `Image` | `($data): ImageEntity` | Create an Image entity instance. |
 | `OAuth2Application` | `($data): OAuth2ApplicationEntity` | Create an OAuth2Application entity instance. |
-| `OAuth2KeyInfo` | `($data): OAuth2KeyInfoEntity` | Create an OAuth2KeyInfo entity instance. |
 | `OAuth2Token` | `($data): OAuth2TokenEntity` | Create an OAuth2Token entity instance. |
 
 ### Entity interface
@@ -252,9 +251,9 @@ All entities share the same interface.
 
 | Method | Signature | Description |
 | --- | --- | --- |
-| `load` | `($reqmatch, $ctrl): array` | Load a single entity by match criteria. |
-| `list` | `(?array $reqmatch = null, $ctrl): array` | List entities matching the criteria (call with no argument to list all). |
-| `create` | `($reqdata, $ctrl): array` | Create a new entity. |
+| `load` | `($reqmatch, $ctrl): mixed` | Load a single entity by match criteria, and return it. |
+| `list` | `(?array $reqmatch = null, $ctrl): mixed` | List entities matching the criteria (call with no argument to list all), one per record. |
+| `create` | `($reqdata, $ctrl): mixed` | Create a new entity, and return it. |
 | `data_get` | `(): array` | Get entity data. |
 | `data_set` | `($data): void` | Set entity data. |
 | `match_get` | `(): array` | Get entity match criteria. |
@@ -264,9 +263,9 @@ All entities share the same interface.
 
 ### Result shape
 
-Entity operations return the ENTITY (call data_get() for the record) (an `array` for single-entity
-ops, a `list` for `list`) and throw on error. Wrap calls in
-`try`/`catch` to handle failures.
+Entity operations return the entity, and `list` an `array` of entities, one
+per record; an entity's `data_get()` reads its record (an `array`). They
+throw on error, so wrap calls in `try`/`catch` to handle failures.
 
 The `direct()` escape hatch never throws — it returns a result `array`
 you branch on via `$result["ok"]`:
@@ -365,25 +364,15 @@ Operations: Create.
 
 API path: `/v1/auth_tokens/register/`
 
-#### OAuth2KeyInfo
-
-| Field | Description |
-| --- | --- |
-| `rate_limit_model` | The type of rate limit applied to your key. |
-| `requests_this_minute` | The number of requests your key has performed in the last minute. |
-| `requests_today` | The number of requests your key has performed in the last day. |
-| `verified` | Whether the application has verified the submitted email address. |
-
-Operations: Load.
-
-API path: `/v1/rate_limit/`
-
 #### OAuth2Token
 
 | Field | Description |
 | --- | --- |
 | `access_token` | The access token that can be used to authenticate requests. |
+| `client_id` | The unique, public identifier of your application. |
+| `client_secret` | The secret key used to authenticate your application. |
 | `expires_in` | The number of seconds until the token expires. |
+| `grant_type` | * `client_credentials` - client_credentials |
 | `scope` | The scope of the token. |
 | `token_type` | The type of token. |
 
@@ -452,7 +441,7 @@ $audio = $client->Audio()->load(["id" => "audio_id"]);
 #### Example: List
 
 ```php
-// list() returns an array of Audio records (throws on error).
+// list() returns an array of Audio entities, one per record (throws on error).
 $audios = $client->Audio()->list();
 ```
 
@@ -461,20 +450,6 @@ $audios = $client->Audio()->list();
 ```php
 $audio = $client->Audio()->create([
     "identifier" => null, // string
-    "alt_files" => null, // array
-    "attribution" => null, // string
-    "audio_set" => null, // mixed
-    "detail_url" => null, // string
-    "fields_matched" => null, // array
-    "id" => null, // string
-    "indexed_on" => null, // string
-    "license" => null, // string
-    "license_url" => null, // string
-    "mature" => null, // bool
-    "related_url" => null, // string
-    "tags" => null, // array
-    "thumbnail" => null, // string
-    "waveform" => null, // string
 ]);
 ```
 
@@ -530,7 +505,7 @@ $image = $client->Image()->load(["id" => "image_id"]);
 #### Example: List
 
 ```php
-// list() returns an array of Image records (throws on error).
+// list() returns an array of Image entities, one per record (throws on error).
 $images = $client->Image()->list();
 ```
 
@@ -539,17 +514,6 @@ $images = $client->Image()->list();
 ```php
 $image = $client->Image()->create([
     "identifier" => null, // string
-    "attribution" => null, // string
-    "detail_url" => null, // string
-    "fields_matched" => null, // array
-    "id" => null, // string
-    "indexed_on" => null, // string
-    "license" => null, // string
-    "license_url" => null, // string
-    "mature" => null, // bool
-    "related_url" => null, // string
-    "tags" => null, // array
-    "thumbnail" => null, // string
 ]);
 ```
 
@@ -583,33 +547,6 @@ $o_auth2_application = $client->OAuth2Application()->create([
 ```
 
 
-### OAuth2KeyInfo
-
-Create an instance: `$o_auth2_key_info = $client->OAuth2KeyInfo();`
-
-#### Operations
-
-| Method | Description |
-| --- | --- |
-| `load(match)` | Load a single entity by match criteria. |
-
-#### Fields
-
-| Field | Type | Description |
-| --- | --- | --- |
-| `rate_limit_model` | `string` | The type of rate limit applied to your key. |
-| `requests_this_minute` | `int` | The number of requests your key has performed in the last minute. |
-| `requests_today` | `int` | The number of requests your key has performed in the last day. |
-| `verified` | `bool` | Whether the application has verified the submitted email address. |
-
-#### Example: Load
-
-```php
-// load() returns the ENTITY — call data_get() for the OAuth2KeyInfo record (throws on error).
-$o_auth2_key_info = $client->OAuth2KeyInfo()->load();
-```
-
-
 ### OAuth2Token
 
 Create an instance: `$o_auth2_token = $client->OAuth2Token();`
@@ -625,7 +562,10 @@ Create an instance: `$o_auth2_token = $client->OAuth2Token();`
 | Field | Type | Description |
 | --- | --- | --- |
 | `access_token` | `string` | The access token that can be used to authenticate requests. |
+| `client_id` | `string` | The unique, public identifier of your application. |
+| `client_secret` | `string` | The secret key used to authenticate your application. |
 | `expires_in` | `int` | The number of seconds until the token expires. |
+| `grant_type` | `string` | * `client_credentials` - client_credentials |
 | `scope` | `string` | The scope of the token. |
 | `token_type` | `string` | The type of token. |
 
@@ -634,7 +574,10 @@ Create an instance: `$o_auth2_token = $client->OAuth2Token();`
 ```php
 $o_auth2_token = $client->OAuth2Token()->create([
     "access_token" => null, // string
+    "client_id" => null, // string
+    "client_secret" => null, // string
     "expires_in" => null, // int
+    "grant_type" => null, // string
     "scope" => null, // string
     "token_type" => null, // string
 ]);
@@ -802,11 +745,11 @@ Entity instances are stateful. After a successful `list`, the entity
 stores the returned data and match criteria internally.
 
 ```php
-$image = $client->Image();
-$image->list();
+$audio = $client->Audio();
+$audio->list();
 
-// $image->data_get() now returns the image data from the last list
-// $image->match_get() returns the last match criteria
+// $audio->data_get() now returns the audio data from the last list
+// $audio->match_get() returns the last match criteria
 ```
 
 Call `make()` to create a fresh instance with the same configuration

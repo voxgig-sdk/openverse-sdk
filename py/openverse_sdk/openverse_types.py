@@ -83,38 +83,11 @@ class AudioListMatch(TypedDict, total=False):
 
 class AudioCreateDataRequired(TypedDict):
     identifier: str
-    alt_files: list
-    attribution: str
-    audio_set: Any
-    detail_url: str
-    fields_matched: list
-    id: str
-    indexed_on: str
-    license: str
-    license_url: str
-    mature: bool
-    related_url: str
-    tags: list
-    thumbnail: str
-    waveform: str
 
 
 class AudioCreateData(AudioCreateDataRequired, total=False):
-    bit_rate: int
-    category: str
-    creator: str
-    creator_url: str
-    duration: int
-    filesize: int
-    filetype: str
-    foreign_landing_url: str
-    genres: list
-    license_version: str
-    provider: str
-    sample_rate: int
-    source: str
-    title: str
-    url: str
+    description: Any
+    reason: Any
 
 
 class ImageRequired(TypedDict):
@@ -179,33 +152,11 @@ class ImageListMatch(TypedDict, total=False):
 
 class ImageCreateDataRequired(TypedDict):
     identifier: str
-    attribution: str
-    detail_url: str
-    fields_matched: list
-    id: str
-    indexed_on: str
-    license: str
-    license_url: str
-    mature: bool
-    related_url: str
-    tags: list
-    thumbnail: str
 
 
 class ImageCreateData(ImageCreateDataRequired, total=False):
-    category: str
-    creator: str
-    creator_url: str
-    filesize: int
-    filetype: str
-    foreign_landing_url: str
-    height: int
-    license_version: str
-    provider: str
-    source: str
-    title: str
-    url: str
-    width: int
+    description: Any
+    reason: Any
 
 
 class OAuth2Application(TypedDict):
@@ -220,29 +171,21 @@ class OAuth2ApplicationCreateData(TypedDict):
     name: str
 
 
-class OAuth2KeyInfo(TypedDict):
-    rate_limit_model: str
-    requests_this_minute: int
-    requests_today: int
-    verified: bool
-
-
-class OAuth2KeyInfoLoadMatch(TypedDict, total=False):
-    rate_limit_model: str
-    requests_this_minute: int
-    requests_today: int
-    verified: bool
-
-
 class OAuth2Token(TypedDict):
     access_token: str
+    client_id: str
+    client_secret: str
     expires_in: int
+    grant_type: str
     scope: str
     token_type: str
 
 
 class OAuth2TokenCreateData(TypedDict):
     access_token: str
+    client_id: str
+    client_secret: str
     expires_in: int
+    grant_type: str
     scope: str
     token_type: str

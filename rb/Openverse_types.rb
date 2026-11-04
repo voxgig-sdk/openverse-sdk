@@ -240,123 +240,15 @@ AudioListMatch = Struct.new(
 # @!attribute [rw] identifier
 #   @return [String]
 #
-# @!attribute [rw] alt_files
-#   @return [Array]
+# @!attribute [rw] description
+#   @return [Object, nil]
 #
-# @!attribute [rw] attribution
-#   @return [String]
-#
-# @!attribute [rw] audio_set
-#   @return [Object]
-#
-# @!attribute [rw] bit_rate
-#   @return [Integer, nil]
-#
-# @!attribute [rw] category
-#   @return [String, nil]
-#
-# @!attribute [rw] creator
-#   @return [String, nil]
-#
-# @!attribute [rw] creator_url
-#   @return [String, nil]
-#
-# @!attribute [rw] detail_url
-#   @return [String]
-#
-# @!attribute [rw] duration
-#   @return [Integer, nil]
-#
-# @!attribute [rw] fields_matched
-#   @return [Array]
-#
-# @!attribute [rw] filesize
-#   @return [Integer, nil]
-#
-# @!attribute [rw] filetype
-#   @return [String, nil]
-#
-# @!attribute [rw] foreign_landing_url
-#   @return [String, nil]
-#
-# @!attribute [rw] genres
-#   @return [Array, nil]
-#
-# @!attribute [rw] id
-#   @return [String]
-#
-# @!attribute [rw] indexed_on
-#   @return [String]
-#
-# @!attribute [rw] license
-#   @return [String]
-#
-# @!attribute [rw] license_url
-#   @return [String]
-#
-# @!attribute [rw] license_version
-#   @return [String, nil]
-#
-# @!attribute [rw] mature
-#   @return [Boolean]
-#
-# @!attribute [rw] provider
-#   @return [String, nil]
-#
-# @!attribute [rw] related_url
-#   @return [String]
-#
-# @!attribute [rw] sample_rate
-#   @return [Integer, nil]
-#
-# @!attribute [rw] source
-#   @return [String, nil]
-#
-# @!attribute [rw] tags
-#   @return [Array]
-#
-# @!attribute [rw] thumbnail
-#   @return [String]
-#
-# @!attribute [rw] title
-#   @return [String, nil]
-#
-# @!attribute [rw] url
-#   @return [String, nil]
-#
-# @!attribute [rw] waveform
-#   @return [String]
+# @!attribute [rw] reason
+#   @return [Object, nil]
 AudioCreateData = Struct.new(
   :identifier,
-  :alt_files,
-  :attribution,
-  :audio_set,
-  :bit_rate,
-  :category,
-  :creator,
-  :creator_url,
-  :detail_url,
-  :duration,
-  :fields_matched,
-  :filesize,
-  :filetype,
-  :foreign_landing_url,
-  :genres,
-  :id,
-  :indexed_on,
-  :license,
-  :license_url,
-  :license_version,
-  :mature,
-  :provider,
-  :related_url,
-  :sample_rate,
-  :source,
-  :tags,
-  :thumbnail,
-  :title,
-  :url,
-  :waveform,
+  :description,
+  :reason,
   keyword_init: true
 )
 
@@ -572,103 +464,15 @@ ImageListMatch = Struct.new(
 # @!attribute [rw] identifier
 #   @return [String]
 #
-# @!attribute [rw] attribution
-#   @return [String]
+# @!attribute [rw] description
+#   @return [Object, nil]
 #
-# @!attribute [rw] category
-#   @return [String, nil]
-#
-# @!attribute [rw] creator
-#   @return [String, nil]
-#
-# @!attribute [rw] creator_url
-#   @return [String, nil]
-#
-# @!attribute [rw] detail_url
-#   @return [String]
-#
-# @!attribute [rw] fields_matched
-#   @return [Array]
-#
-# @!attribute [rw] filesize
-#   @return [Integer, nil]
-#
-# @!attribute [rw] filetype
-#   @return [String, nil]
-#
-# @!attribute [rw] foreign_landing_url
-#   @return [String, nil]
-#
-# @!attribute [rw] height
-#   @return [Integer, nil]
-#
-# @!attribute [rw] id
-#   @return [String]
-#
-# @!attribute [rw] indexed_on
-#   @return [String]
-#
-# @!attribute [rw] license
-#   @return [String]
-#
-# @!attribute [rw] license_url
-#   @return [String]
-#
-# @!attribute [rw] license_version
-#   @return [String, nil]
-#
-# @!attribute [rw] mature
-#   @return [Boolean]
-#
-# @!attribute [rw] provider
-#   @return [String, nil]
-#
-# @!attribute [rw] related_url
-#   @return [String]
-#
-# @!attribute [rw] source
-#   @return [String, nil]
-#
-# @!attribute [rw] tags
-#   @return [Array]
-#
-# @!attribute [rw] thumbnail
-#   @return [String]
-#
-# @!attribute [rw] title
-#   @return [String, nil]
-#
-# @!attribute [rw] url
-#   @return [String, nil]
-#
-# @!attribute [rw] width
-#   @return [Integer, nil]
+# @!attribute [rw] reason
+#   @return [Object, nil]
 ImageCreateData = Struct.new(
   :identifier,
-  :attribution,
-  :category,
-  :creator,
-  :creator_url,
-  :detail_url,
-  :fields_matched,
-  :filesize,
-  :filetype,
-  :foreign_landing_url,
-  :height,
-  :id,
-  :indexed_on,
-  :license,
-  :license_url,
-  :license_version,
-  :mature,
-  :provider,
-  :related_url,
-  :source,
-  :tags,
-  :thumbnail,
-  :title,
-  :url,
-  :width,
+  :description,
+  :reason,
   keyword_init: true
 )
 
@@ -706,55 +510,22 @@ OAuth2ApplicationCreateData = Struct.new(
   keyword_init: true
 )
 
-# OAuth2KeyInfo entity data model.
-#
-# @!attribute [rw] rate_limit_model
-#   @return [String]
-#
-# @!attribute [rw] requests_this_minute
-#   @return [Integer]
-#
-# @!attribute [rw] requests_today
-#   @return [Integer]
-#
-# @!attribute [rw] verified
-#   @return [Boolean]
-OAuth2KeyInfo = Struct.new(
-  :rate_limit_model,
-  :requests_this_minute,
-  :requests_today,
-  :verified,
-  keyword_init: true
-)
-
-# Request payload for OAuth2KeyInfo#load.
-#
-# @!attribute [rw] rate_limit_model
-#   @return [String, nil]
-#
-# @!attribute [rw] requests_this_minute
-#   @return [Integer, nil]
-#
-# @!attribute [rw] requests_today
-#   @return [Integer, nil]
-#
-# @!attribute [rw] verified
-#   @return [Boolean, nil]
-OAuth2KeyInfoLoadMatch = Struct.new(
-  :rate_limit_model,
-  :requests_this_minute,
-  :requests_today,
-  :verified,
-  keyword_init: true
-)
-
 # OAuth2Token entity data model.
 #
 # @!attribute [rw] access_token
 #   @return [String]
 #
+# @!attribute [rw] client_id
+#   @return [String]
+#
+# @!attribute [rw] client_secret
+#   @return [String]
+#
 # @!attribute [rw] expires_in
 #   @return [Integer]
+#
+# @!attribute [rw] grant_type
+#   @return [String]
 #
 # @!attribute [rw] scope
 #   @return [String]
@@ -763,7 +534,10 @@ OAuth2KeyInfoLoadMatch = Struct.new(
 #   @return [String]
 OAuth2Token = Struct.new(
   :access_token,
+  :client_id,
+  :client_secret,
   :expires_in,
+  :grant_type,
   :scope,
   :token_type,
   keyword_init: true
@@ -774,8 +548,17 @@ OAuth2Token = Struct.new(
 # @!attribute [rw] access_token
 #   @return [String]
 #
+# @!attribute [rw] client_id
+#   @return [String]
+#
+# @!attribute [rw] client_secret
+#   @return [String]
+#
 # @!attribute [rw] expires_in
 #   @return [Integer]
+#
+# @!attribute [rw] grant_type
+#   @return [String]
 #
 # @!attribute [rw] scope
 #   @return [String]
@@ -784,7 +567,10 @@ OAuth2Token = Struct.new(
 #   @return [String]
 OAuth2TokenCreateData = Struct.new(
   :access_token,
+  :client_id,
+  :client_secret,
   :expires_in,
+  :grant_type,
   :scope,
   :token_type,
   keyword_init: true

@@ -16,7 +16,7 @@ go get github.com/voxgig-sdk/openverse-sdk/go@latest
 ```
 
 The Go module proxy resolves the version from the `go/vX.Y.Z` GitHub
-release tag — see [Releases](https://github.com/voxgig-sdk/openverse-sdk/releases) for the available versions.
+release tag — see [Tags](https://github.com/voxgig-sdk/openverse-sdk/tags) for the available versions.
 
 To vendor from a local checkout instead, clone this repo alongside your
 project and add a `replace` directive pointing at the checked-out
@@ -35,9 +35,10 @@ loading a specific record.
 ### Quickstart
 
 A complete program: create a client, then call the entity operations.
-Each operation returns `(value, error)` — the value is the data itself
-(there is no `{ok, data}` wrapper), so check `err` and use the value
-directly.
+Each operation returns `(value, error)` — the value is the entity, and for
+`List` a `[]any` of entities, one per record (there is no `{ok, data}`
+wrapper), so check `err` and read a record through the entity's
+`Data()`.
 
 ```go
 package main
@@ -53,28 +54,28 @@ func main() {
         "apikey": os.Getenv("OPENVERSE_APIKEY"),
     })
 
-    // List audio records — the value is the array of records itself.
+    // List audio records — the value is a []any of entities, one per record.
     audios, err := client.Audio(nil).List(nil, nil)
     if err != nil {
         panic(err)
     }
     for _, item := range audios.([]any) {
-        fmt.Println(item)
+        fmt.Println(item.(sdk.Entity).Data())
     }
 
-    // Load a single audio — the value is the loaded record.
+    // Load a single audio — the value is the entity; Data() reads its record.
     audio, err := client.Audio(nil).Load(map[string]any{"id": "example_id"}, nil)
     if err != nil {
         panic(err)
     }
-    fmt.Println(audio)
+    fmt.Println(audio.(sdk.Entity).Data())
 
     // Create a audio.
-    created, err := client.Audio(nil).Create(map[string]any{"identifier": "example_identifier", "alt_files": []any{}, "attribution": "example_attribution", "audio_set": "example_audio_set", "detail_url": "example_detail_url", "fields_matched": []any{}, "id": "example_id", "indexed_on": "example_indexed_on", "license": "example_license", "license_url": "example_license_url", "mature": true, "related_url": "example_related_url", "tags": []any{}, "thumbnail": "example_thumbnail", "waveform": "example_waveform"}, nil)
+    created, err := client.Audio(nil).Create(map[string]any{"identifier": "example_identifier"}, nil)
     if err != nil {
         panic(err)
     }
-    fmt.Println(created)
+    fmt.Println(created.(sdk.Entity).Data())
 }
 ```
 
@@ -85,12 +86,12 @@ Every entity operation returns `(value, error)`. Check `err` before
 using the value — there is no exception to catch:
 
 ```go
-images, err := client.Image(nil).List(nil, nil)
+audios, err := client.Audio(nil).List(nil, nil)
 if err != nil {
     // handle err
     return
 }
-_ = images
+_ = audios
 ```
 
 `Direct` follows the same `(value, error)` convention:
@@ -154,13 +155,16 @@ Create a mock client for unit testing — no server required:
 ```go
 client := sdk.Test()
 
-image, err := client.Image(nil).List(
+audios, err := client.Audio(nil).List(
     nil, nil,
 )
 if err != nil {
     panic(err)
 }
-fmt.Println(image) // the returned mock data
+// A []any of entities, one per mock record.
+for _, item := range audios.([]any) {
+    fmt.Println(item.(sdk.Entity).Data())
+}
 ```
 
 ### Use a custom fetch function
@@ -239,21 +243,20 @@ Creates a test-mode client with mock transport. Both arguments may be `nil`.
 | `GetUtility` | `() *Utility` | Copy of the SDK utility object. |
 | `Prepare` | `(fetchargs map[string]any) (map[string]any, error)` | Build an HTTP request definition without sending. |
 | `Direct` | `(fetchargs map[string]any) (map[string]any, error)` | Build and send an HTTP request. |
-| `Audio` | `(data map[string]any) OpenverseEntity` | Create an Audio entity instance. |
-| `Image` | `(data map[string]any) OpenverseEntity` | Create an Image entity instance. |
-| `OAuth2Application` | `(data map[string]any) OpenverseEntity` | Create an OAuth2Application entity instance. |
-| `OAuth2KeyInfo` | `(data map[string]any) OpenverseEntity` | Create an OAuth2KeyInfo entity instance. |
-| `OAuth2Token` | `(data map[string]any) OpenverseEntity` | Create an OAuth2Token entity instance. |
+| `Audio` | `(data map[string]any) OpenverseEntityBase` | Create an Audio entity instance. |
+| `Image` | `(data map[string]any) OpenverseEntityBase` | Create an Image entity instance. |
+| `OAuth2Application` | `(data map[string]any) OpenverseEntityBase` | Create an OAuth2Application entity instance. |
+| `OAuth2Token` | `(data map[string]any) OpenverseEntityBase` | Create an OAuth2Token entity instance. |
 
-### Entity interface (OpenverseEntity)
+### Entity interface (OpenverseEntityBase)
 
-All entities implement the `OpenverseEntity` interface.
+All entities implement the `OpenverseEntityBase` interface.
 
 | Method | Signature | Description |
 | --- | --- | --- |
-| `Load` | `(reqmatch, ctrl map[string]any) (any, error)` | Load a single entity by match criteria. |
-| `List` | `(reqmatch, ctrl map[string]any) (any, error)` | List entities matching the criteria. |
-| `Create` | `(reqdata, ctrl map[string]any) (any, error)` | Create a new entity. |
+| `Load` | `(reqmatch, ctrl map[string]any) (any, error)` | Load a single entity by match criteria, and return it. |
+| `List` | `(reqmatch, ctrl map[string]any) (any, error)` | List entities matching the criteria, one per record. |
+| `Create` | `(reqdata, ctrl map[string]any) (any, error)` | Create a new entity, and return it. |
 | `Data` | `(args ...any) any` | Get or set entity data. |
 | `Match` | `(args ...any) any` | Get or set entity match criteria. |
 | `Make` | `() Entity` | Create a new instance with the same options. |
@@ -261,21 +264,21 @@ All entities implement the `OpenverseEntity` interface.
 
 ### Result shape
 
-Entity operations return `(value, error)`. The `value` is the
-operation's data **directly** — there is no wrapper:
+Entity operations return `(value, error)`. The `value` is the entity
+itself — there is no wrapper:
 
 | Operation | `value` |
 | --- | --- |
-| `Load` / `Create` | the entity record (`map[string]any`) |
-| `List` | a `[]any` of entity records |
+| `Load` / `Create` | the entity, whose `Data()` reads its record (`map[string]any`) |
+| `List` | a `[]any` of entities, one per record |
 
 Check `err` first, then use the value directly (or the typed
 `...Typed` variants, which return the entity's model struct and a typed
 slice):
 
-    audio, err := client.Audio(nil).List(map[string]any{/* fields */}, nil)
+    audio, err := client.Audio(nil).List(nil, nil)
     if err != nil { /* handle */ }
-    // audio is the returned record
+    // audio is a []any of entities, one per record
 
 Only `Direct()` returns a response envelope — a `map[string]any` with
 `"ok"`, `"status"`, `"headers"`, and `"data"` keys.
@@ -365,25 +368,15 @@ Operations: Create.
 
 API path: `/v1/auth_tokens/register/`
 
-#### OAuth2KeyInfo
-
-| Field | Description |
-| --- | --- |
-| `"rate_limit_model"` | The type of rate limit applied to your key. |
-| `"requests_this_minute"` | The number of requests your key has performed in the last minute. |
-| `"requests_today"` | The number of requests your key has performed in the last day. |
-| `"verified"` | Whether the application has verified the submitted email address. |
-
-Operations: Load.
-
-API path: `/v1/rate_limit/`
-
 #### OAuth2Token
 
 | Field | Description |
 | --- | --- |
 | `"access_token"` | The access token that can be used to authenticate requests. |
+| `"client_id"` | The unique, public identifier of your application. |
+| `"client_secret"` | The secret key used to authenticate your application. |
 | `"expires_in"` | The number of seconds until the token expires. |
+| `"grant_type"` | * `client_credentials` - client_credentials |
 | `"scope"` | The scope of the token. |
 | `"token_type"` | The type of token. |
 
@@ -449,7 +442,7 @@ audio, err := client.Audio(nil).Load(map[string]any{"id": "audio_id"}, nil)
 if err != nil {
     panic(err)
 }
-fmt.Println(audio) // the loaded record
+fmt.Println(audio.(sdk.Entity).Data()) // the loaded entity's record
 ```
 
 #### Example: List
@@ -459,7 +452,10 @@ audios, err := client.Audio(nil).List(nil, nil)
 if err != nil {
     panic(err)
 }
-fmt.Println(audios) // the array of records
+// A []any of entities, one per record.
+for _, item := range audios.([]any) {
+    fmt.Println(item.(sdk.Entity).Data())
+}
 ```
 
 #### Example: Create
@@ -467,25 +463,11 @@ fmt.Println(audios) // the array of records
 ```go
 result, err := client.Audio(nil).Create(map[string]any{
     "identifier": "example_identifier",
-    "alt_files": []any{},
-    "attribution": "example_attribution",
-    "audio_set": "example_audio_set",
-    "detail_url": "example_detail_url",
-    "fields_matched": []any{},
-    "id": "example_id",
-    "indexed_on": "example_indexed_on",
-    "license": "example_license",
-    "license_url": "example_license_url",
-    "mature": true,
-    "related_url": "example_related_url",
-    "tags": []any{},
-    "thumbnail": "example_thumbnail",
-    "waveform": "example_waveform",
 }, nil)
 if err != nil {
     panic(err)
 }
-fmt.Println(result)
+fmt.Println(result.(sdk.Entity).Data()) // the created entity's record
 ```
 
 
@@ -537,7 +519,7 @@ image, err := client.Image(nil).Load(map[string]any{"id": "image_id"}, nil)
 if err != nil {
     panic(err)
 }
-fmt.Println(image) // the loaded record
+fmt.Println(image.(sdk.Entity).Data()) // the loaded entity's record
 ```
 
 #### Example: List
@@ -547,7 +529,10 @@ images, err := client.Image(nil).List(nil, nil)
 if err != nil {
     panic(err)
 }
-fmt.Println(images) // the array of records
+// A []any of entities, one per record.
+for _, item := range images.([]any) {
+    fmt.Println(item.(sdk.Entity).Data())
+}
 ```
 
 #### Example: Create
@@ -555,22 +540,11 @@ fmt.Println(images) // the array of records
 ```go
 result, err := client.Image(nil).Create(map[string]any{
     "identifier": "example_identifier",
-    "attribution": "example_attribution",
-    "detail_url": "example_detail_url",
-    "fields_matched": []any{},
-    "id": "example_id",
-    "indexed_on": "example_indexed_on",
-    "license": "example_license",
-    "license_url": "example_license_url",
-    "mature": true,
-    "related_url": "example_related_url",
-    "tags": []any{},
-    "thumbnail": "example_thumbnail",
 }, nil)
 if err != nil {
     panic(err)
 }
-fmt.Println(result)
+fmt.Println(result.(sdk.Entity).Data()) // the created entity's record
 ```
 
 
@@ -603,37 +577,7 @@ result, err := client.OAuth2Application(nil).Create(map[string]any{
 if err != nil {
     panic(err)
 }
-fmt.Println(result)
-```
-
-
-### OAuth2KeyInfo
-
-Create an instance: `oAuth2KeyInfo := client.OAuth2KeyInfo(nil)`
-
-#### Operations
-
-| Method | Description |
-| --- | --- |
-| `Load(match, ctrl)` | Load a single entity by match criteria. |
-
-#### Fields
-
-| Field | Type | Description |
-| --- | --- | --- |
-| `rate_limit_model` | `string` | The type of rate limit applied to your key. |
-| `requests_this_minute` | `int` | The number of requests your key has performed in the last minute. |
-| `requests_today` | `int` | The number of requests your key has performed in the last day. |
-| `verified` | `bool` | Whether the application has verified the submitted email address. |
-
-#### Example: Load
-
-```go
-oAuth2KeyInfo, err := client.OAuth2KeyInfo(nil).Load(nil, nil)
-if err != nil {
-    panic(err)
-}
-fmt.Println(oAuth2KeyInfo) // the loaded record
+fmt.Println(result.(sdk.Entity).Data()) // the created entity's record
 ```
 
 
@@ -652,7 +596,10 @@ Create an instance: `oAuth2Token := client.OAuth2Token(nil)`
 | Field | Type | Description |
 | --- | --- | --- |
 | `access_token` | `string` | The access token that can be used to authenticate requests. |
+| `client_id` | `string` | The unique, public identifier of your application. |
+| `client_secret` | `string` | The secret key used to authenticate your application. |
 | `expires_in` | `int` | The number of seconds until the token expires. |
+| `grant_type` | `string` | * `client_credentials` - client_credentials |
 | `scope` | `string` | The scope of the token. |
 | `token_type` | `string` | The type of token. |
 
@@ -661,14 +608,17 @@ Create an instance: `oAuth2Token := client.OAuth2Token(nil)`
 ```go
 result, err := client.OAuth2Token(nil).Create(map[string]any{
     "access_token": "example_access_token",
+    "client_id": "example_client_id",
+    "client_secret": "example_client_secret",
     "expires_in": 1,
+    "grant_type": "example_grant_type",
     "scope": "example_scope",
     "token_type": "example_token_type",
 }, nil)
 if err != nil {
     panic(err)
 }
-fmt.Println(result)
+fmt.Println(result.(sdk.Entity).Data()) // the created entity's record
 ```
 
 ## Features
@@ -805,7 +755,9 @@ The Go SDK uses `map[string]any` throughout rather than typed structs.
 This mirrors the dynamic nature of the API and keeps the SDK
 flexible — no code generation is needed when the API schema changes.
 
-Use `core.ToMapAny()` to safely cast results and nested data.
+An operation returns the entity, and its `Data()` returns the record. Use
+`core.ToMapAny()` to safely cast that record, or data nested in it, to
+`map[string]any`: it returns `nil` for anything else, an entity included.
 
 ### Package structure
 
@@ -829,11 +781,11 @@ Entity instances are stateful. After a successful `List`, the entity
 stores the returned data and match criteria internally.
 
 ```go
-image := client.Image(nil)
-image.List(nil, nil)
+audio := client.Audio(nil)
+audio.List(nil, nil)
 
-// image.Data() now returns the image data from the last list
-// image.Match() returns the last match criteria
+// audio.Data() now returns the audio data from the last list
+// audio.Match() returns the last match criteria
 ```
 
 Call `Make()` to create a fresh instance with the same configuration

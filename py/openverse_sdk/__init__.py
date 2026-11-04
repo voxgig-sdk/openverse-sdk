@@ -4,6 +4,8 @@ from openverse_sdk.utility.voxgig_struct import voxgig_struct as vs
 from openverse_sdk.core.utility_type import OpenverseUtility
 from openverse_sdk.core.spec import OpenverseSpec
 from openverse_sdk.core import helpers
+from openverse_sdk.utility.prepare_method import allowed
+from openverse_sdk.utility.result_body import unreadable_body
 
 # Load utility registration (populates Utility._registrar)
 from openverse_sdk.utility import register
@@ -138,6 +140,13 @@ class OpenverseSDK:
         method = vs.getprop(fetchargs, "method") or "GET"
         if not isinstance(method, str):
             method = "GET"
+        method = method.upper()
+
+        allow_method = vs.getpath(options, "allow.method")
+        if not allowed(allow_method, method):
+            raise ctx.make_error("spec_method_allow",
+                'Method "' + method +
+                '" not allowed by SDK option allow.method value: "' + str(allow_method) + '"')
 
         params = helpers.to_map(vs.getprop(fetchargs, "params"))
         if params is None:
@@ -177,6 +186,12 @@ class OpenverseSDK:
             for k, v in uh.items():
                 ctx.spec.headers[k] = v
 
+        # A raw request has no point to declare its response type, so it asks
+        # for the JSON it reads: an API that negotiates on Accept otherwise
+        # answers in its own default format. A caller's own accept wins.
+        if not any(str(k).lower() == "accept" for k in ctx.spec.headers):
+            ctx.spec.headers["accept"] = "application/json"
+
         _, err = utility.prepare_auth(ctx)
         if err is not None:
             raise err
@@ -198,8 +213,7 @@ class OpenverseSDK:
 
     # Is this raw-access op permitted by the SDK's allow.op option?
     def _op_allowed(self, op):
-        allow_op = vs.getpath(self.options, "allow.op")
-        return isinstance(allow_op, str) and op in allow_op
+        return allowed(vs.getpath(self.options, "allow.op"), op)
 
     def _op_denied(self, op):
         allow_op = vs.getpath(self.options, "allow.op")
@@ -260,6 +274,7 @@ class OpenverseSDK:
             no_body = status in (204, 304) or str(content_length) == "0"
 
             json_data = None
+            body_err = None
             if not no_body:
                 jf = vs.getprop(fetched, "json")
                 if callable(jf):
@@ -269,13 +284,22 @@ class OpenverseSDK:
                         # Non-JSON body (e.g. text/plain, text/html). Surface
                         # status + headers but leave data as None.
                         json_data = None
+                if vs.getprop(fetched, "unreadable") is True:
+                    failed = None if 200 <= status < 300 else ctx.make_error(
+                        "request_status",
+                        "request: " + str(status) + ": " + str(vs.getprop(fetched, "statusText")))
+                    body_err = unreadable_body(ctx, status, headers, vs.getprop(fetched, "body"),
+                                               fetchdef.get("headers"), failed)
 
-            return {
-                "ok": status >= 200 and status < 300,
+            out = {
+                "ok": body_err is None and status >= 200 and status < 300,
                 "status": status,
                 "headers": headers,
                 "data": json_data,
             }
+            if body_err is not None:
+                out["err"] = utility.clean(ctx, body_err)
+            return out
 
         return {
             "ok": False,
@@ -341,12 +365,6 @@ class OpenverseSDK:
         return OAuth2ApplicationEntity(self, data)
 
 
-    def OAuth2KeyInfo(self, data=None) -> "OAuth2KeyInfoEntity":
-        """Entity factory: client.OAuth2KeyInfo().list() / client.OAuth2KeyInfo().load({"id": ...})."""
-        from openverse_sdk.entity.o_auth2_key_info_entity import OAuth2KeyInfoEntity
-        return OAuth2KeyInfoEntity(self, data)
-
-
     def OAuth2Token(self, data=None) -> "OAuth2TokenEntity":
         """Entity factory: client.OAuth2Token().list() / client.OAuth2Token().load({"id": ...})."""
         from openverse_sdk.entity.o_auth2_token_entity import OAuth2TokenEntity
@@ -383,5 +401,4 @@ if TYPE_CHECKING:
     from openverse_sdk.entity.audio_entity import AudioEntity
     from openverse_sdk.entity.image_entity import ImageEntity
     from openverse_sdk.entity.o_auth2_application_entity import OAuth2ApplicationEntity
-    from openverse_sdk.entity.o_auth2_key_info_entity import OAuth2KeyInfoEntity
     from openverse_sdk.entity.o_auth2_token_entity import OAuth2TokenEntity

@@ -195,6 +195,11 @@ main: kit: entity: image: {
       name: "create"
       points: [
         {
+          bf: [
+            "description"
+            "identifier"
+            "reason"
+          ]
           co: {
             id: "POST /v1/images/{identifier}/report/"
             source: "openapi3"
@@ -203,6 +208,7 @@ main: kit: entity: image: {
           g: {
             params: [
               {
+                ex: "df2b0e6a-6543-4530-9982-5635b3a9f7da"
                 k: "param"
                 n: "identifier"
                 or: "identifier"
@@ -218,6 +224,46 @@ main: kit: entity: image: {
             exist: [
               "identifier"
             ]
+          }
+          rb: {
+            alternatives: [
+              {
+                fields: [
+                  {
+                    name: "description"
+                  }
+                  {
+                    name: "identifier"
+                  }
+                  {
+                    name: "reason"
+                  }
+                ]
+                kind: "multipart"
+                media: "multipart/form-data"
+              }
+              {
+                fields: [
+                  {
+                    name: "description"
+                  }
+                  {
+                    name: "identifier"
+                  }
+                  {
+                    name: "reason"
+                  }
+                ]
+                kind: "form"
+                media: "application/x-www-form-urlencoded"
+              }
+            ]
+            kind: "json"
+            media: "application/json"
+          }
+          rs: {
+            kind: "json"
+            media: "application/json"
           }
           s: [
             {
@@ -243,6 +289,55 @@ main: kit: entity: image: {
     list: {
       name: "list"
       points: [
+        {
+          co: {
+            id: "GET /v1/images/{identifier}/related/"
+            source: "openapi3"
+            version: 2
+          }
+          g: {
+            params: [
+              {
+                ex: "df2b0e6a-6543-4530-9982-5635b3a9f7da"
+                k: "param"
+                n: "identifier"
+                or: "identifier"
+                r: true
+                t: "`$STRING`"
+              }
+            ]
+          }
+          m: "GET"
+          o: "/v1/images/{identifier}/related/"
+          q: {
+            "$action": "related"
+            exist: [
+              "identifier"
+            ]
+          }
+          rs: {
+            kind: "json"
+            media: "application/json"
+          }
+          s: [
+            {
+              lit: "v1"
+            }
+            {
+              lit: "images"
+            }
+            {
+              var: "identifier"
+            }
+            {
+              lit: "related"
+            }
+          ]
+          t: {
+            req: "`reqdata`"
+            res: "`body`"
+          }
+        }
         {
           co: {
             id: "GET /v1/images/"
@@ -425,32 +520,9 @@ main: kit: entity: image: {
           }
           m: "GET"
           o: "/v1/images/"
-          q: {
-            exist: [
-              "aspect_ratio"
-              "category"
-              "creator"
-              "excluded_source"
-              "extension"
-              "filter_dead"
-              "license"
-              "license_type"
-              "mature"
-              "page"
-              "page_size"
-              "q"
-              "size"
-              "source"
-              "tag"
-              "title"
-              "unstable_authority"
-              "unstable_authority_boost"
-              "unstable_collection"
-              "unstable_include_sensitive_result"
-              "unstable_sort_by"
-              "unstable_sort_dir"
-              "unstable_tag"
-            ]
+          rs: {
+            kind: "json"
+            media: "application/json"
           }
           s: [
             {
@@ -458,50 +530,6 @@ main: kit: entity: image: {
             }
             {
               lit: "images"
-            }
-          ]
-          t: {
-            req: "`reqdata`"
-            res: "`body`"
-          }
-        }
-        {
-          co: {
-            id: "GET /v1/images/{identifier}/related/"
-            source: "openapi3"
-            version: 2
-          }
-          g: {
-            params: [
-              {
-                k: "param"
-                n: "identifier"
-                or: "identifier"
-                r: true
-                t: "`$STRING`"
-              }
-            ]
-          }
-          m: "GET"
-          o: "/v1/images/{identifier}/related/"
-          q: {
-            "$action": "related"
-            exist: [
-              "identifier"
-            ]
-          }
-          s: [
-            {
-              lit: "v1"
-            }
-            {
-              lit: "images"
-            }
-            {
-              var: "identifier"
-            }
-            {
-              lit: "related"
             }
           ]
           t: {
@@ -519,6 +547,10 @@ main: kit: entity: image: {
           o: "/v1/images/stats/"
           q: {
             "$action": "stat"
+          }
+          rs: {
+            kind: "json"
+            media: "application/json"
           }
           s: [
             {
@@ -550,6 +582,7 @@ main: kit: entity: image: {
           g: {
             params: [
               {
+                ex: "df2b0e6a-6543-4530-9982-5635b3a9f7da"
                 k: "param"
                 n: "id"
                 or: "identifier"
@@ -569,6 +602,10 @@ main: kit: entity: image: {
             param: {
               identifier: "id"
             }
+          }
+          rs: {
+            kind: "json"
+            media: "application/json"
           }
           s: [
             {
@@ -610,6 +647,10 @@ main: kit: entity: image: {
             exist: [
               "url"
             ]
+          }
+          rs: {
+            kind: "json"
+            media: "application/json"
           }
           s: [
             {
